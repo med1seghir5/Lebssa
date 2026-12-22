@@ -25,6 +25,7 @@ const COLORIS = "/images/products/coloris" as const;
 const STUDIO = "/images/products/studio-white" as const;
 const TSHIRTS = "/images/products/tshirts" as const;
 const CHAUSSURES = "/images/products/chaussures" as const;
+const DOUDOUNES = "/images/products/doudounes" as const;
 
 function grid(
   colors: string[],
@@ -42,6 +43,7 @@ const CATEGORIES = [
   { name: "Chaussures", slug: "chaussures", description: "Baskets en toile, semelle blanche.", position: 3 },
   { name: "Pantalons", slug: "pantalon", description: "Jeans droits, denim brut ou délavé.", position: 4 },
   { name: "Sweats", slug: "sweat", description: "Sweats à capuche et demi-zip.", position: 5 },
+  { name: "Doudounes", slug: "doudoune", description: "Doudounes matelassées, col montant ou capuche.", position: 6 },
 ];
 
 const PRODUCTS: ProductSeed[] = [
@@ -117,9 +119,6 @@ const PRODUCTS: ProductSeed[] = [
     status: "PUBLISHED",
     daysAgo: 2,
     images: [
-      `${TSHIRTS}/01-tshirt-noir.png`,
-      `${TSHIRTS}/02-tshirt-ecru.png`,
-      `${TSHIRTS}/03-polo-gris.png`,
       `${COLORIS}/05-tshirt-noir-sans-mannequin.png`,
       `${COLORIS}/06-tshirt-noir-avec-mannequin.png`,
       `${COLORIS}/05-tshirt-rouge-sans-mannequin.png`,
@@ -128,6 +127,39 @@ const PRODUCTS: ProductSeed[] = [
     variants: grid(["noir", "rouge", "bleu"], ["S", "M", "L", "XL"], (c, s) =>
       s === 0 && c === 0 ? 1 : 10 + ((c * 2 + s * 4) % 15),
     ),
+  },
+  {
+    name: "T-shirt coton noir Lebssa",
+    slug: "t-shirt-coton-noir-lebssa",
+    description: "T-shirt col rond en coton lourd, épaules tombantes et coupe droite. Coloris noir.",
+    price: "6000.00",
+    categorySlug: "t-shirt",
+    status: "PUBLISHED",
+    daysAgo: 1,
+    images: [`${TSHIRTS}/01-tshirt-noir.png`],
+    variants: grid(["noir"], ["S", "M", "L", "XL"], (_c, s) => 8 + ((s * 3) % 10)),
+  },
+  {
+    name: "T-shirt coton écru Lebssa",
+    slug: "t-shirt-coton-ecru-lebssa",
+    description: "T-shirt col rond en coton lourd, épaules tombantes et coupe droite. Coloris écru.",
+    price: "6000.00",
+    categorySlug: "t-shirt",
+    status: "PUBLISHED",
+    daysAgo: 2,
+    images: [`${TSHIRTS}/02-tshirt-ecru.png`],
+    variants: grid(["ecru"], ["S", "M", "L", "XL"], (_c, s) => 7 + ((s * 4) % 9)),
+  },
+  {
+    name: "Polo gris chiné Lebssa",
+    slug: "polo-gris-chine-lebssa",
+    description: "Polo col chemise en coton gris chiné, deux boutons et manches courtes. Coupe droite.",
+    price: "6500.00",
+    categorySlug: "t-shirt",
+    status: "PUBLISHED",
+    daysAgo: 3,
+    images: [`${TSHIRTS}/03-polo-gris.png`],
+    variants: grid(["gris"], ["S", "M", "L", "XL"], (_c, s) => 5 + ((s * 3 + 2) % 9)),
   },
   {
     name: "Baskets en toile Lebssa",
@@ -271,11 +303,59 @@ const PRODUCTS: ProductSeed[] = [
     variants: grid(["noir"], ["S", "M", "L", "XL"], (_c, s) => (s === 3 ? 3 : 8 + s * 2)),
   },
   {
+    name: "Doudoune noire et blanche Lebssa",
+    slug: "doudoune-noire-et-blanche-lebssa",
+    description:
+      "Doudoune matelassée à empiècements noirs et blancs, col montant, fermeture zippée et poches latérales.",
+    price: "18000.00",
+    categorySlug: "doudoune",
+    status: "PUBLISHED",
+    daysAgo: 0,
+    images: [`${DOUDOUNES}/01-doudoune-noire-blanche.png`],
+    variants: grid(["noir-blanc"], ["S", "M", "L", "XL"], (_c, s) => 4 + ((s * 3 + 1) % 9)),
+  },
+  {
+    name: "Doudoune blanche Lebssa",
+    slug: "doudoune-blanche-lebssa",
+    description:
+      "Doudoune matelassée blanche, col montant et fermeture zippée. Coupe droite.",
+    price: "17000.00",
+    categorySlug: "doudoune",
+    status: "PUBLISHED",
+    daysAgo: 1,
+    images: [`${DOUDOUNES}/02-doudoune-blanche.png`],
+    variants: grid(["blanc"], ["S", "M", "L", "XL"], (_c, s) => 5 + ((s * 2 + 2) % 8)),
+  },
+  {
+    name: "Doudoune noire à capuche fourrure Lebssa",
+    slug: "doudoune-noire-capuche-fourrure-lebssa",
+    description:
+      "Doudoune noire ceinturée à capuche bordée de fourrure synthétique, fermeture zippée et col montant.",
+    price: "19000.00",
+    categorySlug: "doudoune",
+    status: "PUBLISHED",
+    daysAgo: 2,
+    images: [`${DOUDOUNES}/03-doudoune-noire-fourrure.png`],
+    variants: grid(["noir"], ["S", "M", "L", "XL"], (_c, s) => 3 + ((s * 4 + 3) % 9)),
+  },
+  {
+    name: "Doudoune marine à capuche Lebssa",
+    slug: "doudoune-marine-capuche-lebssa",
+    description:
+      "Doudoune bleu marine matelassée à capuche, fermeture zippée et poches latérales.",
+    price: "18000.00",
+    categorySlug: "doudoune",
+    status: "PUBLISHED",
+    daysAgo: 3,
+    images: [`${DOUDOUNES}/04-doudoune-marine.png`],
+    variants: grid(["marine"], ["S", "M", "L", "XL"], (_c, s) => 6 + ((s * 3 + 4) % 8)),
+  },
+  {
     name: "Doudoune Lebssa",
     slug: "doudoune-lebssa",
     description: "Doudoune matelassée légère, col montant. Brouillon — pas encore publiée.",
     price: "18000.00",
-    categorySlug: "veste",
+    categorySlug: "doudoune",
     status: "DRAFT",
     daysAgo: 0,
     images: [],
@@ -334,8 +414,19 @@ async function main(): Promise<void> {
   await wipe();
 
   const passwordHash = await hashPassword(DEMO_PASSWORD);
+  // Compte admin personnel : recréé à chaque seed pour survivre aux resets de la base de dev.
+  const ownerPasswordHash = await hashPassword("lebssa123");
 
-  const [, driver, salma, omar] = await Promise.all([
+  const [, , driver, salma, omar] = await Promise.all([
+    prisma.user.create({
+      data: {
+        firstName: "Abdelmalek",
+        lastName: "Medseghir",
+        email: "abdelmalek.medseghir@gmail.com",
+        passwordHash: ownerPasswordHash,
+        role: "ADMIN",
+      },
+    }),
     prisma.user.create({
       data: { firstName: "Yasmine", lastName: "Berrada", email: "admin@lebssa.test", passwordHash, role: "ADMIN" },
     }),
@@ -589,8 +680,9 @@ async function main(): Promise<void> {
   }
 
   console.log("Données factices insérées :");
-  console.log(`- ${CATEGORIES.length} catégories, ${PRODUCTS.length} articles, ${orders.length} commandes, 4 comptes`);
-  console.log(`- Comptes (mot de passe commun : ${DEMO_PASSWORD}) :`);
+  console.log(`- ${CATEGORIES.length} catégories, ${PRODUCTS.length} articles, ${orders.length} commandes, 5 comptes`);
+  console.log(`- Comptes de démo (mot de passe commun : ${DEMO_PASSWORD}) :`);
+  console.log("  abdelmalek.medseghir@gmail.com (ADMIN, mot de passe : lebssa123)");
   console.log("  admin@lebssa.test  (ADMIN)");
   console.log("  driver@lebssa.test (DELIVERY_DRIVER)");
   console.log("  client@lebssa.test (CUSTOMER)");

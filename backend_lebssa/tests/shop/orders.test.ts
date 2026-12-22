@@ -228,6 +228,22 @@ test("dispatch et livraison : Admin assigne un livreur, le livreur assigné conf
     assert.equal(stored.deliveryDriverId, driver.user.id);
     assert.ok(stored.dispatchedAt instanceof Date);
 
+    // Le livreur assigné voit la commande dispatchée (liste + détail) ; l'autre livreur non.
+    const driverList = await getWithCookie(app, "/api/orders", driver.cookie);
+    assert.equal(driverList.status, 200);
+    assert.deepEqual(
+      driverList.body.data.map((order: { id: string }) => order.id),
+      [orderId],
+    );
+    const driverDetail = await getWithCookie(app, `/api/orders/${orderId}`, driver.cookie);
+    assert.equal(driverDetail.status, 200);
+    assert.equal(driverDetail.body.data.status, "DISPATCHED");
+    assert.equal(driverDetail.body.data.shippingLine1.length > 0, true);
+    const otherDriverList = await getWithCookie(app, "/api/orders", otherDriver.cookie);
+    assert.deepEqual(otherDriverList.body.data, []);
+    const otherDriverDetail = await getWithCookie(app, `/api/orders/${orderId}`, otherDriver.cookie);
+    assert.equal(otherDriverDetail.status, 404);
+
     const dispatchAgain = await apiRequest(
       app,
       "patch",

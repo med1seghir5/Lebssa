@@ -15,8 +15,8 @@ import {
  * Seul module à écrire les commandes et leurs statuts.
  *
  * Endpoints :
- *   GET   /api/orders                  (User : ses commandes — Admin : toutes)
- *   GET   /api/orders/:id              (User propriétaire ou Admin)
+ *   GET   /api/orders                  (User : ses commandes — Delivery Driver : les commandes assignées — Admin : toutes)
+ *   GET   /api/orders/:id              (User propriétaire, Delivery Driver assigné ou Admin)
  *   PATCH /api/orders/:id/status       (Admin — orders:manage)
  *   PATCH /api/orders/:id/dispatch     (Admin — orders:manage : dispatch au Delivery Driver)
  *   PATCH /api/orders/:id/delivery     (Delivery Driver — orders:deliver : statut après livraison)

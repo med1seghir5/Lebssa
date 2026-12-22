@@ -213,19 +213,31 @@ export async function getOrderById(id: string): Promise<OrderDetailDto> {
   return toOrderDetail(order);
 }
 
-/** User : ses commandes ; Admin : toutes les commandes. */
+function isOrderVisibleTo(auth: AuthContext, order: { userId: string; deliveryDriverId: string | null }): boolean {
+  if (auth.role === "ADMIN") return true;
+  if (auth.role === "DELIVERY_DRIVER" && order.deliveryDriverId === auth.userId) return true;
+  return order.userId === auth.userId;
+}
+
+/** User : ses commandes ; Delivery Driver : les commandes qui lui sont dispatchées ; Admin : toutes. */
 export async function listOrders(auth: AuthContext): Promise<OrderSummaryDto[]> {
+  const where =
+    auth.role === "ADMIN"
+      ? undefined
+      : auth.role === "DELIVERY_DRIVER"
+        ? { deliveryDriverId: auth.userId }
+        : { userId: auth.userId };
   const orders = await prisma.order.findMany({
-    where: auth.role === "ADMIN" ? undefined : { userId: auth.userId },
+    where,
     orderBy: { createdAt: "desc" },
   });
   return orders.map(toOrderSummary);
 }
 
-/** Détail d'une commande pour son propriétaire ou un Admin (sinon 404, sans fuite d'existence). */
+/** Détail d'une commande pour son propriétaire, le livreur assigné ou un Admin (sinon 404, sans fuite d'existence). */
 export async function getOrder(auth: AuthContext, id: string): Promise<OrderDetailDto> {
   const order = await prisma.order.findUnique({ where: { id }, include: orderDetailInclude });
-  if (!order || (auth.role !== "ADMIN" && order.userId !== auth.userId)) {
+  if (!order || !isOrderVisibleTo(auth, order)) {
     throw ApiError.notFound("ORDER_NOT_FOUND", "Order not found");
   }
   return toOrderDetail(order);
