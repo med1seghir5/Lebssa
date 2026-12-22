@@ -11,7 +11,8 @@ function baseOptions(): CookieOptions {
   return {
     httpOnly: true,
     secure: env.NODE_ENV === "production",
-    sameSite: "lax",
+    // Cross-site en production (front Vercel ↔ API Render) : SameSite=None exige Secure.
+    sameSite: env.NODE_ENV === "production" ? "none" : "lax",
     path: "/api",
   };
 }
