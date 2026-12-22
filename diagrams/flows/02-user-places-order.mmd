@@ -1,0 +1,28 @@
+sequenceDiagram
+    participant User
+    participant Web Frontend
+    participant Catalog
+    participant Cart & Checkout
+    participant Auth & Roles
+    participant Order Management
+    participant LABSSA Database
+    participant Inventory
+    participant Notification
+    participant Email Service
+    participant Dashboard & Analytics
+
+    note right of User: How a user browses LABSSA as a guest, creates an account at Checkout, confirms an order and receives the confirmation email.
+    User->>Web Frontend: User browses the store as a guest without an account via Browses as guest, creates an account, orders & tracks status
+    Web Frontend->>Catalog: Searches, filters by category & views item details via Browse, search & filter items
+    Web Frontend->>Cart & Checkout: Adds to cart, edits quantities or removes items via Cart, quantities & Checkout
+    Web Frontend->>Auth & Roles: At Checkout: the guest creates an account or logs in (mandatory) via API requests: auth & permissions
+    Web Frontend->>Cart & Checkout: Enters personal details & delivery address, confirms order via Cart, quantities & Checkout
+    Cart & Checkout->>Order Management: Saves the confirmed order via Saves the confirmed order
+    Order Management->>LABSSA Database: Order recorded in the database via Stores orders & statuses
+    Cart & Checkout->>Inventory: Updates stock via Updates stock
+    Inventory->>LABSSA Database: Stock quantity saved via Stock quantities
+    Cart & Checkout->>Notification: Triggers the confirmation email via Triggers confirmation email
+    Notification->>Email Service: Sends confirmation email (order confirmed, delivery within 2 days) via Sends confirmation email (2-day delivery)
+    Email Service->>User: User receives the confirmation email via Delivers confirmation email
+    Dashboard & Analytics->>LABSSA Database: Dashboard statistics refreshed (revenue & stock) via Reads sales & stock for stats
+    note right of User: The order is saved, stock updated, the user receives the confirmation email (delivery within 2 days) and Dashboard statistics are refreshed.

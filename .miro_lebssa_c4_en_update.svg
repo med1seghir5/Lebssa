@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <textArea data-miro-id="3458764693919005041" x="0" y="0" width="2400" font-family="Noto Sans" font-size="64" font-weight="bold" fill="#1a1a1a">LEBSSA - C4 Model of the E-commerce Web App</textArea>
+  <textArea data-miro-id="3458764693919005042" x="0" y="112" width="3200" font-family="Noto Sans" font-size="24" fill="#595959">Online store for jewelry and necklaces. Next.js, Express.js, PostgreSQL, Prisma, Redis, Cloudinary, Resend. Model aligned with the V1 functional workflow.</textArea>
+
+  <g id="frame-l1" data-miro-id="3458764693919005031" transform="translate(0,170)" data-frame="Level 1 - System Context (C4 L1)">
+    <rect data-type="frame" x="0" y="0" width="1840" height="1120" fill="#ffffff" data-title="Level 1 - System Context (C4 L1)" />
+    <textArea data-miro-id="3458764693919005043" x="64" y="56" width="1500" font-family="Noto Sans" font-size="48" font-weight="bold" fill="#1a1a1a">Level 1 - System Context (C4 L1)</textArea>
+    <textArea data-miro-id="3458764693919005044" x="64" y="144" width="1700" font-family="Noto Sans" font-size="22" fill="#595959">Who uses LEBSSA and which external systems does the store depend on?</textArea>
+
+    <g id="l1-diagram" data-miro-id="3458764693919005035" data-diagram="L1 - System Context" data-width="1750" data-height="680" transform="translate(64,220)">
+      <rect id="l1-visiteur" data-miro-id="3458764693919005045" data-content="&lt;b&gt;Visitor&lt;/b&gt;&lt;br/&gt;Browses, searches, and filters the catalog; creates an account or signs in" />
+      <rect id="l1-client" data-miro-id="3458764693919005046" data-content="&lt;b&gt;Customer&lt;/b&gt;&lt;br/&gt;Manages their profile and cart; places and tracks orders" />
+      <rect id="l1-admin" data-miro-id="3458764693919005047" data-content="&lt;b&gt;Administrator&lt;/b&gt;&lt;br/&gt;Manages products, categories, stock, and orders; views the dashboard" />
+      <rect id="l1-system" data-miro-id="3458764693919005048" data-content="&lt;b&gt;LEBSSA Web App&lt;/b&gt;&lt;br/&gt;[Software System]&lt;br/&gt;Online store for jewelry and necklaces&lt;br/&gt;Next.js + Express.js" />
+      <rect id="l1-resend" data-miro-id="3458764693919005049" data-content="&lt;b&gt;Resend&lt;/b&gt;&lt;br/&gt;[External System]&lt;br/&gt;Transactional email service" />
+      <rect id="l1-cloudinary" data-miro-id="3458764693919005050" data-content="&lt;b&gt;Cloudinary&lt;/b&gt;&lt;br/&gt;[External System]&lt;br/&gt;Product image storage and delivery" />
+
+      <line id="l1-c1" data-miro-id="3458764693919005098" x1="300" y1="145" x2="700" y2="400" stroke="#6A8BBF" stroke-width="2" data-arrow="end" data-shape="straight" data-start="l1-visiteur" data-end="l1-system" data-start-side="right" data-end-side="left" data-content="Browses, searches, filters; signs up or signs in" />
+      <line id="l1-c2" data-miro-id="3458764693919005100" x1="300" y1="355" x2="700" y2="400" stroke="#6A8BBF" stroke-width="2" data-arrow="end" data-shape="straight" data-start="l1-client" data-end="l1-system" data-start-side="right" data-end-side="left" data-content="Manages cart and profile; places and tracks orders" />
+      <line id="l1-c3" data-miro-id="3458764693919005101" x1="300" y1="565" x2="700" y2="400" stroke="#6A8BBF" stroke-width="2" data-arrow="end" data-shape="straight" data-start="l1-admin" data-end="l1-system" data-start-side="right" data-end-side="left" data-content="Manages catalog, categories, stock, and orders" />
+      <line id="l1-c4" data-miro-id="3458764693919005103" x1="1100" y1="400" x2="1390" y2="230" stroke="#757575" stroke-width="2" data-arrow="end" data-shape="straight" data-start="l1-system" data-end="l1-resend" data-start-side="right" data-end-side="left" data-content="Requests transactional email delivery" />
+      <line id="l1-c5" data-miro-id="3458764693919005104" x1="1100" y1="400" x2="1390" y2="530" stroke="#757575" stroke-width="2" data-arrow="end" data-shape="straight" data-start="l1-system" data-end="l1-cloudinary" data-start-side="right" data-end-side="left" data-content="Stores and serves product images" />
+    </g>
+
+    <textArea data-miro-id="3458764693919005051" x="64" y="960" width="1700" font-family="Noto Sans" font-size="18" fill="#595959">V1 scope: a single Administrator, provisioned separately (public sign-up only creates Customer accounts). Resend delivers confirmations, status notifications, and password reset emails. Cloudinary provides image URLs to the browser.</textArea>
+  </g>
+
+  <g id="frame-l2" data-miro-id="3458764693919005032" transform="translate(2040,170)" data-frame="Level 2 - Containers (C4 L2)">
+    <rect data-type="frame" x="0" y="0" width="2040" height="1200" fill="#ffffff" data-title="Level 2 - Containers (C4 L2)" />
+    <textArea data-miro-id="3458764693919005052" x="64" y="56" width="1500" font-family="Noto Sans" font-size="48" font-weight="bold" fill="#1a1a1a">Level 2 - Containers (C4 L2)</textArea>
+    <textArea data-miro-id="3458764693919005053" x="64" y="144" width="1850" font-family="Noto Sans" font-size="22" fill="#595959">Deployable containers inside the LEBSSA Web App and external dependencies.</textArea>
+
+    <g id="l2-diagram" data-miro-id="3458764693919005036" data-diagram="L2 - Containers" data-width="1870" data-height="800" transform="translate(64,220)">
+      <rect id="l2-visiteur" data-miro-id="3458764693919005054" data-content="&lt;b&gt;Visitor&lt;/b&gt;&lt;br/&gt;Catalog, search, sign-up" />
+      <rect id="l2-client" data-miro-id="3458764693919005055" data-content="&lt;b&gt;Customer&lt;/b&gt;&lt;br/&gt;Cart, orders, tracking" />
+      <rect id="l2-admin" data-miro-id="3458764693919005056" data-content="&lt;b&gt;Administrator&lt;/b&gt;&lt;br/&gt;Catalog, stock, orders, dashboard" />
+
+      <g id="l2-system-group" data-miro-id="3458764693919005039" data-type="stencil" data-element="containers-generic" data-content="LEBSSA Web App [Software System]" transform="translate(330,20)">
+        <rect data-type="container" x="0" y="0" width="1120" height="740" fill="#FFFFFF" stroke="#757575" />
+        <rect id="l2-web" data-miro-id="3458764693919005057" data-content="&lt;b&gt;Web Frontend&lt;/b&gt;&lt;br/&gt;[Container: Next.js]&lt;br/&gt;Storefront, cart, checkout, customer area, and admin interface" />
+        <rect id="l2-api" data-miro-id="3458764693919005058" data-content="&lt;b&gt;Backend API&lt;/b&gt;&lt;br/&gt;[Container: Express.js, modular monolith]&lt;br/&gt;REST API, validation, authorization, server-side pricing and stock. Modules: Auth, Users, Roles &amp;amp; Permissions, Products, Categories, Cart, Orders, Inventory, Media, Email, Dashboard." />
+        <rect id="l2-postgres" data-miro-id="3458764693919005059" data-content="&lt;b&gt;PostgreSQL&lt;/b&gt;&lt;br/&gt;[Store: database]&lt;br/&gt;Products, categories, accounts, carts, orders, order lines, stock, and audit log" />
+        <rect id="l2-redis" data-miro-id="3458764693919005060" data-content="&lt;b&gt;Redis&lt;/b&gt;&lt;br/&gt;[Store: cache and sessions]&lt;br/&gt;Sessions, catalog cache, login-attempt rate limiting" />
+      </g>
+
+      <rect id="l2-resend" data-miro-id="3458764693919005061" data-content="&lt;b&gt;Resend&lt;/b&gt;&lt;br/&gt;[External System]&lt;br/&gt;Transactional emails: confirmation, status updates, password reset" />
+      <rect id="l2-cloudinary" data-miro-id="3458764693919005062" data-content="&lt;b&gt;Cloudinary&lt;/b&gt;&lt;br/&gt;[External System]&lt;br/&gt;Storage, optimization, and delivery of product images" />
+
+      <line id="l2-c1" data-miro-id="3458764693919005105" x1="270" y1="210" x2="370" y2="350" stroke="#6A8BBF" stroke-width="2" data-arrow="end" data-shape="straight" data-start="l2-visiteur" data-end="l2-web" data-start-side="right" data-end-side="left" data-content="Catalog, account, search" />
+      <line id="l2-c2" data-miro-id="3458764693919005106" x1="270" y1="380" x2="370" y2="350" stroke="#6A8BBF" stroke-width="2" data-arrow="end" data-shape="straight" data-start="l2-client" data-end="l2-web" data-start-side="right" data-end-side="left" data-content="Cart, orders, tracking" />
+      <line id="l2-c3" data-miro-id="3458764693919005107" x1="270" y1="550" x2="370" y2="350" stroke="#6A8BBF" stroke-width="2" data-arrow="end" data-shape="straight" data-start="l2-admin" data-end="l2-web" data-start-side="right" data-end-side="left" data-content="Catalog, stock, orders management" />
+      <line id="l2-c4" data-miro-id="3458764693919005108" x1="670" y1="350" x2="800" y2="330" stroke="#84AC43" stroke-width="2" data-arrow="end" data-shape="straight" data-start="l2-web" data-end="l2-api" data-start-side="right" data-end-side="left" data-content="REST API calls (HTTPS, JSON)" />
+      <line id="l2-c5" data-miro-id="3458764693919005109" x1="1010" y1="460" x2="930" y2="580" stroke="#CBB333" stroke-width="2" data-arrow="end" data-shape="straight" data-start="l2-api" data-end="l2-postgres" data-start-side="bottom" data-end-side="top" data-content="Reads and writes via Prisma" />
+      <line id="l2-c6" data-miro-id="3458764693919005111" x1="1010" y1="460" x2="1280" y2="580" stroke="#CBB333" stroke-width="2" data-arrow="end" data-shape="straight" data-start="l2-api" data-end="l2-redis" data-start-side="bottom" data-end-side="top" data-content="Sessions, cache, rate limiting" />
+      <line id="l2-c7" data-miro-id="3458764693919005112" x1="1220" y1="330" x2="1530" y2="235" stroke="#757575" stroke-width="2" data-arrow="end" data-shape="straight" data-start="l2-api" data-end="l2-resend" data-start-side="right" data-end-side="left" data-content="Sends transactional emails" />
+      <line id="l2-c8" data-miro-id="3458764693919005113" x1="1220" y1="330" x2="1530" y2="455" stroke="#757575" stroke-width="2" data-arrow="end" data-shape="straight" data-start="l2-api" data-end="l2-cloudinary" data-start-side="right" data-end-side="left" data-content="Image upload and storage" />
+    </g>
+
+    <textArea data-miro-id="3458764693919005063" x="64" y="1050" width="1900" font-family="Noto Sans" font-size="18" fill="#595959">Implementation assumptions: Prisma ORM is used by the Backend API to access PostgreSQL; Redis holds sessions, cache, and login-attempt rate limiting. Online payment and the delivery driver are not confirmed V1 components (points to confirm, workflow section 8).</textArea>
+  </g>
+
+  <g id="frame-l3" data-miro-id="3458764693919005033" transform="translate(0,1530)" data-frame="Level 3 - Backend API Components (C4 L3)">
+    <rect data-type="frame" x="0" y="0" width="2100" height="1600" fill="#ffffff" data-title="Level 3 - Backend API Components (C4 L3)" />
+    <textArea data-miro-id="3458764693919005064" x="64" y="56" width="1800" font-family="Noto Sans" font-size="48" font-weight="bold" fill="#1a1a1a">Level 3 - Backend API Components (C4 L3)</textArea>
+    <textArea data-miro-id="3458764693919005065" x="64" y="144" width="1950" font-family="Noto Sans" font-size="22" fill="#595959">Business modules of the Express.js monolith, data access, and external integrations.</textArea>
+
+    <g id="l3-diagram" data-miro-id="3458764693919005037" data-diagram="L3 - Backend API Components" data-width="1940" data-height="1180" transform="translate(64,220)">
+      <rect id="l3-web" data-miro-id="3458764693919005066" data-content="&lt;b&gt;Web Frontend&lt;/b&gt;&lt;br/&gt;[Container: Next.js]&lt;br/&gt;Storefront, cart, checkout, customer area, and admin interface" />
+      <rect id="l3-redis" data-miro-id="3458764693919005067" data-content="&lt;b&gt;Redis&lt;/b&gt;&lt;br/&gt;[Store]&lt;br/&gt;Sessions, cache, login-attempt rate limiting" />
+
+      <g id="l3-backend-group" data-miro-id="3458764693919005040" data-type="stencil" data-element="containers-generic" data-content="Backend API - Express.js (modular monolith)" transform="translate(320,150)">
+        <rect data-type="container" x="0" y="0" width="1140" height="760" fill="#FFFFFF" stroke="#757575" />
+
+        <rect id="l3-auth" data-miro-id="3458764693919005068" data-content="&lt;b&gt;Auth&lt;/b&gt;&lt;br/&gt;Sign-up, sign-in, session, sign-out, password reset" />
+        <rect id="l3-roles" data-miro-id="3458764693919005069" data-content="&lt;b&gt;Roles &amp;amp; Permissions&lt;/b&gt;&lt;br/&gt;Access control for Customer and Administrator roles" />
+        <rect id="l3-users" data-miro-id="3458764693919005070" data-content="&lt;b&gt;Users&lt;/b&gt;&lt;br/&gt;Customer profile and account information lookup" />
+
+        <rect id="l3-products" data-miro-id="3458764693919005071" data-content="&lt;b&gt;Products&lt;/b&gt;&lt;br/&gt;Catalog, product pages, search, and filters" />
+        <rect id="l3-categories" data-miro-id="3458764693919005072" data-content="&lt;b&gt;Categories&lt;/b&gt;&lt;br/&gt;Create, update, and deactivate categories" />
+        <rect id="l3-media" data-miro-id="3458764693919005073" data-content="&lt;b&gt;Media&lt;/b&gt;&lt;br/&gt;Product image management with Cloudinary" />
+
+        <rect id="l3-cart" data-miro-id="3458764693919005074" data-content="&lt;b&gt;Cart&lt;/b&gt;&lt;br/&gt;Add, update, remove, and calculate the cart" />
+        <rect id="l3-orders" data-miro-id="3458764693919005075" data-content="&lt;b&gt;Orders&lt;/b&gt;&lt;br/&gt;Checkout, order creation, history, and statuses" />
+        <rect id="l3-inventory" data-miro-id="3458764693919005076" data-content="&lt;b&gt;Inventory&lt;/b&gt;&lt;br/&gt;Stock control, decrement, and adjustment" />
+
+        <rect id="l3-dashboard" data-miro-id="3458764693919005077" data-content="&lt;b&gt;Dashboard&lt;/b&gt;&lt;br/&gt;Metrics (orders, sales, low stock) and admin views" />
+        <rect id="l3-prisma" data-miro-id="3458764693919005078" data-content="&lt;b&gt;Prisma ORM&lt;/b&gt;&lt;br/&gt;Shared data access: queries and transactions" />
+        <rect id="l3-email" data-miro-id="3458764693919005079" data-content="&lt;b&gt;Email&lt;/b&gt;&lt;br/&gt;Confirmations, status notifications, and security emails via Resend" />
+      </g>
+
+      <rect id="l3-postgres" data-miro-id="3458764693919005080" data-content="&lt;b&gt;PostgreSQL&lt;/b&gt;&lt;br/&gt;[Store: database]&lt;br/&gt;Products, categories, accounts, carts, orders, order lines and stock, audit log" />
+      <rect id="l3-cloudinary" data-miro-id="3458764693919005083" data-content="&lt;b&gt;Cloudinary&lt;/b&gt;&lt;br/&gt;[External System]&lt;br/&gt;Product image storage and delivery" />
+      <rect id="l3-resend" data-miro-id="3458764693919005084" data-content="&lt;b&gt;Resend&lt;/b&gt;&lt;br/&gt;[External System]&lt;br/&gt;Transactional emails" />
+
+      <line id="l3-c1" data-miro-id="3458764693919005114" x1="280" y1="520" x2="360" y2="305" stroke="#4FB1D3" stroke-width="2" data-arrow="end" data-shape="straight" data-start="l3-web" data-end="l3-auth" data-start-side="right" data-end-side="left" data-content="Auth and session" />
+      <line id="l3-c2" data-miro-id="3458764693919005115" x1="280" y1="520" x2="360" y2="475" stroke="#4FB1D3" stroke-width="2" data-arrow="end" data-shape="straight" data-start="l3-web" data-end="l3-products" data-start-side="right" data-end-side="left" data-content="Catalog" />
+      <line id="l3-c3" data-miro-id="3458764693919005116" x1="280" y1="520" x2="360" y2="645" stroke="#4FB1D3" stroke-width="2" data-arrow="end" data-shape="straight" data-start="l3-web" data-end="l3-cart" data-start-side="right" data-end-side="left" data-content="Cart" />
+      <line id="l3-c4" data-miro-id="3458764693919005117" x1="280" y1="520" x2="360" y2="815" stroke="#4FB1D3" stroke-width="2" data-arrow="end" data-shape="straight" data-start="l3-web" data-end="l3-dashboard" data-start-side="right" data-end-side="left" data-content="Admin dashboard" />
+
+      <line id="l3-c5" data-miro-id="3458764693919005118" x1="510" y1="250" x2="510" y2="140" stroke="#CBB333" stroke-width="2" data-arrow="end" data-shape="straight" data-start="l3-auth" data-end="l3-redis" data-start-side="top" data-end-side="bottom" data-content="Sessions" />
+
+      <line id="l3-c6" data-miro-id="3458764693919005119" x1="660" y1="305" x2="740" y2="305" stroke="#6A8BBF" stroke-width="2" data-arrow="end" data-shape="straight" data-start="l3-auth" data-end="l3-roles" data-start-side="right" data-end-side="left" data-content="Role and permissions" />
+      <line id="l3-c7" data-miro-id="3458764693919005120" x1="1040" y1="305" x2="1120" y2="305" stroke="#6A8BBF" stroke-width="2" data-arrow="end" data-shape="straight" data-start="l3-roles" data-end="l3-users" data-start-side="right" data-end-side="left" data-content="Profile access" />
+
+      <line id="l3-c8" data-miro-id="3458764693919005121" x1="510" y1="530" x2="510" y2="590" stroke="#84AC43" stroke-width="2" data-arrow="end" data-shape="straight" data-start="l3-products" data-end="l3-cart" data-start-side="bottom" data-end-side="top" data-content="Validates product" />
+      <line id="l3-c9" data-miro-id="3458764693919005122" x1="660" y1="475" x2="740" y2="475" stroke="#84AC43" stroke-width="2" data-arrow="end" data-shape="straight" data-start="l3-products" data-end="l3-categories" data-start-side="right" data-end-side="left" data-content="Category" />
+      <line id="l3-c10" data-miro-id="3458764693919005123" x1="510" y1="420" x2="1270" y2="420" stroke="#84AC43" stroke-width="2" data-arrow="end" data-shape="elbowed" data-start="l3-products" data-end="l3-media" data-start-side="top" data-end-side="top" data-content="Delegates image upload" />
+      <line id="l3-c11" data-miro-id="3458764693919005124" x1="1420" y1="475" x2="1580" y2="475" stroke="#757575" stroke-width="2" data-arrow="end" data-shape="straight" data-start="l3-media" data-end="l3-cloudinary" data-start-side="right" data-end-side="left" data-content="Product images" />
+
+      <line id="l3-c12" data-miro-id="3458764693919005125" x1="660" y1="645" x2="740" y2="645" stroke="#CA7933" stroke-width="2" data-arrow="end" data-shape="straight" data-start="l3-cart" data-end="l3-orders" data-start-side="right" data-end-side="left" data-content="Checkout" />
+      <line id="l3-c13" data-miro-id="3458764693919005126" x1="1040" y1="645" x2="1120" y2="645" stroke="#CA7933" stroke-width="2" data-arrow="end" data-shape="straight" data-start="l3-orders" data-end="l3-inventory" data-start-side="right" data-end-side="left" data-content="Stock" />
+      <line id="l3-c14" data-miro-id="3458764693919005127" x1="890" y1="590" x2="510" y2="530" stroke="#CA7933" stroke-width="2" data-arrow="end" data-shape="straight" data-start="l3-orders" data-end="l3-products" data-start-side="top" data-end-side="bottom" data-content="Revalidates price and status" />
+      <line id="l3-c15" data-miro-id="3458764693919005128" x1="890" y1="700" x2="890" y2="760" stroke="#CA7933" stroke-width="2" data-arrow="end" data-shape="straight" data-start="l3-orders" data-end="l3-prisma" data-start-side="bottom" data-end-side="top" data-content="Transaction" />
+      <line id="l3-c16" data-miro-id="3458764693919005129" x1="890" y1="700" x2="1270" y2="760" stroke="#CA7933" stroke-width="2" data-arrow="end" data-shape="straight" data-start="l3-orders" data-end="l3-email" data-start-side="bottom" data-end-side="top" data-content="Confirmation email" />
+
+      <line id="l3-c17" data-miro-id="3458764693919005130" x1="660" y1="815" x2="740" y2="815" stroke="#7D6DD4" stroke-width="2" data-arrow="end" data-shape="straight" data-start="l3-dashboard" data-end="l3-prisma" data-start-side="right" data-end-side="left" data-content="Metrics" />
+      <line id="l3-c18" data-miro-id="3458764693919005131" x1="890" y1="870" x2="890" y2="1010" stroke="#CBB333" stroke-width="2" data-arrow="end" data-shape="straight" data-start="l3-prisma" data-end="l3-postgres" data-start-side="bottom" data-end-side="top" data-content="SQL and transactions" />
+      <line id="l3-c19" data-miro-id="3458764693919005133" x1="1420" y1="815" x2="1580" y2="815" stroke="#757575" stroke-width="2" data-arrow="end" data-shape="straight" data-start="l3-email" data-end="l3-resend" data-start-side="right" data-end-side="left" data-content="Resend API" />
+    </g>
+
+    <textArea data-miro-id="3458764693919005085" x="64" y="1435" width="1950" font-family="Noto Sans" font-size="18" fill="#595959">Prisma ORM is the single access point to PostgreSQL: creating the order, adding its lines, and decrementing stock all run within the same transaction. Redis holds sessions, cache, and login-attempt rate limiting. Resend delivery failures are logged and retried without changing the order's business state.</textArea>
+  </g>
+
+  <g id="frame-order-flow" data-miro-id="3458764693919005034" transform="translate(2300,1530)" data-frame="Order Lifecycle (V1 workflow)">
+    <rect data-type="frame" x="0" y="0" width="1600" height="1160" fill="#ffffff" data-title="Order Lifecycle (V1 workflow)" />
+    <textArea data-miro-id="3458764693919005086" x="64" y="56" width="1500" font-family="Noto Sans" font-size="48" font-weight="bold" fill="#1a1a1a">Order Lifecycle (V1 workflow)</textArea>
+    <textArea data-miro-id="3458764693919005087" x="64" y="144" width="1450" font-family="Noto Sans" font-size="22" fill="#595959">Order statuses and transitions, based on the functional workflow V1 (sections 4 and 5).</textArea>
+
+    <g id="order-diagram" data-miro-id="3458764693919005038" data-diagram="Order Lifecycle" data-width="1460" data-height="500" transform="translate(64,230)">
+      <rect id="st-pending" data-miro-id="3458764693919005088" data-content="&lt;b&gt;Pending&lt;/b&gt;&lt;br/&gt;Order created, awaiting validation. Stock decremented, cart cleared." />
+      <rect id="st-confirmed" data-miro-id="3458764693919005089" data-content="&lt;b&gt;Confirmed&lt;/b&gt;&lt;br/&gt;Order accepted. Preparation can begin." />
+      <rect id="st-processing" data-miro-id="3458764693919005090" data-content="&lt;b&gt;Processing&lt;/b&gt;&lt;br/&gt;Items prepared and packed." />
+      <rect id="st-shipped" data-miro-id="3458764693919005091" data-content="&lt;b&gt;Shipped&lt;/b&gt;&lt;br/&gt;Order shipped. Delivery in progress." />
+      <rect id="st-delivered" data-miro-id="3458764693919005092" data-content="&lt;b&gt;Delivered&lt;/b&gt;&lt;br/&gt;Order delivered to the customer. Process complete." />
+      <rect id="st-cancelled" data-miro-id="3458764693919005093" data-content="&lt;b&gt;Cancelled&lt;/b&gt;&lt;br/&gt;Order cancelled according to the rules. Restore stock if it was decremented." />
+
+      <line id="sc1" data-miro-id="3458764693919005134" x1="260" y1="110" x2="330" y2="110" stroke="#1a1a1a" stroke-width="2" data-arrow="end" data-shape="straight" data-start="st-pending" data-end="st-confirmed" data-start-side="right" data-end-side="left" data-content="Admin confirms" />
+      <line id="sc2" data-miro-id="3458764693919005135" x1="550" y1="110" x2="620" y2="110" stroke="#1a1a1a" stroke-width="2" data-arrow="end" data-shape="straight" data-start="st-confirmed" data-end="st-processing" data-start-side="right" data-end-side="left" data-content="Preparation" />
+      <line id="sc3" data-miro-id="3458764693919005136" x1="840" y1="110" x2="910" y2="110" stroke="#1a1a1a" stroke-width="2" data-arrow="end" data-shape="straight" data-start="st-processing" data-end="st-shipped" data-start-side="right" data-end-side="left" data-content="Shipment" />
+      <line id="sc4" data-miro-id="3458764693919005137" x1="1130" y1="110" x2="1200" y2="110" stroke="#1a1a1a" stroke-width="2" data-arrow="end" data-shape="straight" data-start="st-shipped" data-end="st-delivered" data-start-side="right" data-end-side="left" data-content="Delivery confirmed" />
+
+      <line id="sc5" data-miro-id="3458764693919005138" x1="150" y1="180" x2="730" y2="330" stroke="#A57962" stroke-width="2" stroke-dasharray="5,5" data-arrow="end" data-shape="straight" data-start="st-pending" data-end="st-cancelled" data-start-side="bottom" data-end-side="top" />
+      <line id="sc6" data-miro-id="3458764693919005139" x1="440" y1="180" x2="730" y2="330" stroke="#A57962" stroke-width="2" stroke-dasharray="5,5" data-arrow="end" data-shape="straight" data-start="st-confirmed" data-end="st-cancelled" data-start-side="bottom" data-end-side="top" />
+      <line id="sc7" data-miro-id="3458764693919005140" x1="730" y1="180" x2="730" y2="330" stroke="#A57962" stroke-width="2" stroke-dasharray="5,5" data-arrow="end" data-shape="straight" data-start="st-processing" data-end="st-cancelled" data-start-side="bottom" data-end-side="top" data-content="Cancellation controlled (rules to confirm)" />
+    </g>
+
+    <rect id="rule-atomic" data-miro-id="3458764693919005094" x="64" y="770" width="464" height="150" rx="12" fill="#fffbed" stroke="#ffdc4a" stroke-width="2" data-text-color="#1a1a1a" data-font-size="16" data-text-align="left" data-text-align-vertical="middle" data-content="&lt;b&gt;Atomic transaction&lt;/b&gt;&lt;br/&gt;Creating the order, adding its lines, and decrementing stock all happen in the same transaction. Any failure rolls everything back." />
+    <rect id="rule-cart" data-miro-id="3458764693919005095" x="568" y="770" width="464" height="150" rx="12" fill="#f0f5fd" stroke="#659df2" stroke-width="2" data-text-color="#1a1a1a" data-font-size="16" data-text-align="left" data-text-align-vertical="middle" data-content="&lt;b&gt;Cart without reservation&lt;/b&gt;&lt;br/&gt;The cart does not reserve stock. Availability and prices are revalidated server-side at checkout; the customer confirms the new total if a price has changed." />
+    <rect id="rule-email" data-miro-id="3458764693919005096" x="1072" y="770" width="464" height="150" rx="12" fill="#eaf9ef" stroke="#2dc75c" stroke-width="2" data-text-color="#1a1a1a" data-font-size="16" data-text-align="left" data-text-align-vertical="middle" data-content="&lt;b&gt;Non-blocking email&lt;/b&gt;&lt;br/&gt;Sending via Resend is an independent task: failures are logged and retried without canceling the already-created order." />
+
+    <textArea data-miro-id="3458764693919005097" x="64" y="960" width="1450" font-family="Noto Sans" font-size="18" fill="#595959">Cancellation: the transition to Cancelled is controlled by the current status; stock is restored in a traceable way if it has already been decremented. Allowed statuses and the customer cancellation window still need validation (workflow section 8). Payment method and the delivery driver call process also remain to be confirmed.</textArea>
+  </g>
+</svg>
