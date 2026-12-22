@@ -33,5 +33,5 @@ export async function uploadProductImage(file: {
 
 /** Supprime une image produit de Cloudinary (identifiant public stocké en base). */
 export async function destroyProductImage(publicId: string): Promise<void> {
-  await cloudinary.uploader.destroy(publicId, { resource_type: "image" });
+  await cloudinary.uploader.destroy(publicId, { resource_type: "image", invalidate: true });
 }

@@ -1,6 +1,6 @@
 // Jeu de données FACTICES pour prévisualiser le frontend (hors API HTTP).
 // Usage : npm run seed:fake — vide les tables métier puis réinsère des données de démo.
-// Refusé en production. Visuels : chemins locaux `public/images/products/…` (dérogation temporaire).
+// Refusé en production. Visuels : URLs Cloudinary (res.cloudinary.com/daqvmqmji/.../lebssa/products/...).
 import { prisma } from "../config/database";
 import { env } from "../config/env";
 import { hashPassword } from "../modules/auth/auth.password";
@@ -21,11 +21,13 @@ interface ProductSeed {
   variants: VariantSeed[];
 }
 
-const COLORIS = "/images/products/coloris" as const;
-const STUDIO = "/images/products/studio-white" as const;
-const TSHIRTS = "/images/products/tshirts" as const;
-const CHAUSSURES = "/images/products/chaussures" as const;
-const DOUDOUNES = "/images/products/doudounes" as const;
+const CLOUDINARY_PRODUCTS = "https://res.cloudinary.com/daqvmqmji/image/upload/lebssa/products";
+const CLOUDINARY_PREFIX = CLOUDINARY_PRODUCTS + "/";
+const COLORIS = `${CLOUDINARY_PRODUCTS}/coloris` as const;
+const STUDIO = `${CLOUDINARY_PRODUCTS}/studio-white` as const;
+const TSHIRTS = `${CLOUDINARY_PRODUCTS}/tshirts` as const;
+const CHAUSSURES = `${CLOUDINARY_PRODUCTS}/chaussures` as const;
+const DOUDOUNES = `${CLOUDINARY_PRODUCTS}/doudounes` as const;
 
 function grid(
   colors: string[],
@@ -496,7 +498,7 @@ async function main(): Promise<void> {
         images: {
           create: seed.images.map((url, position) => ({
             url,
-            cloudinaryPublicId: `fake/${seed.slug}/${position}`,
+            cloudinaryPublicId: "lebssa/products/" + url.slice(CLOUDINARY_PREFIX.length).replace(/\.[^.]+$/, ""),
             alt: seed.name,
             position,
           })),
