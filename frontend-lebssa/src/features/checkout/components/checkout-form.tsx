@@ -13,14 +13,12 @@ import { formatPrice } from "@/i18n/format";
 import { useI18n } from "@/i18n/provider";
 import { localizeColor } from "@/lib/color-label";
 import { ApiError } from "@/lib/api-client";
-import { cn, interpolate } from "@/lib/utils";
+import { interpolate } from "@/lib/utils";
 import type { User } from "@/types/auth";
 import type { CheckoutInput, OrderDetail } from "@/types/orders";
 import {
   createCheckoutSchema,
-  createPaymentSchema,
   type CheckoutValues,
-  type PaymentValues,
 } from "../schemas/checkout.schema";
 import { ALGERIAN_WILAYAS } from "../wilayas";
 import { cartService } from "@/features/cart/services/cart.service";
@@ -64,13 +62,6 @@ export function CheckoutForm({ user, onPlaced }: CheckoutFormProps) {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
-  const [payment, setPayment] = useState<PaymentValues>({
-    method: "card",
-    cardholder: "",
-    cardNumber: "",
-    expiry: "",
-    cvv: "",
-  });
 
   const items = cart?.items ?? [];
 
@@ -78,19 +69,6 @@ export function CheckoutForm({ user, onPlaced }: CheckoutFormProps) {
     (field: keyof CheckoutValues) => (event: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
       const value = event.target.value;
       setValues((prev) => ({ ...prev, [field]: value }));
-      if (errors[field]) {
-        setErrors((prev) => {
-          const next = { ...prev };
-          delete next[field];
-          return next;
-        });
-      }
-    };
-
-  const setPaymentField =
-    (field: Exclude<keyof PaymentValues, "method">) => (event: ChangeEvent<HTMLInputElement>) => {
-      const value = event.target.value;
-      setPayment((prev) => ({ ...prev, [field]: value }));
       if (errors[field]) {
         setErrors((prev) => {
           const next = { ...prev };
@@ -111,19 +89,9 @@ export function CheckoutForm({ user, onPlaced }: CheckoutFormProps) {
       tooLong: dict.checkout.errors.tooLong,
     });
     const parsed = schema.safeParse(values);
-    const parsedPayment = createPaymentSchema({
-      required: dict.common.required,
-      tooLong: dict.checkout.errors.tooLong,
-      cardNumber: dict.checkout.errors.cardNumber,
-      expiry: dict.checkout.errors.expiry,
-      cvv: dict.checkout.errors.cvv,
-    }).safeParse(payment);
 
-    if (!parsed.success || !parsedPayment.success) {
-      const fieldErrors = {
-        ...(parsed.success ? {} : toFieldErrors(parsed.error)),
-        ...(parsedPayment.success ? {} : toFieldErrors(parsedPayment.error)),
-      };
+    if (!parsed.success) {
+      const fieldErrors = toFieldErrors(parsed.error);
       setErrors(fieldErrors);
       const firstKey = Object.keys(fieldErrors)[0];
       if (firstKey) {
@@ -262,84 +230,6 @@ export function CheckoutForm({ user, onPlaced }: CheckoutFormProps) {
           </div>
         </fieldset>
 
-        <fieldset className="space-y-2 border-t border-line pt-10">
-          <legend className="eyebrow text-ink-muted">03 — {dict.checkout.payment.title}</legend>
-          <div
-            role="radiogroup"
-            aria-label={dict.checkout.payment.method}
-            className="flex flex-wrap gap-2 pt-4"
-          >
-            <PaymentMethodTab
-              selected={payment.method === "card"}
-              onClick={() => setPayment((prev) => ({ ...prev, method: "card" }))}
-            >
-              {dict.checkout.payment.card}
-            </PaymentMethodTab>
-            <PaymentMethodTab
-              selected={payment.method === "cash"}
-              onClick={() => setPayment((prev) => ({ ...prev, method: "cash" }))}
-            >
-              {dict.checkout.payment.cash}
-            </PaymentMethodTab>
-          </div>
-          {payment.method === "card" ? (
-            <div className="grid gap-x-6 gap-y-6 pt-4 sm:grid-cols-2">
-              <Field
-                id="checkout-cardholder"
-                label={dict.checkout.payment.cardholder}
-                autoComplete="cc-name"
-                value={payment.cardholder}
-                onChange={setPaymentField("cardholder")}
-                error={errors.cardholder}
-                containerClassName="sm:col-span-2"
-              />
-              <Field
-                id="checkout-cardNumber"
-                label={dict.checkout.payment.number}
-                dir="ltr"
-                inputMode="numeric"
-                autoComplete="cc-number"
-                placeholder="0000 0000 0000 0000"
-                maxLength={23}
-                value={payment.cardNumber}
-                onChange={setPaymentField("cardNumber")}
-                error={errors.cardNumber}
-                containerClassName="sm:col-span-2"
-              />
-              <Field
-                id="checkout-expiry"
-                label={dict.checkout.payment.expiry}
-                dir="ltr"
-                inputMode="numeric"
-                autoComplete="cc-exp"
-                placeholder="MM/AA"
-                maxLength={5}
-                value={payment.expiry}
-                onChange={setPaymentField("expiry")}
-                error={errors.expiry}
-              />
-              <Field
-                id="checkout-cvv"
-                label={dict.checkout.payment.cvv}
-                type="password"
-                dir="ltr"
-                inputMode="numeric"
-                autoComplete="cc-csc"
-                maxLength={4}
-                value={payment.cvv}
-                onChange={setPaymentField("cvv")}
-                error={errors.cvv}
-              />
-              <p className="text-xs leading-relaxed text-ink-muted sm:col-span-2">
-                {dict.checkout.payment.note}
-              </p>
-            </div>
-          ) : (
-            <p className="pt-4 text-sm leading-relaxed text-ink-soft">
-              {dict.checkout.payment.cashNote}
-            </p>
-          )}
-        </fieldset>
       </form>
 
       <aside className="lg:col-span-5">
@@ -436,31 +326,4 @@ export function CheckoutForm({ user, onPlaced }: CheckoutFormProps) {
 /** Message de succès : n° de commande quand l'API le fournit. */
 export function orderNumberLabel(template: string, order: OrderDetail | null): string | null {
   return order?.number ? interpolate(template, { number: order.number }) : null;
-}
-
-function PaymentMethodTab({
-  selected,
-  onClick,
-  children,
-}: {
-  selected: boolean;
-  onClick: () => void;
-  children: string;
-}) {
-  return (
-    <button
-      type="button"
-      role="radio"
-      aria-checked={selected}
-      onClick={onClick}
-      className={cn(
-        "h-10 rounded-xs border px-4 font-mono text-[11px] uppercase tracking-[0.08em] transition-colors duration-300",
-        selected
-          ? "border-ink bg-ink text-canvas"
-          : "border-line-strong text-ink-soft hover:border-ink hover:text-ink",
-      )}
-    >
-      {children}
-    </button>
-  );
 }

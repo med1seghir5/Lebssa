@@ -52,7 +52,20 @@ interface SessionRecord {
 }
 
 interface SessionWithUser extends SessionRecord {
-  user: PublicUser;
+  user: PublicUser & { deactivatedAt: Date | null };
+}
+
+const sessionUserSelect = { ...publicUserSelect, deactivatedAt: true } as const;
+
+function withoutAccountState(user: PublicUser & { deactivatedAt?: Date | null }): PublicUser {
+  return {
+    id: user.id,
+    firstName: user.firstName,
+    lastName: user.lastName,
+    email: user.email,
+    role: user.role,
+    createdAt: user.createdAt,
+  };
 }
 
 function invalidCredentials(): ApiError {
@@ -136,13 +149,14 @@ export async function loginUser(input: LoginInput): Promise<LoginResult> {
     select: {
       ...publicUserSelect,
       passwordHash: true,
+      deactivatedAt: true,
     },
   });
 
   const candidateHash = user?.passwordHash ?? DUMMY_PASSWORD_HASH;
   const passwordMatches = await verifyPassword(input.password, candidateHash);
 
-  if (!user || !passwordMatches) {
+  if (!user || user.deactivatedAt !== null || !passwordMatches) {
     throw invalidCredentials();
   }
 
@@ -182,14 +196,14 @@ export async function loginUser(input: LoginInput): Promise<LoginResult> {
 export async function getCurrentUser(userId: string): Promise<PublicUser> {
   const user = await prisma.user.findUnique({
     where: { id: userId },
-    select: publicUserSelect,
+    select: sessionUserSelect,
   });
 
-  if (!user) {
+  if (!user || user.deactivatedAt !== null) {
     throw ApiError.unauthorized("AUTH_REQUIRED", "Authentication required");
   }
 
-  return user as PublicUser;
+  return withoutAccountState(user);
 }
 
 export async function refreshTokens(rawRefreshToken: string): Promise<LoginResult> {
@@ -206,13 +220,14 @@ export async function refreshTokens(rawRefreshToken: string): Promise<LoginResul
       previousRotatedAt: true,
       expiresAt: true,
       revokedAt: true,
-      user: { select: publicUserSelect },
+      user: { select: sessionUserSelect },
     },
   })) as SessionWithUser | null;
 
   if (
     !session ||
     session.userId !== claims.userId ||
+    session.user.deactivatedAt !== null ||
     !isActiveSession(session, now)
   ) {
     throw invalidRefreshToken();
@@ -256,7 +271,7 @@ export async function refreshTokens(rawRefreshToken: string): Promise<LoginResul
   });
 
   if (rotated.count === 1) {
-    return toLoginResult(session.user, {
+    return toLoginResult(withoutAccountState(session.user), {
       accessToken: nextAccessToken.token,
       refreshToken: nextRefreshToken.token,
       accessExpiresAt: nextAccessToken.expiresAt,

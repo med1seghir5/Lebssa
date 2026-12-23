@@ -16,10 +16,10 @@ export interface CategoriesResult {
  * Liste des catégories de la boutique. Tant que la liste est vide ou le serveur
  * injoignable, retombe sur les familles du dictionnaire pour garder la boutique navigable.
  */
-export function useCategories(): CategoriesResult {
+export function useCategories(initialCategories?: Category[]): CategoriesResult {
   const { dict } = useI18n();
   const loader = useCallback((signal: AbortSignal) => categoriesService.list(signal), []);
-  const resource = useResource(loader, []);
+  const resource = useResource(loader, [], true, initialCategories);
 
   const fallback: Category[] = dict.shopByCategory.fallback.map((item) => ({
     id: `fallback-${item.slug}`,

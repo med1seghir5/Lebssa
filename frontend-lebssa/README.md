@@ -38,7 +38,7 @@ It consumes the LABSSA Backend API over HTTP/JSON and never talks to the databas
 - **Product page** — photo gallery, interactive 3D garment viewer (GLB + procedural models), variants, live stock
 - **Promo page** — `/promotions/sweat` color variants read from real catalog variants
 - **Cart** — shared cart state, drawer + page, quantities bounded by stock; guest cart cookie merged into the account cart at sign-in
-- **Checkout** — account required (register or sign in), contact info, delivery address, review, confirmation
+- **Checkout** — account required (register or sign in), contact info, delivery address, review, confirmation (no payment step: the C4 design has no payments module)
 - **Auth** — login, register, forgot / reset password
 - **Account** — profile, order history, order detail and live order status
 - **Admin** — role-gated (`ADMIN`) screens fully wired to the API:
@@ -49,6 +49,7 @@ It consumes the LABSSA Backend API over HTTP/JSON and never talks to the databas
   - Inventory quantities per variant with search & pagination
   - Accounts & roles CRUD with last-admin protection
 - **Design showcase** — `/atelier` documents the design system (noindex)
+- **SEO** — `sitemap.xml` (static routes + published products + visible categories, revalidated hourly), `robots.txt` (private areas disallowed), `metadataBase`, Open Graph tags, and per-page titles/descriptions/canonical URLs for products and categories
 
 ---
 
@@ -86,6 +87,7 @@ npm run dev                  # http://localhost:3000 → redirects to /fr
 | Variable | Description |
 |---|---|
 | `NEXT_PUBLIC_API_URL` | Base URL of the backend API (defaults to `http://localhost:4000`) |
+| `NEXT_PUBLIC_SITE_URL` | Public site origin used for canonical URLs, Open Graph, `sitemap.xml` and `robots.txt` (defaults to `http://localhost:3000`) |
 
 > Only public configuration belongs here. **Never** put secrets in `NEXT_PUBLIC_*` variables.
 
@@ -181,7 +183,7 @@ src/
 - `/fr/atelier` is the living reference for components and tokens.
 
 ### 3D
-- Real CC0 garments in `public/models/` (hoodie, jacket, tshirt, sneaker) rendered with React Three Fiber + drei.
+- Real CC0 garments in `public/models/` (jacket, sneaker) rendered with React Three Fiber + drei (`hoodie.glb` and `tshirt.glb` are not referenced by the model registry).
 - Procedural pieces generated in code (`src/components/three/procedural/`): puffer, hoodie, tshirt, shorts, cap.
 - Studio lighting, computed tints on the fly, lazy loading, off-screen pause, text fallback, `prefers-reduced-motion` respected.
 
@@ -193,7 +195,7 @@ All site images are served from **Cloudinary** (`res.cloudinary.com` is allowed 
 ## ☁️ Deployment
 
 - Hosted on **Vercel** (project `lebssa-frontend`).
-- Set `NEXT_PUBLIC_API_URL` to the public backend URL.
+- Set `NEXT_PUBLIC_API_URL` to the public backend URL and `NEXT_PUBLIC_SITE_URL` to the public frontend origin.
 - In production the API sets auth cookies with `SameSite=None; Secure` for cross-site use.
 
 ---

@@ -37,10 +37,14 @@ export function useAdminProductList(
 }
 
 /** Fiche article par slug (ou identifiant). */
-export function useProduct(slugOrId: string, enabled = slugOrId.length > 0): ResourceState<Product> {
+export function useProduct(
+  slugOrId: string,
+  enabled = slugOrId.length > 0,
+  initialData?: Product,
+): ResourceState<Product> {
   const loader = useCallback(
     (signal: AbortSignal) => productsService.get(slugOrId, signal),
     [slugOrId],
   );
-  return useResource(loader, [slugOrId], enabled);
+  return useResource(loader, [slugOrId], enabled, initialData);
 }

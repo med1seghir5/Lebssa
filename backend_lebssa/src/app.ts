@@ -3,6 +3,7 @@ import helmet from "helmet";
 import cors from "cors";
 import cookieParser from "cookie-parser";
 import morgan from "morgan";
+import compression from "compression";
 import { rateLimit } from "express-rate-limit";
 import { env } from "./config/env";
 import { csrfProtection } from "./middlewares/csrf";
@@ -35,6 +36,7 @@ export function createApp(): express.Express {
   app.use(express.json({ limit: "10kb" }));
   app.use(express.urlencoded({ extended: true, limit: "10kb" }));
   app.use(cookieParser());
+  app.use(compression());
   app.use(morgan(env.NODE_ENV === "production" ? "combined" : "dev"));
 
   const apiRateLimitStore = createRateLimitStore({ prefix: "api:global", failClosed: false });

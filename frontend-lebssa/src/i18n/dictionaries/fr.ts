@@ -424,23 +424,9 @@ export const fr = {
       orders: "Suivre ma commande",
       shop: "Retour à la boutique",
     },
-    payment: {
-      title: "Paiement",
-      method: "Mode de paiement",
-      card: "Carte bancaire",
-      cash: "Paiement à la livraison",
-      cashNote: "Vous réglerez votre commande en espèces au moment de la livraison.",
-      cardholder: "Titulaire de la carte",
-      number: "Numéro de carte",
-      expiry: "Expiration (MM/AA)",
-      cvv: "CVV",
-      note: "Aucun débit n’est effectué pour l’instant : la commande est enregistrée sans paiement réel.",
-    },
+
     errors: {
       tooLong: "Texte trop long.",
-      cardNumber: "Numéro de carte invalide.",
-      expiry: "Date d’expiration invalide.",
-      cvv: "CVV invalide.",
     },
     error: {
       title: "La commande n’a pas pu être confirmée",

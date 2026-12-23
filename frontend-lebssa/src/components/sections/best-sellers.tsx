@@ -1,5 +1,7 @@
 import { ProductRail } from "@/features/products/components/product-rail";
 import type { Dictionary } from "@/i18n/dictionaries/fr";
+import type { Paginated } from "@/types/api";
+import type { Product } from "@/types/catalog";
 
 /**
  * Meilleures ventes. L'API produits n'expose pas encore de tri par ventes :
@@ -8,10 +10,16 @@ import type { Dictionary } from "@/i18n/dictionaries/fr";
  * À remplacer par un tri « ventes » (ou un endpoint dédié) dès que le module
  * products l'exposera ; rien d'autre à changer ici.
  */
-const QUERY = { pageSize: 4 };
+export const BEST_SELLERS_QUERY = { pageSize: 4 };
 
 /** Meilleures ventes — rangée produit adossée au module Catalog. */
-export function BestSellersSection({ copy }: { copy: Dictionary["bestSellers"] }) {
+export function BestSellersSection({
+  copy,
+  initialData,
+}: {
+  copy: Dictionary["bestSellers"];
+  initialData?: Paginated<Product>;
+}) {
   return (
     <ProductRail
       id="best-sellers"
@@ -19,7 +27,8 @@ export function BestSellersSection({ copy }: { copy: Dictionary["bestSellers"] }
       title={copy.title}
       cta={copy.cta}
       loading={copy.loading}
-      query={QUERY}
+      query={BEST_SELLERS_QUERY}
+      initialData={initialData}
     />
   );
 }

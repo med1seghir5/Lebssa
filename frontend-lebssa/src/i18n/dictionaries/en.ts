@@ -422,23 +422,9 @@ export const en: Dictionary = {
       orders: "Track my order",
       shop: "Back to the shop",
     },
-    payment: {
-      title: "Payment",
-      method: "Payment method",
-      card: "Card",
-      cash: "Cash on delivery",
-      cashNote: "You will pay your order in cash upon delivery.",
-      cardholder: "Cardholder name",
-      number: "Card number",
-      expiry: "Expiry (MM/YY)",
-      cvv: "CVV",
-      note: "No charge is made yet: your order is recorded without an actual payment.",
-    },
+
     errors: {
       tooLong: "Text too long.",
-      cardNumber: "Invalid card number.",
-      expiry: "Invalid expiry date.",
-      cvv: "Invalid CVV.",
     },
     error: {
       title: "The order could not be confirmed",

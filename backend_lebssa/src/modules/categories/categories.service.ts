@@ -1,6 +1,7 @@
 // Catalog — logique métier : gestion des catégories, accès Prisma.
 import { prisma } from "../../config/database";
 import { ApiError } from "../../utils/api-response";
+import { readThrough } from "../../utils/cache";
 import { mapPrismaError } from "../../utils/prisma-errors";
 import { slugify } from "../../utils/slug";
 import { isUuid } from "../../utils/validation";
@@ -68,29 +69,41 @@ export interface CategoryReadOptions {
 export async function listCategories(
   options: CategoryReadOptions = {},
 ): Promise<CategoryDto[]> {
-  return prisma.category.findMany({
-    where: options.includeHidden ? undefined : { isVisible: true },
-    select: categorySelect,
-    orderBy: categoryOrder,
-  });
+  const load = (): Promise<CategoryDto[]> =>
+    prisma.category.findMany({
+      where: options.includeHidden ? undefined : { isVisible: true },
+      select: categorySelect,
+      orderBy: categoryOrder,
+    });
+
+  // Cache Redis 60 s pour la lecture publique ; Admin : lecture directe.
+  // shortcut: pas d'invalidation à l'écriture — un changement Admin devient public après la TTL.
+  return options.includeHidden ? load() : readThrough("catalog", "categories-list", {}, 60, load);
 }
 
 export async function getCategory(
   idOrSlug: string,
   options: CategoryReadOptions = {},
 ): Promise<CategoryDto> {
-  const category = await prisma.category.findFirst({
-    where: {
-      ...(options.includeHidden ? {} : { isVisible: true }),
-      ...(isUuid(idOrSlug) ? { id: idOrSlug } : { slug: idOrSlug }),
-    },
-    select: categorySelect,
-  });
+  const load = async (): Promise<CategoryDto> => {
+    const category = await prisma.category.findFirst({
+      where: {
+        ...(options.includeHidden ? {} : { isVisible: true }),
+        ...(isUuid(idOrSlug) ? { id: idOrSlug } : { slug: idOrSlug }),
+      },
+      select: categorySelect,
+    });
 
-  if (!category) {
-    throw ApiError.notFound("CATEGORY_NOT_FOUND", "Category not found");
-  }
-  return category;
+    if (!category) {
+      throw ApiError.notFound("CATEGORY_NOT_FOUND", "Category not found");
+    }
+    return category;
+  };
+
+  // shortcut: pas d'invalidation à l'écriture — un changement Admin devient public après la TTL.
+  return options.includeHidden
+    ? load()
+    : readThrough("catalog", "categories-get", idOrSlug, 60, load);
 }
 
 export async function createCategory(input: CreateCategoryInput): Promise<CategoryDto> {

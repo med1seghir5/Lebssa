@@ -365,3 +365,44 @@ test("changement de statut : un échec d'e-mail n'annule pas la transition", asy
     emails.restore();
   }
 });
+
+test("annulation concurrente : une seule réussit, le stock n'est rendu qu'une fois", async () => {
+  const emails = captureResendEmails();
+  try {
+    const fx = await createCatalogFixture();
+    const customer = await accountSession(app, "CUSTOMER");
+    const admin = await accountSession(app, "ADMIN");
+
+    const placed = await placeOrder(app, customer.cookie, [
+      { variantId: fx.mediumVariantId, quantity: 2 },
+    ]);
+    const orderId = placed.body.data.id as string;
+    assert.equal(
+      (await prisma.productVariant.findUniqueOrThrow({ where: { id: fx.mediumVariantId } })).stock,
+      3,
+    );
+
+    const cancel = () =>
+      apiRequest(app, "patch", `/api/orders/${orderId}/status`, {
+        cookie: admin.cookie,
+      }).send({ status: "CANCELLED" });
+
+    const responses = await Promise.all([cancel(), cancel()]);
+    assert.deepEqual(
+      responses.map((response) => response.status).sort(),
+      [200, 409],
+    );
+
+    const variant = await prisma.productVariant.findUniqueOrThrow({
+      where: { id: fx.mediumVariantId },
+    });
+    assert.equal(variant.stock, 5);
+
+    const cancelledHistory = await prisma.orderStatusHistory.findMany({
+      where: { orderId, status: "CANCELLED" },
+    });
+    assert.equal(cancelledHistory.length, 1);
+  } finally {
+    emails.restore();
+  }
+});

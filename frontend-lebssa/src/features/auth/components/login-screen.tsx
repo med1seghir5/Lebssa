@@ -5,9 +5,11 @@ import { useI18n } from "@/i18n/provider";
 import { localePath } from "@/i18n/paths";
 import { LoginForm } from "./login-form";
 
-/** Paramètre `next` sûr : chemin interne uniquement (pas de redirection externe). */
+/** Paramètre `next` sûr : chemin interne uniquement (pas de redirection externe ni backslash). */
 export function safeNextPath(next: string | null, fallback: string): string {
-  return next && next.startsWith("/") && !next.startsWith("//") ? next : fallback;
+  return next && next.startsWith("/") && !next.startsWith("//") && !next.includes("\\")
+    ? next
+    : fallback;
 }
 
 /** Écran de connexion : après succès, retour à `?next=` ou au profil. */

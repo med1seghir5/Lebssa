@@ -265,6 +265,7 @@ Every variable goes through `backend_lebssa/src/config/env.ts` (Zod schema). Nev
 | Variable | Purpose |
 |---|---|
 | `NEXT_PUBLIC_API_URL` | API base URL (`http://localhost:4000`) — never put secrets in `NEXT_PUBLIC_*` |
+| `NEXT_PUBLIC_SITE_URL` *(optional)* | Public site origin (`http://localhost:3000` by default) used for canonical URLs, Open Graph, `sitemap.xml` and `robots.txt` |
 
 ---
 
@@ -328,7 +329,7 @@ cd backend_lebssa
 npm test
 ```
 
-Node test runner + supertest (144 tests: 141 pass, 3 skipped without `REDIS_URL`). Requires a `lebssa_test` PostgreSQL database.
+Node test runner + supertest (146 tests: 143 pass, 3 skipped without `REDIS_URL`). Requires a `lebssa_test` PostgreSQL database.
 
 ---
 
@@ -343,7 +344,7 @@ Frontend design tokens (colors, typography, components) live in `frontend-lebssa
 
 ## Deployment
 
-- **Frontend** — Vercel (project `lebssa-frontend`), `NEXT_PUBLIC_API_URL` set to the public API URL.
+- **Frontend** — Vercel (project `lebssa-frontend`), `NEXT_PUBLIC_API_URL` set to the public API URL and `NEXT_PUBLIC_SITE_URL` set to the public frontend origin (canonical URLs, Open Graph, sitemap).
 - **Backend** — Node service (e.g. Render), complete environment variables, `npm run db:deploy` on deploy, `FRONTEND_URL` and `CORS_ORIGIN` set to the public frontend origin.
 - In production (cross-site HTTPS), auth cookies are issued with `SameSite=None; Secure`; locally they stay `SameSite=Lax`.
 
@@ -351,7 +352,8 @@ Frontend design tokens (colors, typography, components) live in `frontend-lebssa
 
 ## Security
 
-- Passwords hashed with bcrypt; short-lived JWT access token + long-lived refresh token with rotation; stored only in httpOnly cookies (never `localStorage`).
+- Passwords hashed with bcrypt; short-lived JWT access token + long-lived refresh token with rotation; stored only in httpOnly cookies (never `localStorage`). Every authenticated request re-checks the account in PostgreSQL: a deleted, deactivated or demoted account loses its privileges immediately.
+- Order status transitions are conditional and atomic: a concurrent cancellation or delivery confirms once, and stock is restored at most once.
 - Zod validation on every external input; `helmet` headers, restricted CORS, rate limiting on `/api`, 10 kb payload limit, `x-powered-by` disabled.
 - Uniform error handling (no stack traces in production).
 - No secrets in frontend code or `NEXT_PUBLIC_*` variables.

@@ -29,9 +29,15 @@ import { useProduct } from "../hooks/use-products";
  * vêtement 3D correspond), sélection couleur/taille selon les variantes réelles,
  * stock, quantité et ajout au panier.
  */
-export function ProductDetail({ slug }: { slug: string }) {
+export function ProductDetail({
+  slug,
+  initialProduct,
+}: {
+  slug: string;
+  initialProduct?: Product;
+}) {
   const { dict, locale } = useI18n();
-  const resource = useProduct(slug);
+  const resource = useProduct(slug, slug.length > 0, initialProduct);
 
   if (resource.status === "loading" || resource.status === "idle") {
     return <ProductDetailSkeleton label={dict.product.loading} />;

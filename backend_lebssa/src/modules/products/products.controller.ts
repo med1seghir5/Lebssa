@@ -2,7 +2,12 @@
 import type { RequestHandler } from "express";
 import multer from "multer";
 import { getValidated } from "../../middlewares/validate";
-import { ApiError, isApiError, sendSuccess } from "../../utils/api-response";
+import {
+  ApiError,
+  isApiError,
+  sendSuccess,
+  setCatalogCacheHeaders,
+} from "../../utils/api-response";
 import type { IdOrSlugParam, IdParam } from "../../utils/validation";
 import * as productsService from "./products.service";
 import type {
@@ -49,18 +54,16 @@ function isAdminRequest(req: { auth?: { role: string } }): boolean {
 
 export const list: RequestHandler = async (req, res) => {
   const query = getValidated<ListProductsQuery>(res, "query");
-  sendSuccess(
-    res,
-    await productsService.listProducts(query, { includeUnpublished: isAdminRequest(req) }),
-  );
+  const admin = isAdminRequest(req);
+  setCatalogCacheHeaders(res, admin);
+  sendSuccess(res, await productsService.listProducts(query, { includeUnpublished: admin }));
 };
 
 export const get: RequestHandler = async (req, res) => {
   const { id } = getValidated<IdOrSlugParam>(res, "params");
-  sendSuccess(
-    res,
-    await productsService.getProduct(id, { includeUnpublished: isAdminRequest(req) }),
-  );
+  const admin = isAdminRequest(req);
+  setCatalogCacheHeaders(res, admin);
+  sendSuccess(res, await productsService.getProduct(id, { includeUnpublished: admin }));
 };
 
 export const create: RequestHandler = async (_req, res) => {

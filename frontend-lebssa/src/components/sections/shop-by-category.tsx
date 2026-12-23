@@ -8,6 +8,7 @@ import { StatePanel } from "@/components/ui/state-panel";
 import { useCategories } from "@/features/categories/hooks/use-categories";
 import { LocaleLink } from "@/i18n/link";
 import { useI18n } from "@/i18n/provider";
+import type { Category } from "@/types/catalog";
 
 /** Au-delà, la grille passe sur deux rangées de tuiles. */
 const MAX_TILES = 8;
@@ -30,10 +31,10 @@ const CATEGORY_PHOTOS: Record<string, string> = {
  * Les catégories viennent du Catalog (`GET /api/categories`), avec repli sur
  * les familles du dictionnaire quand l'API ne répond pas.
  */
-export function ShopByCategory() {
+export function ShopByCategory({ initialCategories }: { initialCategories?: Category[] }) {
   const { dict } = useI18n();
   const copy = dict.shopByCategory;
-  const { categories, status, reload } = useCategories();
+  const { categories, status, reload } = useCategories(initialCategories);
   const tiles = categories.slice(0, MAX_TILES);
 
   return (

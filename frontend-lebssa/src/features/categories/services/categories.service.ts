@@ -15,6 +15,13 @@ export const categoriesService = {
     return parseCategoryList(payload);
   },
 
+  async get(idOrSlug: string, signal?: AbortSignal): Promise<Category> {
+    const payload = await apiRequest<unknown>(`/categories/${encodeURIComponent(idOrSlug)}`, {
+      signal,
+    });
+    return parseCategory(payload);
+  },
+
   async create(input: CategoryCreateInput): Promise<Category> {
     const payload = await apiRequest<unknown>("/categories", { method: "POST", body: input });
     return parseCategory(payload);

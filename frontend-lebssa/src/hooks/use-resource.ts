@@ -32,12 +32,19 @@ export function useResource<T>(
   loader: (signal: AbortSignal) => Promise<T>,
   deps: DependencyList,
   enabled = true,
+  /** Données déjà rendues par le serveur : affichées immédiatement, sans fetch initial. */
+  initialData?: T,
 ): ResourceState<T> {
-  const [reloadKey, setReloadKey] = useState(0);
-  const [settled, setSettled] = useState<Settled<T> | null>(null);
-
   const depsKey = JSON.stringify(deps);
+  const [reloadKey, setReloadKey] = useState(0);
+  const [settled, setSettled] = useState<Settled<T> | null>(() =>
+    initialData === undefined
+      ? null
+      : { key: `${depsKey}|0`, status: "success", data: initialData, error: null },
+  );
+
   const requestKey = `${depsKey}|${reloadKey}`;
+  const skipInitialFetch = useRef(initialData !== undefined);
 
   const loaderRef = useRef(loader);
   useEffect(() => {
@@ -46,6 +53,10 @@ export function useResource<T>(
 
   useEffect(() => {
     if (!enabled) {
+      return;
+    }
+    if (skipInitialFetch.current) {
+      skipInitialFetch.current = false;
       return;
     }
 

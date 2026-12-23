@@ -207,6 +207,50 @@ test("GET /me : cookie access valide, absent, falsifié ou type refresh", async 
   assert.equal(wrongCookieName.body.error.code, "AUTH_REQUIRED");
 });
 
+test("compte rétrogradé, désactivé ou supprimé : l'access token perd l'accès immédiatement", async () => {
+  const admin = await createUser({ role: "ADMIN", email: "demoted-admin@example.com" });
+  await createUser({ role: "ADMIN", email: "remaining-admin@example.com" });
+  const adminSession = await createSession(app, admin.email);
+
+  const beforeDemotion = await getApi(app, "/api/users", {
+    cookie: adminSession.accessCookie,
+  });
+  assert.equal(beforeDemotion.status, 200);
+
+  await prisma.user.update({ where: { id: admin.id }, data: { role: "CUSTOMER" } });
+  const afterDemotion = await getApi(app, "/api/users", {
+    cookie: adminSession.accessCookie,
+  });
+  assert.equal(afterDemotion.status, 403);
+
+  const customer = await createUser({ email: "deactivated@example.com" });
+  const customerSession = await createSession(app, customer.email);
+  await prisma.user.update({
+    where: { id: customer.id },
+    data: { deactivatedAt: new Date() },
+  });
+
+  const meDeactivated = await getApi(app, "/api/auth/me", {
+    cookie: customerSession.accessCookie,
+  });
+  assert.equal(meDeactivated.status, 401);
+  const loginDeactivated = await loginApi(app, customer.email);
+  assert.equal(loginDeactivated.status, 401);
+  assert.equal(loginDeactivated.body.error.code, "INVALID_CREDENTIALS");
+  const refreshDeactivated = await postApi(app, "/api/auth/refresh", {
+    cookie: customerSession.refreshCookie,
+  });
+  assert.equal(refreshDeactivated.status, 401);
+
+  const removed = await createUser({ email: "deleted@example.com" });
+  const removedSession = await createSession(app, removed.email);
+  await prisma.user.delete({ where: { id: removed.id } });
+  const meDeleted = await getApi(app, "/api/auth/me", {
+    cookie: removedSession.accessCookie,
+  });
+  assert.equal(meDeleted.status, 401);
+});
+
 test("connexion : limite de débit 429 enveloppée", async () => {
   await createUser({ email: "ratelimit@example.com" });
   const ip = "203.0.113.10";

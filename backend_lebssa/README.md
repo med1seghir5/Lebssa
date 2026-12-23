@@ -212,12 +212,12 @@ Health check: `GET /health` → `{ "status": "ok" }`.
 
 ## 🔒 Security
 
-- Passwords hashed with **bcrypt**; **JWT** access + refresh tokens with distinct secrets; refresh-token rotation and revocation.
+- Passwords hashed with **bcrypt**; **JWT** access + refresh tokens with distinct secrets; refresh-token rotation and revocation. `authenticate` reloads the account on every request: a deleted, deactivated or demoted user loses access immediately (no 15-minute role window).
 - Tokens stored in **httpOnly** cookies (`SameSite=None; Secure` in production, `Lax` locally); **CSRF** protection on `/api`.
 - Every external input validated with **Zod** before reaching controllers.
 - Global **helmet** headers, restricted **CORS**, **rate limiting** (memory or Redis store), 10 kb payload limit.
 - Uniform error handler (`error-handler.ts`) — no stack traces or internals in production.
-- Only `products` may call Cloudinary; only `notifications` may call Resend; only `inventory` may write stock; only `orders` may write orders and statuses.
+- Only `products` may call Cloudinary; only `notifications` may call Resend; only `inventory` may write stock; only `orders` may write orders and statuses. Status transitions are conditional `updateMany` inside a transaction, so concurrent cancellations/deliveries cannot apply twice or restore stock twice.
 - `process.env` is only read inside `src/config/env.ts` (and `prisma7.config.ts`).
 
 ---
@@ -228,7 +228,7 @@ Health check: `GET /health` → `{ "status": "ok" }`.
 npm test
 ```
 
-Node test runner + supertest: **144 tests** (141 pass, 3 skipped without `REDIS_URL`). Requires a `lebssa_test` database.
+Node test runner + supertest: **146 tests** (143 pass, 3 skipped without `REDIS_URL`). Requires a `lebssa_test` database.
 
 ---
 

@@ -262,9 +262,11 @@ export async function updateOrderStatus(
   const now = new Date();
   const next = input.status;
 
+  // Transition conditionnelle : deux requêtes concurrentes (ex. deux annulations)
+  // ne peuvent pas passer toutes les deux → le stock n'est rendu qu'une fois.
   await prisma.$transaction(async (tx) => {
-    await tx.order.update({
-      where: { id },
+    const transitioned = await tx.order.updateMany({
+      where: { id, status: order.status },
       data: {
         status: next,
         ...(next === "DISPATCHED" && order.dispatchedAt === null ? { dispatchedAt: now } : {}),
@@ -272,6 +274,9 @@ export async function updateOrderStatus(
         ...(next === "CANCELLED" ? { cancelledAt: now } : {}),
       },
     });
+    if (transitioned.count !== 1) {
+      throw new InvalidOrderStatusError("Order status changed concurrently");
+    }
     await tx.orderStatusHistory.create({
       data: { orderId: id, status: next, note: input.note ?? null, changedBy: auth.userId },
     });
@@ -312,15 +317,18 @@ export async function dispatchOrder(
     throw new InvalidOrderStatusError("Only a confirmed order can be dispatched");
   }
 
-  await prisma.$transaction([
-    prisma.order.update({
-      where: { id },
+  await prisma.$transaction(async (tx) => {
+    const transitioned = await tx.order.updateMany({
+      where: { id, status: "CONFIRMED" },
       data: { status: "DISPATCHED", deliveryDriverId: driver.id, dispatchedAt: new Date() },
-    }),
-    prisma.orderStatusHistory.create({
+    });
+    if (transitioned.count !== 1) {
+      throw new InvalidOrderStatusError("Only a confirmed order can be dispatched");
+    }
+    await tx.orderStatusHistory.create({
       data: { orderId: id, status: "DISPATCHED", note: null, changedBy: auth.userId },
-    }),
-  ]);
+    });
+  });
 
   const updated = await getOrderById(id);
   await notifyOrderStatus(updated, null);
@@ -347,15 +355,22 @@ export async function markOrderDelivered(
     throw new InvalidOrderStatusError("Only a dispatched order can be marked as delivered");
   }
 
-  await prisma.$transaction([
-    prisma.order.update({
-      where: { id },
+  await prisma.$transaction(async (tx) => {
+    const transitioned = await tx.order.updateMany({
+      where: {
+        id,
+        status: "DISPATCHED",
+        ...(auth.role !== "ADMIN" ? { deliveryDriverId: auth.userId } : {}),
+      },
       data: { status: "DELIVERED", deliveredAt: new Date() },
-    }),
-    prisma.orderStatusHistory.create({
+    });
+    if (transitioned.count !== 1) {
+      throw new InvalidOrderStatusError("Only a dispatched order can be marked as delivered");
+    }
+    await tx.orderStatusHistory.create({
       data: { orderId: id, status: "DELIVERED", note: input.note ?? null, changedBy: auth.userId },
-    }),
-  ]);
+    });
+  });
 
   const updated = await getOrderById(id);
   await notifyOrderStatus(updated, input.note ?? null);

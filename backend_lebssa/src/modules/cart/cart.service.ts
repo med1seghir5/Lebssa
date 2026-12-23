@@ -242,7 +242,11 @@ export async function updateItem(
     throw ApiError.notFound("CART_ITEM_NOT_FOUND", "Cart item not found");
   }
 
-  if (!item.variant.isActive || input.quantity > item.variant.stock) {
+  if (
+    !item.variant.isActive ||
+    item.variant.product.status !== "PUBLISHED" ||
+    input.quantity > item.variant.stock
+  ) {
     throw new InsufficientStockError([
       {
         variantId: item.variantId,

@@ -7,6 +7,7 @@ import {
   uploadProductImage,
 } from "../../integrations/cloudinary";
 import { ApiError } from "../../utils/api-response";
+import { readThrough } from "../../utils/cache";
 import { formatMoney, toMoney } from "../../utils/money";
 import { pageArgs, paginate, type Paginated } from "../../utils/pagination";
 import { getPrismaErrorCode, mapPrismaError } from "../../utils/prisma-errors";
@@ -150,38 +151,46 @@ export async function listProducts(
   query: ListProductsQuery,
   options: ProductReadOptions = {},
 ): Promise<Paginated<ProductDto>> {
-  const where: Prisma.ProductWhereInput = {};
-  if (!options.includeUnpublished) {
-    where.status = "PUBLISHED";
-  } else if (query.status && query.status !== "all") {
-    where.status = query.status;
-  }
+  const load = async (): Promise<Paginated<ProductDto>> => {
+    const where: Prisma.ProductWhereInput = {};
+    if (!options.includeUnpublished) {
+      where.status = "PUBLISHED";
+    } else if (query.status && query.status !== "all") {
+      where.status = query.status;
+    }
 
-  if (query.category) {
-    where.category = isUuid(query.category)
-      ? { id: query.category }
-      : { slug: query.category };
-  }
-  if (query.search) {
-    where.OR = [
-      { name: { contains: query.search, mode: "insensitive" } },
-      { description: { contains: query.search, mode: "insensitive" } },
-    ];
-  }
+    if (query.category) {
+      where.category = isUuid(query.category)
+        ? { id: query.category }
+        : { slug: query.category };
+    }
+    if (query.search) {
+      where.OR = [
+        { name: { contains: query.search, mode: "insensitive" } },
+        { description: { contains: query.search, mode: "insensitive" } },
+      ];
+    }
 
-  const { skip, take } = pageArgs(query);
-  const [products, total] = await prisma.$transaction([
-    prisma.product.findMany({
-      where,
-      include: productInclude,
-      orderBy: ORDER_BY[query.sort],
-      skip,
-      take,
-    }),
-    prisma.product.count({ where }),
-  ]);
+    const { skip, take } = pageArgs(query);
+    const [products, total] = await Promise.all([
+      prisma.product.findMany({
+        where,
+        include: productInclude,
+        orderBy: ORDER_BY[query.sort],
+        skip,
+        take,
+      }),
+      prisma.product.count({ where }),
+    ]);
 
-  return paginate(products.map(toProductDto), total, query);
+    return paginate(products.map(toProductDto), total, query);
+  };
+
+  // Cache Redis 30 s pour les lectures publiques ; Admin : lecture directe.
+  // shortcut: pas d'invalidation à l'écriture — un changement Admin devient public après la TTL.
+  return options.includeUnpublished
+    ? load()
+    : readThrough("catalog", "products-list", query, 30, load);
 }
 
 /** Fiche article publique par UUID ou slug (PUBLISHED seulement, tout statut pour un Admin). */
@@ -189,18 +198,25 @@ export async function getProduct(
   idOrSlug: string,
   options: ProductReadOptions = {},
 ): Promise<ProductDto> {
-  const product = await prisma.product.findFirst({
-    where: {
-      ...(options.includeUnpublished ? {} : { status: "PUBLISHED" }),
-      ...(isUuid(idOrSlug) ? { id: idOrSlug } : { slug: idOrSlug }),
-    },
-    include: productInclude,
-  });
+  const load = async (): Promise<ProductDto> => {
+    const product = await prisma.product.findFirst({
+      where: {
+        ...(options.includeUnpublished ? {} : { status: "PUBLISHED" }),
+        ...(isUuid(idOrSlug) ? { id: idOrSlug } : { slug: idOrSlug }),
+      },
+      include: productInclude,
+    });
 
-  if (!product) {
-    throw ApiError.notFound("PRODUCT_NOT_FOUND", "Product not found");
-  }
-  return toProductDto(product);
+    if (!product) {
+      throw ApiError.notFound("PRODUCT_NOT_FOUND", "Product not found");
+    }
+    return toProductDto(product);
+  };
+
+  // shortcut: pas d'invalidation à l'écriture — un changement Admin devient public après la TTL.
+  return options.includeUnpublished
+    ? load()
+    : readThrough("catalog", "products-get", idOrSlug, 30, load);
 }
 
 export async function createProduct(input: CreateProductInput): Promise<ProductDto> {

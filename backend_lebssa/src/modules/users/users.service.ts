@@ -70,7 +70,7 @@ export async function listUsers(query: ListUsersQuery): Promise<Paginated<Public
   };
   const { skip, take } = pageArgs(query);
 
-  const [users, total] = await prisma.$transaction([
+  const [users, total] = await Promise.all([
     prisma.user.findMany({
       where,
       select: userSelect,

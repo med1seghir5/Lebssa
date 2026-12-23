@@ -1,7 +1,7 @@
 // Catalog — contrôleurs HTTP du module categories (req → service → utils/api-response).
 import type { Request, RequestHandler } from "express";
 import { getValidated } from "../../middlewares/validate";
-import { sendSuccess } from "../../utils/api-response";
+import { sendSuccess, setCatalogCacheHeaders } from "../../utils/api-response";
 import type { IdOrSlugParam, IdParam } from "../../utils/validation";
 import * as categoriesService from "./categories.service";
 import type {
@@ -16,16 +16,16 @@ function isAdminRequest(req: Request): boolean {
 
 export const list: RequestHandler = async (req, res) => {
   const query = getValidated<ListCategoriesQuery>(res, "query");
-  const includeHidden = isAdminRequest(req) && query.includeHidden === true;
-  sendSuccess(res, await categoriesService.listCategories({ includeHidden }));
+  const admin = isAdminRequest(req);
+  setCatalogCacheHeaders(res, admin);
+  sendSuccess(res, await categoriesService.listCategories({ includeHidden: admin && query.includeHidden === true }));
 };
 
 export const get: RequestHandler = async (req, res) => {
   const { id } = getValidated<IdOrSlugParam>(res, "params");
-  sendSuccess(
-    res,
-    await categoriesService.getCategory(id, { includeHidden: isAdminRequest(req) }),
-  );
+  const admin = isAdminRequest(req);
+  setCatalogCacheHeaders(res, admin);
+  sendSuccess(res, await categoriesService.getCategory(id, { includeHidden: admin }));
 };
 
 export const create: RequestHandler = async (_req, res) => {

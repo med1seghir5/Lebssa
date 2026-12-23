@@ -72,6 +72,18 @@ export function isApiError(error: unknown): error is ApiError {
   return error instanceof ApiError;
 }
 
+/**
+ * Cache navigateur des lectures publiques du Catalog : réponse personnalisée
+ * (Admin : brouillons, catégories masquées) jamais mise en cache ; lecture
+ * publique servie par le cache HTTP pendant 30 s puis revalidée en arrière-plan.
+ */
+export function setCatalogCacheHeaders(res: Response, isAdmin: boolean): void {
+  res.setHeader(
+    "Cache-Control",
+    isAdmin ? "no-store" : "private, max-age=30, stale-while-revalidate=120",
+  );
+}
+
 /** Envoie une réponse JSON de succès (`{ success: true, data }`). */
 export function sendSuccess<T>(res: Response, data: T, statusCode = 200): void {
   const body: ApiSuccessBody<T> = { success: true, data };

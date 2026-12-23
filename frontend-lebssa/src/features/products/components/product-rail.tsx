@@ -11,7 +11,8 @@ import { LocaleLink } from "@/i18n/link";
 import { localePath } from "@/i18n/paths";
 import { useI18n } from "@/i18n/provider";
 import { isUnavailableError } from "@/lib/api-client";
-import type { ProductListQuery } from "@/types/catalog";
+import type { Paginated } from "@/types/api";
+import type { Product, ProductListQuery } from "@/types/catalog";
 import { productsService } from "../services/products.service";
 import { ProductCard, ProductCardSkeleton } from "./product-card";
 
@@ -28,6 +29,8 @@ export interface ProductRailProps {
   loading: string;
   /** Requête catalogue (constante de module : sa clé pilote le chargement). */
   query: ProductListQuery;
+  /** Première page déjà chargée côté serveur (`use cache`) : pas de fetch initial. */
+  initialData?: Paginated<Product>;
 }
 
 /**
@@ -37,13 +40,13 @@ export interface ProductRailProps {
  * ou vide → état éditorial ; erreur réseau → message + réessayer. Aucune
  * donnée d'exemple.
  */
-export function ProductRail({ id, eyebrow, title, cta, loading, query }: ProductRailProps) {
+export function ProductRail({ id, eyebrow, title, cta, loading, query, initialData }: ProductRailProps) {
   const { dict, locale } = useI18n();
   const loader = useCallback(
     (signal: AbortSignal) => productsService.list(query, signal),
     [query],
   );
-  const resource = useResource(loader, [query]);
+  const resource = useResource(loader, [query], true, initialData);
 
   const items = resource.data?.items ?? [];
 

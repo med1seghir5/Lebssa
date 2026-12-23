@@ -44,7 +44,7 @@ export async function listInventory(
     : {};
   const { skip, take } = pageArgs(query);
 
-  const [variants, total] = await prisma.$transaction([
+  const [variants, total] = await Promise.all([
     prisma.productVariant.findMany({
       where,
       include: variantInclude,
