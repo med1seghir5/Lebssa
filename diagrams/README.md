@@ -39,7 +39,6 @@ The system in its environment: who uses LABSSA and which external services it re
 **Actors**
 - **User** — browses the store as a guest, creates an account at checkout, orders and tracks delivery.
 - **Admin** — super admin with every privilege: accounts & roles, dashboard, products, categories, orders and stock.
-- **Delivery Driver** — receives dispatched orders, hands over packages and updates the order status.
 
 **External systems**
 - **Email Service** (Resend) — transactional confirmation e-mails (2-day delivery promise).
@@ -47,7 +46,7 @@ The system in its environment: who uses LABSSA and which external services it re
 
 ### Level 1 + User Journey — Context &amp; User Workflow
 
-The same context enriched with the end-to-end user journey (browse → account → order → e-mail → delivery → status tracking).
+The same context enriched with the end-to-end user journey (browse → account → order → e-mail → status tracking).
 
 ![LABSSA C4 L1 — Context and User Workflow](LABSSA-C4-L1-Context-and-User-Workflow.png)
 
@@ -77,9 +76,8 @@ Backend modules and the order workflow: **Auth & Roles**, **Catalog**, **Cart & 
 
 | Flow | Description |
 |---|---|
-| **User journey** | Guest browsing → account creation at checkout → order → confirmation e-mail → driver dispatch → status update |
+| **User journey** | Guest browsing → account creation at checkout → order → confirmation e-mail → status tracking |
 | **User places an order** | Catalog → cart → auth → checkout → order saved → stock decremented → confirmation e-mail → dashboard refreshed |
-| **Delivery & status update** | Order dispatched to driver → delivery confirmed → status saved → customer sees it in their account |
 | **Admin manages the store** | Accounts & roles, dashboard, orders, catalog and inventory management |
 
 Detailed flow descriptions are maintained in [`../CLAUDE.md`](../CLAUDE.md).

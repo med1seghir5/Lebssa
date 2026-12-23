@@ -29,14 +29,14 @@
 </p>
 
 <p align="center">
-  <strong>A full-stack e-commerce platform — public storefront, account-gated checkout, admin back-office and delivery fulfillment.</strong>
+  <strong>A full-stack e-commerce platform — public storefront, account-gated checkout and admin back-office.</strong>
 </p>
 
 <p align="center">
   <sub>
     <a href="#overview">Overview</a> ·
     <a href="#features">Features</a> ·
-    <a href="#architecture">Architecture</a> ·
+    <a href="#architecture--high-level-design-hld">Architecture</a> ·
     <a href="#order-lifecycle">Order lifecycle</a> ·
     <a href="#repository-layout">Repository layout</a> ·
     <a href="#tech-stack">Tech stack</a> ·
@@ -64,8 +64,7 @@
 
 - **Storefront** — guests can browse the catalog, search, filter by category, sort, paginate, open product pages (photo gallery + interactive 3D viewer) and fill a cart. An account is required at checkout (create one on the spot or sign in).
 - **Ordering** — checkout stores the order in a transaction (atomic stock decrement + order creation), then sends a confirmation e-mail (2-day delivery promise). Customers follow their order status from their account.
-- **Admin back-office** — dashboard metrics, products & variants (images stored on Cloudinary), categories, orders (dispatch to driver, delivery confirmation, cancellation with stock restore), stock and user accounts & roles.
-- **Delivery driver** — receives dispatched orders and confirms delivery, which updates the order status visible to the customer.
+- **Admin back-office** — dashboard metrics, products & variants (images stored on Cloudinary), categories, orders (cancellation with stock restore), stock and user accounts & roles.
 
 The architecture is driven by a **C4 model** kept in [`diagrams/`](diagrams/) and permanent engineering rules in [`CLAUDE.md`](CLAUDE.md).
 
@@ -89,44 +88,76 @@ The architecture is driven by a **C4 model** kept in [`diagrams/`](diagrams/) an
 | **Dashboard** | Read-only metrics: revenue (excluding cancelled orders), orders by status, active stock / out-of-stock / low-stock |
 | **Products** | CRUD, variants, publish status (published / draft / archived), search, filters, Cloudinary image upload & delete |
 | **Categories** | CRUD, parent hierarchy, ordering, visibility |
-| **Orders** | Filtered list, detail, dispatch to driver, confirm delivery, cancel with reason (restores stock), status history |
+| **Orders** | Filtered list, detail, cancel with reason (restores stock), status history |
 | **Inventory** | Stock quantities per variant, search, pagination |
 | **Accounts & roles** | User CRUD, role assignment, last-admin guard |
 
-### Delivery
-The assigned driver sees dispatched orders and confirms delivery (`PATCH /api/orders/:id/delivery`); the customer then sees the “delivered” status.
-
 ---
 
-## Architecture
+## Architecture — High-Level Design (HLD)
 
-```mermaid
-flowchart LR
-  U((User)) --> FE
-  A((Admin)) --> FE
-  D((Delivery Driver)) --> FE
-  FE["Web Frontend<br/>Next.js 16 · React 19 · Tailwind 4"]
-  BE["Backend API<br/>Express 5 · Prisma 7 · Zod 4"]
-  DB[(PostgreSQL<br/>LABSSA Database)]
-  RS[Resend<br/>transactional e-mails]
-  CL[Cloudinary<br/>product images]
+LABSSA is a **monolith**: one Next.js web app, one Express API and one PostgreSQL database. The architecture is documented with the **C4 model** in **Miro** (levels 1 to 3); the exported diagrams live in [`diagrams/`](diagrams/README.md). Each level below zooms into the previous one.
 
-  FE -->|"HTTP/JSON · /api · httpOnly cookies"| BE
-  BE --> DB
-  BE --> RS
-  BE --> CL
-```
+### L1 — System context
 
-- **Frontend** talks to the API only through `src/lib/api-client.ts` (envelope handling, single 401 refresh attempt, `ApiError`). No direct access to PostgreSQL, Cloudinary or Resend.
-- **Backend** is organised by domain modules with strict validation (Zod) on every external input, role/permission checks on each protected route and a uniform JSON error handler.
-- **Diagrams** live in `diagrams/` (C4 diagrams generated with Miro) — see [`diagrams/README.md`](diagrams/README.md).
+<p align="center">
+  <img src="diagrams/LABSSA-C4-L1-System-Context.png" width="100%" alt="C4 L1 — System context">
+</p>
 
+**Actors**
+- **User** — browses the store as a guest, creates an account at checkout, orders and tracks delivery.
+- **Admin** — super admin with every privilege: accounts & roles, dashboard, products, categories, orders and stock.
+
+**External systems**
+- **Email Service (Resend)** — transactional e-mails: order confirmation (2-day delivery promise), status updates, password reset.
+- **Cloudinary** — storage and delivery of product images, hero visuals and favicon.
+
+### L1 — Context & user journey
+
+<p align="center">
+  <img src="diagrams/LABSSA-C4-L1-Context-and-User-Workflow.png" width="100%" alt="C4 L1 — Context and user workflow">
+</p>
+
+Guest browsing → account created at checkout → order confirmed and e-mail sent → customer tracks the order status from their account.
+
+### L2 — Containers
+
+<p align="center">
+  <img src="diagrams/LABSSA-C4-L2-Containers.png" width="100%" alt="C4 L2 — Containers">
+</p>
+
+| Container | Responsibility | Stack |
+|---|---|---|
+| **Web Frontend** (`frontend-lebssa/`) | Storefront, cart, checkout, admin UI | Next.js 16 · React 19 · Tailwind 4 · Three.js |
+| **Backend API** (`backend_lebssa/`) | REST API, permissions, validation and business logic | Express 5 · Prisma 7 · Zod 4 |
+| **LABSSA Database** | Products, stock, orders, accounts, sales data | PostgreSQL |
+
+- The frontend talks to the API only through `src/lib/api-client.ts` — HTTP/JSON under `/api`, `httpOnly` cookies, uniform envelope, single 401 refresh attempt. No direct access to PostgreSQL, Cloudinary or Resend.
+- The backend is the only authority: sessions, roles and permissions (`authenticate` → `authorize`), Zod validation on every input and a uniform JSON error handler.
+
+### L3 — Components (Backend API)
+
+<p align="center">
+  <img src="diagrams/LABSSA-C4-L3-Components.png" width="100%" alt="C4 L3 — Backend API components">
+</p>
+
+| Module (`src/modules/`) | C4 component | Responsibility |
+|---|---|---|
+| `auth`, `users` | **Auth & Roles** | Accounts, login, password reset, roles & permissions |
+| `products`, `categories` | **Catalog** | Articles, variants, categories, search & filters, Cloudinary images (only `products` calls Cloudinary) |
+| `cart` | **Cart & Checkout** | Cart, quantities, checkout orchestration: order → stock → confirmation e-mail |
+| `orders` | **Order Management** | Orders, status transitions, history (only module writing orders and statuses) |
+| `inventory` | **Inventory** | Stock quantities & out-of-stock (only module mutating stock) |
+| `notifications` | **Notification** | Transactional e-mails via Resend (only module calling Resend) |
+| `dashboard` | **Dashboard & Analytics** | Read-only revenue & stock metrics |
+
+> There is no `payments` module: the C4 design has no payment step.
 ---
 
 ## Order lifecycle
 
 <p align="center">
-  <img src="assets/order-flow.svg" width="100%" alt="Animated order lifecycle: cart, account, order, stock, e-mail, delivery">
+  <img src="assets/order-flow.svg" width="100%" alt="Animated order lifecycle: cart, account, order, stock, e-mail">
 </p>
 
 1. **Cart** — guest cart (`httpOnly` cookie) or account cart, merged on sign-in; quantities are capped by available stock.
@@ -134,7 +165,6 @@ flowchart LR
 3. **Order** — checkout stores the order and its `CONFIRMED` status history in a single transaction.
 4. **Stock** — variant stock is decremented atomically; insufficient stock rolls the whole order back.
 5. **E-mail** — a confirmation e-mail (2-day delivery promise) is sent through Resend once the order is committed.
-6. **Delivery** — the Admin dispatches the order to a Delivery Driver, who confirms hand-over; the customer follows every status change in their account.
 
 ---
 
@@ -194,7 +224,7 @@ npm run seed:fake           # optional demo dataset
 npm run dev                 # http://localhost:4000 — GET /health
 ```
 
-Demo accounts created by `seed:fake` (password `Lebssa2026!`): `admin@lebssa.test` (ADMIN), `driver@lebssa.test` (DELIVERY_DRIVER), `client@lebssa.test` and `client2@lebssa.test` (CUSTOMER). An Admin account can also be created with `npm run admin:create`.
+Demo accounts created by `seed:fake` (password `Lebssa2026!`): `admin@lebssa.test` (ADMIN), `client@lebssa.test` and `client2@lebssa.test` (CUSTOMER). An Admin account can also be created with `npm run admin:create`.
 
 ### 2. Frontend
 
@@ -283,7 +313,7 @@ Base: `/api`. Uniform envelope `{ success: true, data }` or `{ success: false, e
 | `categories` | `GET /api/categories[/:id]` (public; `includeHidden` for Admin), Admin CRUD |
 | `products` | `GET /api/products`, `GET /api/products/:id` (UUID or slug; public = published); Admin CRUD, variants, `POST /api/products/:id/images`, `DELETE /api/products/:id/images/:imageId` |
 | `cart` | `GET /api/cart`, `POST /api/cart/items`, `PATCH/DELETE /api/cart/items/:itemId`, `POST /api/cart/checkout` (account required) |
-| `orders` | `GET /api/orders`, `GET /api/orders/:id` (role-scoped); `PATCH /api/orders/:id/status` (Admin), `PATCH /api/orders/:id/dispatch` (Admin), `PATCH /api/orders/:id/delivery` (assigned driver) |
+| `orders` | `GET /api/orders`, `GET /api/orders/:id` (role-scoped); `PATCH /api/orders/:id/status` (Admin) |
 | `inventory` *(Admin)* | `GET /api/inventory` (`?search=`, pagination), `PATCH /api/inventory/:productId` |
 | `dashboard` *(Admin)* | `GET /api/dashboard/metrics` |
 
@@ -304,20 +334,11 @@ Node test runner + supertest (144 tests: 141 pass, 3 skipped without `REDIS_URL`
 
 ## Design system & diagrams
 
-Architecture diagrams and design references live in **[`diagrams/`](diagrams/README.md)**:
+The **HLD diagrams** (C4 L1–L3, generated with **Miro**) are embedded in [Architecture — High-Level Design](#architecture--high-level-design-hld) above. The detailed architecture and design-system overview lives in [`diagrams/README.md`](diagrams/README.md).
 
-| File | Content |
-|---|---|
-| [`diagrams/README.md`](diagrams/README.md) | Design system & C4 architecture overview |
-| `diagrams/LABSSA-C4-L1-System-Context.png` | C4 L1 — system context |
-| `diagrams/LABSSA-C4-L1-Context-and-User-Workflow.png` | C4 L1 + user journey |
-| `diagrams/LABSSA-C4-L2-Containers.png` | C4 L2 — containers |
-| `diagrams/LABSSA-C4-L3-Components.png` | C4 L3 — backend components |
-
-The model is maintained in **Miro**; the PNGs are its exports (never edit them by hand).
+The model is maintained in **Miro**; the PNG exports live in [`diagrams/`](diagrams/) and are never edited by hand.
 
 Frontend design tokens (colors, typography, components) live in `frontend-lebssa/src/app/globals.css` and are showcased on the `/fr/atelier` page.
-
 ---
 
 ## Deployment

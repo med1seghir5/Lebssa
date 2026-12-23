@@ -40,12 +40,12 @@ It consumes the LABSSA Backend API over HTTP/JSON and never talks to the databas
 - **Cart** — shared cart state, drawer + page, quantities bounded by stock; guest cart cookie merged into the account cart at sign-in
 - **Checkout** — account required (register or sign in), contact info, delivery address, review, confirmation
 - **Auth** — login, register, forgot / reset password
-- **Account** — profile, order history, order detail and delivery status
+- **Account** — profile, order history, order detail and live order status
 - **Admin** — role-gated (`ADMIN`) screens fully wired to the API:
   - Dashboard metrics (revenue, orders by status, stock health)
   - Products CRUD, variants, status filters, search, pagination, Cloudinary image upload/delete
   - Categories CRUD with hierarchy, ordering and visibility
-  - Orders list/detail, driver dispatch, delivery confirmation, reasoned cancellation, history
+  - Orders list/detail, reasoned cancellation, history
   - Inventory quantities per variant with search & pagination
   - Accounts & roles CRUD with last-admin protection
 - **Design showcase** — `/atelier` documents the design system (noindex)

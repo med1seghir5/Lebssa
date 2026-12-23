@@ -32,11 +32,6 @@
         <animate attributeName="width" values="0;480" dur="1.05s" begin="0.3s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1"/>
       </rect>
     </clipPath>
-    <clipPath id="typeClip">
-      <rect x="236" y="238" width="0" height="28">
-        <animate attributeName="width" values="0;470;470;0" keyTimes="0;0.34;0.88;1" dur="10s" begin="1.2s" repeatCount="indefinite"/>
-      </rect>
-    </clipPath>
     <clipPath id="tickerClip">
       <rect x="64" y="288" width="1072" height="28"/>
     </clipPath>
@@ -73,26 +68,10 @@
   </g>
 
   <!-- Texte -->
-  <text x="236" y="108" font-family="'JetBrains Mono', ui-monospace, 'Courier New', monospace" font-size="12" letter-spacing="4" fill="#cf7a52" opacity="0">E-COMMERCE PLATFORM · MONOREPO
-    <animate attributeName="opacity" values="0;1" dur="0.6s" begin="0.15s" fill="freeze"/>
-  </text>
-
   <g clip-path="url(#titleWipe)">
-    <text x="232" y="182" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="96" font-weight="800" letter-spacing="9" fill="#f4f2ec">LABSSA</text>
-    <text x="232" y="182" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="96" font-weight="800" letter-spacing="9" fill="url(#sheen)">LABSSA</text>
+    <text x="232" y="182" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="96" font-weight="800" letter-spacing="6" fill="#f4f2ec">Lebssa</text>
+    <text x="232" y="182" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="96" font-weight="800" letter-spacing="6" fill="url(#sheen)">Lebssa</text>
   </g>
-
-  <text x="236" y="218" font-family="'JetBrains Mono', ui-monospace, 'Courier New', monospace" font-size="14.5" letter-spacing="1.4" fill="#b9b9c2" opacity="0">Storefront · Admin back-office · Delivery tracking
-    <animate attributeName="opacity" values="0;1" dur="0.6s" begin="0.9s" fill="freeze"/>
-  </text>
-
-  <g clip-path="url(#typeClip)">
-    <text x="236" y="256" font-family="'JetBrains Mono', ui-monospace, 'Courier New', monospace" font-size="15" fill="#f4f2ec">cart → checkout → order → stock → e-mail → delivery</text>
-  </g>
-  <rect x="236" y="242" width="2" height="17" fill="#cf7a52">
-    <animate attributeName="x" values="236;706;706;236" keyTimes="0;0.34;0.88;1" dur="10s" begin="1.2s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="1;1;0;1;1" keyTimes="0;0.45;0.5;0.55;1" dur="1s" repeatCount="indefinite"/>
-  </rect>
 
   <!-- Orbite décorative -->
   <g transform="translate(1026 156)">

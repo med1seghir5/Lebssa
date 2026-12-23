@@ -32,9 +32,9 @@
 The **LABSSA backend** is an Express 5 + Prisma 7 REST API written in strict TypeScript (CommonJS). It exposes `/api/*` endpoints for the storefront and admin UI, enforces authentication/authorization and validation on every route, and integrates with PostgreSQL, Resend (transactional e-mails) and Cloudinary (product images).
 
 Key behaviours:
-- **Auth & Roles** — JWT access (`15m`) + refresh (`7d`) tokens in httpOnly cookies, refresh rotation, bcrypt password hashing, RBAC with roles `ADMIN`, `DELIVERY_DRIVER`, `CUSTOMER` and granular permissions.
+- **Auth & Roles** — JWT access (`15m`) + refresh (`7d`) tokens in httpOnly cookies, refresh rotation, bcrypt password hashing, RBAC with roles `ADMIN`, `CUSTOMER` and granular permissions.
 - **Cart & Checkout** — guest cart cookie merged into the account cart at login; checkout requires an account and orchestrates, in one transaction, atomic stock decrement → order creation → cart clearing, then sends the confirmation e-mail outside the transaction.
-- **Orders** — controlled status transitions, cancellation restoring stock, driver dispatch, delivery confirmation by the assigned driver, status history, status-change e-mails (a failed e-mail never cancels a transition).
+- **Orders** — controlled status transitions, cancellation restoring stock, status history, status-change e-mails (a failed e-mail never cancels a transition).
 - **Inventory** — the only module allowed to change stock; atomic conditional decrement prevents overselling.
 - **Dashboard** — read-only metrics: revenue excluding cancelled orders, orders by status, active stock, out-of-stock and low-stock variants.
 - **Notifications** — the only module allowed to use Resend: password reset, order confirmation, status change e-mails.
@@ -88,7 +88,7 @@ backend_lebssa/
 │   │   ├── products/     # catalog + Cloudinary image upload
 │   │   ├── categories/   # category tree
 │   │   ├── cart/         # cart + checkout orchestration
-│   │   ├── orders/       # orders, statuses, dispatch, delivery
+│   │   ├── orders/       # orders, statuses, history
 │   │   ├── inventory/    # stock quantities
 │   │   ├── dashboard/    # read-only metrics
 │   │   └── notifications/# e-mail templates & sending
@@ -130,7 +130,6 @@ npm run dev                  # http://localhost:4000 — GET /health
 | E-mail | Role |
 |---|---|
 | `admin@lebssa.test` | `ADMIN` |
-| `driver@lebssa.test` | `DELIVERY_DRIVER` |
 | `client@lebssa.test` | `CUSTOMER` |
 | `client2@lebssa.test` | `CUSTOMER` |
 
@@ -202,7 +201,7 @@ Base path: `/api` — response envelope: `{ "success": true, "data": ... }` or `
 | **categories** | `GET /` (public visible; `includeHidden=true` for Admin), `GET /:id` (UUID or slug), `POST /`, `PATCH /:id`, `DELETE /:id` (Admin) |
 | **products** | `GET /` (public PUBLISHED; `?search=`, `?category=`, `?sort=`, pagination), `GET /:id` (UUID or slug), `POST /`, `PATCH /:id`, `DELETE /:id`, `POST /:id/images`, `DELETE /:id/images/:imageId` (Admin) |
 | **cart** | `GET /`, `POST /items`, `PATCH /items/:itemId`, `DELETE /items/:itemId`, `POST /checkout` (account required) |
-| **orders** | `GET /`, `GET /:id` (role-scoped), `PATCH /:id/status` (Admin), `PATCH /:id/dispatch` (Admin), `PATCH /:id/delivery` (assigned driver) |
+| **orders** | `GET /`, `GET /:id` (role-scoped), `PATCH /:id/status` (Admin) |
 | **inventory** *(Admin)* | `GET /` (`?search=`, pagination), `PATCH /:productId` |
 | **dashboard** *(Admin)* | `GET /metrics` |
 | **notifications** | internal e-mail sending (no public write routes) |
