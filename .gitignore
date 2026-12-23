@@ -1,0 +1,16 @@
+# Dépendances et builds
+node_modules/
+.next/
+out/
+dist/
+*.tsbuildinfo
+
+# Environnements (ne jamais committer)
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Outils locaux
+.venv-rembg/
+.git-backup/

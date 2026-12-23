@@ -1,0 +1,558 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/* LEBSSA — design system « Icebug »                                   */
+/* Reprend les jetons du site icebug.com : noir #262626 / blanc franc, */
+/* bordures #ececec, gris #878787, orange #cf7a52, vert forêt #3c4c3d,  */
+/* Suisse Intl (→ Mona Sans) partout (le « mono » aliasé sur Mona Sans), angles casi   */
+/* carrés, grille pleine largeur à 24 px de marge.                     */
+/* ------------------------------------------------------------------ */
+
+@theme {
+  /* Surfaces — blanc franc, gris froids */
+  --color-canvas: #ffffff;
+  --color-paper: #f4f4f4;
+  --color-paper-deep: #ececec;
+  --color-night: #262626;
+  --color-night-soft: #303030;
+  --color-night-line: #3c3c3c;
+
+  /* Encre */
+  --color-ink: #262626;
+  --color-ink-soft: #4a4a4a;
+  --color-ink-muted: #878787;
+  --color-ink-faint: #ababab;
+  --color-on-night: #ffffff;
+  --color-on-night-muted: #cdd2cd;
+  --color-on-night-faint: #9aa09a;
+
+  /* Lignes */
+  --color-line: #ececec;
+  --color-line-strong: #dbdbdb;
+
+  /* Accents Icebug : orange cuivré + vert forêt du pied de page */
+  --color-signal: #cf7a52;
+  --color-signal-deep: #ad603d;
+  --color-forest: #3c4c3d;
+  --color-forest-line: rgba(255, 255, 255, 0.18);
+  --color-forest-muted: #b9c0b8;
+
+  /* États */
+  --color-success: #1a7f4c;
+  --color-success-soft: #e4f1e9;
+  --color-danger: #c43942;
+  --color-danger-soft: #fae8e3;
+  --color-warning: #8a5300;
+  --color-warning-soft: #f7ecd9;
+
+  /* Typographie (variables injectées par next/font) */
+  --font-sans: var(--font-mona), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-mona), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Courbes (celles d'Icebug) */
+  --ease-out-expo: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out-quart: cubic-bezier(0.165, 0.84, 0.44, 1);
+  --ease-in-out-quart: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Géométrie : rayon 2 px, comme Icebug */
+  --radius-xs: 2px;
+  --radius-full: 9999px;
+
+  /* Rythme : 24 px de marge, modules espacés de 18 rem */
+  --spacing-section: 11.25rem;
+  --spacing-gutter: 1.5rem;
+
+  /* Mouvement */
+  --animate-marquee: marquee 42s linear infinite;
+  --animate-fade-in: fade-in 0.6s var(--ease-out-expo) both;
+}
+
+:root {
+  /* Chrome fixe : bandeau d'annonce 32 px + en-tête 56 px = 88 px */
+  --banner-h: 2rem;
+  --bar-h: 3.5rem;
+  --header-h: 5.5rem;
+  --site-padding: 1.5rem;
+}
+
+/* Thème sombre : mêmes jetons, valeurs inversées (classe `dark` sur <html>). */
+html.dark {
+  color-scheme: dark;
+  --color-canvas: #121212;
+  --color-paper: #1a1a1a;
+  --color-paper-deep: #232323;
+  --color-night: #0a0a0a;
+  --color-night-soft: #1d1d1d;
+  --color-night-line: #333333;
+  --color-ink: #f2f2f2;
+  --color-ink-soft: #c4c4c4;
+  --color-ink-muted: #8f8f8f;
+  --color-ink-faint: #666666;
+  --color-line: #2a2a2a;
+  --color-line-strong: #3b3b3b;
+  --color-signal: #e08a5f;
+  --color-signal-deep: #f0a077;
+  --color-forest: #2c3a2d;
+  --color-forest-muted: #b9c0b8;
+  --color-success: #4cc38a;
+  --color-success-soft: #143024;
+  --color-danger: #f07178;
+  --color-danger-soft: #3a1a1d;
+  --color-warning: #e0a458;
+  --color-warning-soft: #33260f;
+}
+
+/* Arabe : Alexandria remplace Mona Sans et la mono */
+html[lang="ar"] {
+  --font-sans: var(--font-alexandria), var(--font-mona), sans-serif;
+  --font-mono: var(--font-alexandria), var(--font-mona), sans-serif;
+  /* L'interlettrage casse les liaisons de l'écriture arabe : on l'annule partout. */
+  letter-spacing: 0;
+}
+
+html[lang="ar"] * {
+  letter-spacing: 0;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Fondu entre les pages (`<ViewTransition>` de React 19.3 : classes `page-fade` posées par page-transition.tsx) */
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes page-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Reflet unique des boutons d'action — idée de Magic UI (github.com/magicuidesign/magicui, MIT), réécrite en CSS.
+   Passe une fois (au premier passage à l'écran, ou au survol / focus clavier), jamais en boucle. */
+/* Fondu entre les pages : les pseudo-éléments de la vue qui part et de celle qui arrive */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(.page-fade) {
+  animation: page-fade-out 0.2s ease both;
+}
+
+::view-transition-new(.page-fade) {
+  animation: page-fade-in 0.3s var(--ease-out-expo) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
+
+@keyframes btn-shine {
+  0% {
+    opacity: 0;
+    transform: translateX(-160%) skewX(-18deg);
+  }
+  15%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(320%) skewX(-18deg);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    background: var(--color-canvas);
+  }
+
+  body {
+    min-height: 100dvh;
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-signal);
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid #0080ff;
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  button,
+  [role="button"],
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  img,
+  video {
+    max-width: 100%;
+  }
+
+  [id] {
+    scroll-margin-top: calc(var(--header-h) + 1rem);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Utilitaires typographiques                                          */
+/* ------------------------------------------------------------------ */
+
+/* Micro-libellé technique en capitales, composé en mono, comme les
+   étiquettes Icebug (12 px, casse haute, interlettrage quasi nul) */
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+@utility label-micro {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+/* Titre d'affichage : grotesque semi-bold serrée, ligne 0.9–1, façon Icebug.
+   La casse haute est réservée aux campagnes (hero, ticker, highlights). */
+@utility display {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-stretch: 100%;
+  letter-spacing: -0.015em;
+  line-height: 0.95;
+  text-wrap: balance;
+}
+
+html[lang="ar"] .display {
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.12;
+}
+
+/* Échelle Icebug : 44 px / 88 px pour les titres de campagne, 40 px pour les statements */
+@utility display-hero {
+  font-size: clamp(2.25rem, 10vw, 5.5rem);
+  line-height: 0.9;
+}
+
+@utility display-xl {
+  font-size: clamp(2.25rem, 4.2vw, 4rem);
+}
+
+@utility display-lg {
+  font-size: clamp(1.75rem, 2.9vw, 2.75rem);
+  line-height: 1;
+}
+
+@utility display-md {
+  font-size: clamp(1.375rem, 2vw, 1.9rem);
+  line-height: 1.15;
+}
+
+@utility display-sm {
+  font-size: clamp(1.125rem, 1.5vw, 1.4rem);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+@utility lede {
+  font-size: clamp(1rem, 1.15vw, 1.1875rem);
+  line-height: 1.6;
+  color: var(--color-ink-soft);
+}
+
+/* Accent hérité : Icebug ne colore ni n'incise les mots des titres */
+@utility editorial-accent {
+  font-style: normal;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+
+/* ------------------------------------------------------------------ */
+/* Classes de composants (compléments aux primitives React)            */
+/* ------------------------------------------------------------------ */
+
+@layer components {
+  /* En-tête chrome : blanc par défaut ; sur la page d'accueil uniquement,
+     transparent et blanc au-dessus du hero tant qu'on n'a pas défilé
+     (équivalent du data-path="/" d'Icebug, sans hook de route au prerender). */
+  .header-chrome {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    border-bottom-color: var(--color-line);
+  }
+
+  body:has(#hero-title) .header-chrome[data-overlay="true"] {
+    background-color: transparent;
+    color: #ffffff;
+    border-bottom-color: transparent;
+  }
+
+  /* Conteneur de page : pleine largeur, 24 px de marge comme Icebug */
+  .shell {
+    width: 100%;
+    max-width: none;
+    margin-inline: auto;
+    padding-inline: var(--site-padding);
+  }
+
+  /* Grain discret posé sur les aplats sombres et les visuels */
+  .grain {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.07;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 160px 160px;
+  }
+
+  /* Lien souligné au survol : le trait glisse depuis le début de ligne */
+  .link-line {
+    position: relative;
+    display: inline-block;
+  }
+
+  .link-line::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: -0.2em;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.55s var(--ease-out-expo);
+  }
+
+  [dir="rtl"] .link-line::after {
+    transform-origin: right;
+  }
+
+  .link-line:hover::after,
+  .link-line:focus-visible::after,
+  .link-line[data-active="true"]::after {
+    transform: scaleX(1);
+  }
+
+  /* Bandeau défilant : la piste est dupliquée, on translate de -50 % */
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: var(--animate-marquee);
+    will-change: transform;
+  }
+
+  [dir="rtl"] .marquee-track {
+    animation-direction: reverse;
+  }
+
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  /* Squelettes de chargement */
+  .skeleton {
+    background: linear-gradient(
+      100deg,
+      var(--color-paper) 30%,
+      #fafaf8 46%,
+      var(--color-paper) 62%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.8s linear infinite;
+  }
+
+  html.dark .skeleton {
+    background: linear-gradient(
+      100deg,
+      var(--color-paper) 30%,
+      #2b2b2b 46%,
+      var(--color-paper) 62%
+    );
+    background-size: 200% 100%;
+  }
+
+  .skeleton-dark {
+    background: linear-gradient(
+      100deg,
+      var(--color-night-soft) 30%,
+      #1f1f1f 46%,
+      var(--color-night-soft) 62%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.8s linear infinite;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Cadre visuel produit : carré sur fond #ececec, comme Icebug */
+  .media-frame {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1 / 1;
+    background: var(--color-paper-deep);
+  }
+
+  /* Jonction « Crumble » entre deux sections (Codrops SeamTransitions, MIT) : canvas à cheval sur le bord */
+  .seam-crumble {
+    position: relative;
+    z-index: 5;
+    height: 0;
+    pointer-events: none;
+  }
+
+  .seam-crumble canvas {
+    position: absolute;
+    left: 0;
+    top: calc(-1 * var(--above, 0px));
+    display: block;
+    width: 100%;
+    height: calc(var(--above, 0px) + var(--below, 0px));
+    pointer-events: none;
+  }
+
+  /* Lookbook « profondeur » : la 3D n'est posée que quand GSAP l'active (≥ 768 px, hors mouvement réduit) */
+  .lookbook-depth.depth-on > li {
+    transform-style: preserve-3d;
+  }
+
+  .lookbook-depth.depth-on .depth-stack {
+    transform-origin: 50% 50%;
+    will-change: transform, opacity;
+  }
+
+  .lookbook-depth.depth-on .depth-frame {
+    background-color: transparent;
+  }
+
+  /* Bouton d'action : reflet qui balaie une fois, derrière le texte (idée Magic UI, MIT) */
+  .btn-shine {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .btn-shine::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    z-index: -1;
+    width: 45%;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(
+      100deg,
+      transparent 0%,
+      color-mix(in srgb, currentColor 20%, transparent) 50%,
+      transparent 100%
+    );
+    transform: translateX(-160%) skewX(-18deg);
+  }
+
+  .btn-shine:focus-visible::after {
+    animation: btn-shine 0.9s var(--ease-out-expo) both;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn-shine:hover::after {
+      animation: btn-shine 0.9s var(--ease-out-expo) both;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn-shine::after {
+      display: none;
+    }
+  }
+}
