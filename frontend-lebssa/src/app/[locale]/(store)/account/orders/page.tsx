@@ -4,6 +4,9 @@ import { getDictionary } from "@/i18n";
 import { isLocale } from "@/i18n/config";
 import { PageTransition } from "@/components/shared/page-transition";
 
+// Garde d'affichage dans AccountShell : la navigation attend la session avant de rendre la page.
+export const instant = false;
+
 export async function generateMetadata({
   params,
 }: {

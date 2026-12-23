@@ -5,6 +5,9 @@ import { OrderDetailView } from "@/features/orders/components/order-detail-view"
 import { isLocale } from "@/i18n/config";
 import { PageTransition } from "@/components/shared/page-transition";
 
+// Garde d'affichage dans AccountShell : la navigation attend la session avant de rendre la page.
+export const instant = false;
+
 export default function AccountOrderDetailPage({
   params,
 }: {
