@@ -8,7 +8,7 @@ Sortie  : frontend-lebssa/public/images/products/tshirts/*.png
   - 03-polo-gris.jpg    : fond déjà blanc → nettoyé en blanc pur (#ffffff).
 Chaque image est centrée sur un canevas 4:5 blanc (même cadre que `coloris/`).
 
-Usage : python tools/process_tshirt_photos.py
+Usage : python diagrams/tools/process_tshirt_photos.py
 """
 
 from pathlib import Path
@@ -19,7 +19,7 @@ from scipy import ndimage as ndi
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "media" / "tshirts-white"
-OUT = ROOT / "frontend-lebssa" / "public" / "images" / "products" / "tshirts"
+OUT = ROOT.parent / "frontend-lebssa" / "public" / "images" / "products" / "tshirts"
 
 JOBS = ["01-tshirt-noir", "02-tshirt-ecru", "03-polo-gris"]
 WHITE = np.array([255.0, 255.0, 255.0])

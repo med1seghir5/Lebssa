@@ -1,117 +1,261 @@
-# LABSSA — Architecture C4 (web-app e-commerce)
+# LABSSA — Web App e-commerce
 
-Modèle C4 de l'application **LABSSA**, maintenu dans **IcePanel**, exporté ici en PNG (4 diagrammes) et en diagrammes de séquence Mermaid (4 parcours).
+**LABSSA** est une application web e-commerce monolithique composée d'un **storefront public** (navigable en invité, commande avec compte obligatoire) et d'une **interface d'administration** complète. Le dépôt regroupe trois dossiers :
 
-> **Dernière mise à jour** : acteurs simplifiés — **User** (couvre à la fois le visiteur invité et l'utilisateur authentifié, non séparés) et **Admin** (super admin disposant de tous les privilèges, non séparé de l'admin) ; **Guest** et **Super Admin** retirés du modèle ; ajout du fournisseur externe **Cloudinary** (stockage et diffusion des images produits).
+```
+.
+├── frontend-lebssa/   # Storefront + back-office (Next.js 16, React 19, TypeScript, Tailwind v4)
+├── backend_lebssa/    # API REST, authentification, logique métier (Express 5, Prisma 7, PostgreSQL)
+└── diagrams/          # Design system : modèle C4, parcours, workflows, médias, maquettes
+```
 
-## Fichiers
-
-| Niveau C4 | Diagramme IcePanel | Export |
-|---|---|---|
-| L1 — System Context | `Context Diagram` | [`diagrams/LABSSA-C4-L1-System-Context.png`](diagrams/LABSSA-C4-L1-System-Context.png) |
-| L1 + parcours | `LABSSA – Context & User Workflow` | [`diagrams/LABSSA-C4-L1-Context-and-User-Workflow.png`](diagrams/LABSSA-C4-L1-Context-and-User-Workflow.png) |
-| L2 — Containers | `LABSSA – Monolith (Containers & Data)` | [`diagrams/LABSSA-C4-L2-Containers.png`](diagrams/LABSSA-C4-L2-Containers.png) |
-| L3 — Components | `LABSSA – Backend Modules & Order Workflow` | [`diagrams/LABSSA-C4-L3-Components.png`](diagrams/LABSSA-C4-L3-Components.png) |
-
-Parcours (diagrammes de séquence Mermaid) :
-
-| Parcours | Diagramme IcePanel | Fichier |
-|---|---|---|
-| User journey – LABSSA (context view) | `LABSSA – Context & User Workflow` | [`diagrams/flows/01-user-journey-context.mmd`](diagrams/flows/01-user-journey-context.mmd) |
-| User places an order (guest → authenticated) | `LABSSA – Backend Modules & Order Workflow` | [`diagrams/flows/02-user-places-order.mmd`](diagrams/flows/02-user-places-order.mmd) |
-| Delivery & status update | `LABSSA – Backend Modules & Order Workflow` | [`diagrams/flows/03-delivery-status-update.mmd`](diagrams/flows/03-delivery-status-update.mmd) |
-| Admin manages the store (super admin) | `LABSSA – Backend Modules & Order Workflow` | [`diagrams/flows/04-admin-manage-store.mmd`](diagrams/flows/04-admin-manage-store.mmd) |
+Le modèle d'architecture de référence (C4) et les parcours sont documentés dans [`diagrams/README.md`](diagrams/README.md) ; les règles de développement permanentes du projet sont dans [`CLAUDE.md`](CLAUDE.md).
 
 ---
 
-## Niveau 1 — Contexte système (C4 L1)
+## Sommaire
 
-**Acteurs** :
-- **User** — visiteur *et* utilisateur authentifié (un seul acteur : il parcourt la boutique en invité, crée un compte au checkout, commande et suit ses commandes).
-- **Admin** — super admin disposant de **tous les privilèges** (accès & rôles, stock, articles, commandes & dashboard) ; il n'y a plus de distinction Admin / Super Admin.
-- **Delivery Driver** — livreur.
-
-**Système étudié** : **LABSSA Web App** — application web e-commerce monolithique.
-**Systèmes externes** : **Email Service** — envoi transactionnel des e-mails de confirmation ; **Cloudinary** — fournisseur média externe (stockage et diffusion des images produits).
-
-| Origine | Destination | Relation |
-|---|---|---|
-| User | LABSSA Web App | Browses as guest, creates an account, orders & tracks status |
-| Admin | LABSSA Web App | Manages store & access: roles, stock, items & orders |
-| LABSSA Web App | Email Service | Sends confirmation email (2-day delivery) |
-| Email Service | User | Delivers confirmation email |
-| LABSSA Web App | Delivery Driver | Dispatches order for delivery |
-| Delivery Driver | LABSSA Web App | Updates order status after delivery |
-| Delivery Driver | User | Calls & hands over the package |
-| LABSSA Web App | Cloudinary | Stores & serves product images |
+- [Fonctionnalités](#fonctionnalités)
+- [Architecture](#architecture)
+- [Stack technique](#stack-technique)
+- [Démarrage rapide](#démarrage-rapide)
+- [Variables d'environnement](#variables-denvironnement)
+- [Base de données](#base-de-données)
+- [Scripts npm](#scripts-npm)
+- [API REST (aperçu)](#api-rest-aperçu)
+- [Tests](#tests)
+- [Design system & diagrammes](#design-system--diagrammes)
+- [Déploiement](#déploiement)
+- [Sécurité](#sécurité)
 
 ---
 
-## Niveau 2 — Conteneurs (C4 L2)
+## Fonctionnalités
 
-Dans **LABSSA Web App** :
+### Storefront (public)
 
-| Conteneur | Type | Rôle |
-|---|---|---|
-| Web Frontend | App | Storefront, panier, checkout & UI admin |
-| Backend API | App | API, permissions, validation & logique métier |
-| LABSSA Database | Store | Articles, stock, commandes, comptes & données de ventes |
+- **Navigation invité** : catalogue, recherche, filtres par catégorie, tri, pagination, fiche produit (galerie photo + visionneuse 3D).
+- **Panier** : tiroir + page panier, quantités bornées par le stock ; panier invité (cookie `httpOnly`) fusionné dans le panier du compte à la connexion.
+- **Checkout avec compte obligatoire** : création de compte ou connexion au moment de confirmer, coordonnées, adresse de livraison, récapitulatif.
+- **Commande** : enregistrement en transaction (décrément du stock atomique + création de la commande), e-mail de confirmation automatique (livraison annoncée sous 2 jours), numéro de commande.
+- **Compte client** : profil, historique des commandes, détail et suivi de statut.
+- **Auth** : inscription, connexion, mot de passe oublié / réinitialisation ; jetons JWT en cookies `httpOnly` (access 15 min, refresh 7 jours, rotation).
+- **Langue** : français uniquement (`/{fr}`) ; les URL sans langue, `/en` et `/ar` redirigent vers `/fr`.
+- **Pages spéciales** : `/atelier` (référence du design system, noindex), 404 localisée.
 
-Hors système : **Email Service** et **Cloudinary** (systèmes externes).
+### Back-office Admin (`/admin`)
 
-| Origine | Destination | Relation |
-|---|---|---|
-| User | Web Frontend | Browses as guest, creates an account, orders & tracks status |
-| Admin | Web Frontend | Manages store & access: dashboard, stock, items, orders & roles |
-| Web Frontend | Backend API | Sends API requests |
-| Backend API | LABSSA Database | Reads / writes data |
-| Backend API | Email Service | Sends confirmation email (2-day delivery) |
-| Email Service | User | Delivers confirmation email |
-| Backend API | Delivery Driver | Dispatches order for delivery |
-| Delivery Driver | Backend API | Updates order status after delivery |
-| Delivery Driver | User | Calls & hands over the package |
-| Backend API | Cloudinary | Uploads & stores product images |
+Réservé au rôle **ADMIN** (revérifié côté API à chaque requête) :
 
----
-
-## Niveau 3 — Composants du Backend API (C4 L3)
-
-Composants dans **Backend API** :
-
-| Composant | Responsabilité |
+| Écran | Rôle |
 |---|---|
-| Auth & Roles | Comptes, login, rôles & permissions |
-| Catalog | Articles, catégories, recherche & filtres |
-| Order Management | Commandes, statuts, historique & suivi |
-| Cart & Checkout | Panier, quantités & checkout |
-| Inventory | Quantités en stock & rupture |
-| Notification | E-mail de confirmation automatique (livraison 2 jours) |
-| Dashboard & Analytics | Statistiques de revenus & de stock |
+| Dashboard | Métriques lecture seule : revenus (hors commandes annulées), commandes par statut, stock actif / ruptures / stock faible |
+| Articles | CRUD produits, variantes, statut (publié / brouillon / archivé), recherche, filtres, upload & suppression d'images Cloudinary |
+| Catégories | CRUD, hiérarchie (parent), position, visibilité |
+| Commandes | Liste filtrée, détail, dispatch au livreur, confirmation de remise, annulation motivée (rend le stock), historique |
+| Stock | Quantités par variante, recherche, pagination |
+| Comptes & rôles | CRUD utilisateurs, attribution des rôles, garde du dernier Admin |
 
-Relations par famille :
+### Livreur (Delivery Driver)
 
-- **Acteurs → Web Frontend** : User (« Browses as guest, creates an account, orders & tracks status »), Admin (« Manages store & access: dashboard, stock, items, orders & roles ») ; **Admin → Auth & Roles** (« Manages accounts, roles & permissions »).
-- **Web Frontend → composants** : Auth & Roles (« API requests: auth & permissions »), Catalog (« Browse, search & filter items »), Cart & Checkout (« Cart, quantities & Checkout »), Order Management (« Tracks order status »), Inventory (« Updates available quantities »), Dashboard & Analytics (« Views Dashboard metrics »).
-- **Flux internes** : Cart & Checkout → Order Management (« Saves the confirmed order »), → Inventory (« Updates stock »), → Notification (« Triggers confirmation email »).
-- **Composants → LABSSA Database** : Auth & Roles (« Accounts, roles & permissions »), Catalog (« Reads items & categories »), Order Management (« Stores orders & statuses »), Inventory (« Stock quantities »), Dashboard & Analytics (« Reads sales & stock for stats »).
-- **Composants → Cloudinary** : Catalog (« Uploads & stores product images »).
-- **Notification → Email Service** (« Sends confirmation email (2-day delivery) ») puis **Email Service → User** (« Delivers confirmation email »).
-- **Order Management ↔ Delivery Driver** (« Dispatches order for delivery » / « Updates order status after delivery ») et **Delivery Driver → User** (« Calls & hands over the package »).
+Le livreur assigné reçoit la commande dispatchée, la remet, puis confirme la livraison (`PATCH` statut) ; le client voit le statut « livré » dans son compte.
 
 ---
 
-## Parcours (flows)
+## Architecture
 
-1. **User journey – LABSSA (context view)** — 10 étapes : visite en invité puis compte créé au checkout, commande, e-mail de confirmation, livraison, mise à jour du statut, gestion par l'Admin (super admin), stockage des images produits dans Cloudinary.
-2. **User places an order (guest → authenticated)** — 15 étapes : navigation catalogue, panier, création de compte au checkout, enregistrement de la commande, mise à jour du stock, notification, e-mail de confirmation, rafraîchissement du dashboard.
-3. **Delivery & status update** — 9 étapes : dispatch, remise du colis, mise à jour du statut, consultation par l'utilisateur.
-4. **Admin manages the store (super admin)** — 11 étapes : gestion des comptes, rôles & permissions, dashboard, commandes, catalogue, stock.
+```
+┌──────────────┐      HTTP/JSON /api      ┌────────────────┐      Prisma       ┌──────────────┐
+│   Navigateur │ ◄──────────────────────► │  Backend API   │ ◄───────────────► │ PostgreSQL   │
+│  (Next.js)   │    cookies httpOnly      │  Express 5     │                   │ (LABSSA DB)  │
+└──────────────┘                          └───────┬────────┘                   └──────────────┘
+                                                  │
+                                   ┌──────────────┴───────────────┐
+                                   ▼                              ▼
+                            Resend (e-mails)              Cloudinary (images)
+```
 
-Voir les fichiers `.mmd` dans `diagrams/flows/` (rendus possibles sur mermaid.live, VS Code, GitHub…).
+- **`frontend-lebssa`** — Next.js 16 (App Router), Server Components par défaut, features isolées (`src/features/<domaine>`), appels API centralisés dans `src/lib/api-client.ts` (seul point d'appel ; 401 → tentative unique de refresh).
+- **`backend_lebssa`** — Express 5 en TypeScript strict (CommonJS), modules par domaine (`auth`, `users`, `products`, `categories`, `cart`, `orders`, `inventory`, `dashboard`, `notifications`), validation Zod sur chaque entrée, middlewares globaux de sécurité, enveloppe de réponse uniforme.
+- **`diagrams`** — modèle C4 (IcePanel), flux Mermaid, workflows, médias et captures.
+
+Règles d'architecture détaillées (couches, correspondance C4, interdictions) : voir `CLAUDE.md` §4 et §5.
 
 ---
 
-## Notes
+## Stack technique
 
-- Les exports PNG et Mermaid sont générés depuis IcePanel ; toute modification doit être faite dans IcePanel puis ré-exportée.
-- Aucune technologie n'est encore renseignée sur les conteneurs/composants dans IcePanel (à compléter avec la stack réelle : frontend, backend, base, service e-mail, Cloudinary).
+| Partie | Technologies |
+|---|---|
+| Frontend | Next.js 16.5.3 (App Router), React 19.3, TypeScript strict, Tailwind CSS 4.3 (`@tailwindcss/turbopack`), ESLint 10, Zod 4, `motion`, `gsap`, React Three Fiber + drei + three (3D) |
+| Backend | Node.js 26, Express 5, TypeScript strict, Prisma 7 (`@prisma/adapter-pg`), PostgreSQL, Zod 4, `jsonwebtoken`, `bcrypt`, `resend`, `cloudinary`, `helmet`, `cors`, `cookie-parser`, `express-rate-limit` (+ `rate-limit-redis` optionnel), `morgan`, `multer` |
+| Design system | Exports IcePanel (PNG), diagrammes Mermaid, générateurs Python → SVG/HTML |
+
+Ports par défaut : **frontend `http://localhost:3000`**, **backend `http://localhost:4000`** (sonde `GET /health`).
+
+---
+
+## Démarrage rapide
+
+### Prérequis
+
+- Node.js 26 et npm 11
+- PostgreSQL (base `lebssa` ; une base `lebssa_test` est utilisée par les tests)
+- Comptes externes (optionnels en dev) : Resend (e-mails), Cloudinary (images produits)
+
+### 1. Backend
+
+```bash
+cd backend_lebssa
+cp .env.example .env          # renseigner DATABASE_URL, les deux secrets JWT, etc.
+npm install
+npm run db:generate
+npm run db:migrate            # ou npm run db:deploy
+npm run seed:fake             # jeu de données de démo (optionnel)
+npm run dev                   # http://localhost:4000 — GET /health
+```
+
+Comptes de démonstration créés par `seed:fake` (mot de passe `Lebssa2026!`) : `admin@lebssa.test` (ADMIN), `driver@lebssa.test` (DELIVERY_DRIVER), `client@lebssa.test` et `client2@lebssa.test` (CUSTOMER). Un compte Admin peut aussi être créé avec `npm run admin:create`.
+
+### 2. Frontend
+
+```bash
+cd frontend-lebssa
+cp .env.example .env.local    # NEXT_PUBLIC_API_URL=http://localhost:4000
+npm install
+npm run dev                   # http://localhost:3000 → redirige vers /fr
+```
+
+Le frontend n'accède **jamais** directement à PostgreSQL, Cloudinary ou Resend : tout passe par l'API.
+
+---
+
+## Variables d'environnement
+
+### Backend (`backend_lebssa/.env` — modèle : `.env.example`)
+
+| Variable | Rôle |
+|---|---|
+| `NODE_ENV`, `PORT` | Environnement (`development`/`production`) et port HTTP (4000) |
+| `DATABASE_URL` | Connexion PostgreSQL (`postgresql://USER:PASSWORD@localhost:5432/lebssa?schema=public`) |
+| `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET` | Deux secrets distincts (≥ 32 caractères) |
+| `JWT_ACCESS_EXPIRES_IN`, `JWT_REFRESH_EXPIRES_IN` | Durées (`15m`, `7d`) |
+| `JWT_ISSUER`, `JWT_AUDIENCE` | Émetteur / audience des jetons |
+| `FRONTEND_URL` | URL publique du frontend (liens dans les e-mails, redirection reset) |
+| `PASSWORD_RESET_TOKEN_TTL_MINUTES` | Validité du jeton de réinitialisation (15–30 min) |
+| `RESEND_API_KEY`, `RESEND_FROM_EMAIL` | Envoi des e-mails transactionnels |
+| `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | Stockage des images produits |
+| `CORS_ORIGIN` | Origine autorisée du frontend (`http://localhost:3000`) |
+| `LOW_STOCK_THRESHOLD` | Seuil « stock faible » du dashboard (5) |
+| `REDIS_URL` *(optionnel)* | Limiteurs de débit partagés / cache éphémère ; absent = limiteurs en mémoire |
+
+Toute variable passe par `lebssa-backend/src/config/env.ts` (schéma Zod). Ne jamais committer `.env`.
+
+### Frontend (`frontend-lebssa/.env.local` — modèle : `.env.example`)
+
+| Variable | Rôle |
+|---|---|
+| `NEXT_PUBLIC_API_URL` | Base de l'API (`http://localhost:4000`) — aucune valeur secrète dans `NEXT_PUBLIC_*` |
+
+---
+
+## Base de données
+
+- Schéma Prisma : `lebssa-backend/prisma/schema.prisma` ; migrations dans `prisma/migrations/`.
+- La connexion est lue par `prisma7.config.ts` ; le client généré est importé depuis `generated/prisma/client` (jamais `@prisma/client` directement) via le singleton `src/config/database.ts`.
+- Toute évolution passe par une migration (`npm run db:migrate` en dev, `npm run db:deploy` en production).
+
+---
+
+## Scripts npm
+
+### `backend_lebssa`
+
+| Commande | Effet |
+|---|---|
+| `npm run dev` | Serveur en watch (`tsx watch src/server.ts`) |
+| `npm run build` | `prisma generate && tsc` |
+| `npm run start` | Serveur compilé (`node dist/server.js`) |
+| `npm run typecheck` | Vérification TypeScript sans émission |
+| `npm run db:generate` / `db:migrate` / `db:deploy` / `db:studio` | Prisma |
+| `npm run admin:create` | Crée un compte Admin |
+| `npm run seed:fake` | Insère un jeu de données de démonstration |
+| `npm test` | Suite de tests (Node test runner + supertest) — voir `TESTING.md` |
+
+### `frontend-lebssa`
+
+| Commande | Effet |
+|---|---|
+| `npm run dev` | Serveur de développement Next.js (port 3000) |
+| `npm run build` | Build de production |
+| `npm run start` | Serveur de production |
+| `npm run lint` | ESLint |
+
+---
+
+## API REST (aperçu)
+
+Base : `/api`. Enveloppe uniforme `{ success: true, data }` ou `{ success: false, error }`. Authentification par cookies `httpOnly` ; chaque route protégée enchaîne `authenticate` puis `authorize` (rôle / permission) côté serveur.
+
+| Module | Endpoints principaux |
+|---|---|
+| `auth` | `POST /api/auth/register`, `/login`, `/refresh`, `/logout`, `/forgot-password`, `/reset-password` ; `GET /api/auth/me` |
+| `users` (Admin) | `GET/POST /api/users`, `GET/PATCH/DELETE /api/users/:id`, `PATCH /api/users/:id/role` |
+| `categories` | `GET /api/categories[/:id]` (public ; `includeHidden` pour Admin), CRUD Admin |
+| `products` | `GET /api/products`, `GET /api/products/:id` (UUID ou slug ; public = publiés) ; CRUD Admin, variantes, `POST /api/products/:id/images`, `DELETE /api/products/:id/images/:imageId` |
+| `cart` | `GET /api/cart`, `POST /api/cart/items`, `PATCH/DELETE /api/cart/items/:itemId`, `POST /api/cart/checkout` (compte requis) |
+| `orders` | `GET /api/orders`, `GET /api/orders/:id` (selon le rôle) ; `PATCH /api/orders/:id/status` (Admin), `PATCH /api/orders/:id/dispatch` (Admin), `PATCH /api/orders/:id/delivery` (livreur assigné) |
+| `inventory` (Admin) | `GET /api/inventory` (`?search=`, pagination), `PATCH /api/inventory/:productId` |
+| `dashboard` (Admin) | `GET /api/dashboard/metrics` |
+
+Le détail complet des routes, schémas Zod et réponses figure dans les modules `lebssa-backend/src/modules/*/*.routes.ts`.
+
+---
+
+## Tests
+
+```bash
+cd backend_lebssa
+npm test
+```
+
+Suite Node test runner + supertest (144 tests : 141 passent, 3 ignorés sans `REDIS_URL`). Détails et prérequis (base `lebssa_test`) : [`backend_lebssa/TESTING.md`](backend_lebssa/TESTING.md).
+
+---
+
+## Design system & diagrammes
+
+Tout est regroupé dans **`diagrams/`** :
+
+| Chemin | Contenu |
+|---|---|
+| `diagrams/README.md` | Modèle C4 complet (L1 contexte, L2 conteneurs, L3 composants) |
+| `diagrams/LABSSA-C4-*.png` | Exports IcePanel (ne pas éditer à la main) |
+| `diagrams/flows/*.mmd` | Parcours de référence en diagrammes de séquence Mermaid |
+| `diagrams/workflows/` | Diagrammes de workflow générés (SVG/HTML/PNG) par `build.py` / `build_simple.py` |
+| `diagrams/docs/` | Documents de conception (`docs/implementation/`, notes média) |
+| `diagrams/media/` | Photos produits sources et archives locales (`local-product-images/`) |
+| `diagrams/tools/` | Scripts Python de traitement d'images |
+| `diagrams/miro/` | Spécification et SVG de la board Miro |
+| `diagrams/screenshots/` | Captures d'écran de référence |
+| `diagrams/references/` | Maquette conceptuelle `hellstar-store-concept` |
+
+Design system du frontend (jetons de couleur, typographie, composants) : implémenté dans `frontend-lebssa/src/app/globals.css` et documenté sur la page `/atelier`.
+
+---
+
+## Déploiement
+
+- **Frontend** : Vercel (projet `lebssa-frontend`), variable `NEXT_PUBLIC_API_URL` = URL publique de l'API.
+- **Backend** : service Node (ex. Render), variables d'environnement complètes, `npm run db:deploy` au déploiement, `FRONTEND_URL` et `CORS_ORIGIN` = origine publique du frontend.
+- En production (HTTPS cross-site), les cookies d'authentification sont émis avec `SameSite=None; Secure` ; en développement local ils restent en `SameSite=Lax`.
+
+---
+
+## Sécurité
+
+- Mots de passe hachés (bcrypt) ; jetons JWT access court + refresh long avec rotation ; stockage uniquement en cookies `httpOnly` (jamais `localStorage`).
+- Validation Zod de toute entrée externe ; en-têtes `helmet`, CORS restreint, rate limiting sur `/api`, payload limité à 10 kb, `x-powered-by` désactivé.
+- Erreurs normalisées par le middleware `error-handler` (pas de stack trace en production).
+- Aucun secret dans le code frontend ni dans une variable `NEXT_PUBLIC_*`.
+- Images produits servies exclusivement par Cloudinary ; e-mails exclusivement via Resend côté serveur.

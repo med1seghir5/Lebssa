@@ -8,7 +8,7 @@ Sortie  : frontend-lebssa/public/images/products/doudounes/*.png
   - 04 : vêtement marine sur fond blanc → fond retiré.
 Chaque image est centrée sur un canevas 4:5 blanc `#ffffff` (même cadre que `tshirts/`).
 
-Usage : python tools/process_doudoune_photos.py
+Usage : python diagrams/tools/process_doudoune_photos.py
 """
 
 from pathlib import Path
@@ -19,7 +19,7 @@ from scipy import ndimage as ndi
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "media" / "doudounes"
-OUT = ROOT / "frontend-lebssa" / "public" / "images" / "products" / "doudounes"
+OUT = ROOT.parent / "frontend-lebssa" / "public" / "images" / "products" / "doudounes"
 
 WHITE = np.array([255.0, 255.0, 255.0])
 
