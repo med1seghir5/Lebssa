@@ -91,7 +91,7 @@ flowchart LR
 
 - **Frontend** talks to the API only through `src/lib/api-client.ts` (envelope handling, single 401 refresh attempt, `ApiError`). No direct access to PostgreSQL, Cloudinary or Resend.
 - **Backend** is organised by domain modules with strict validation (Zod) on every external input, role/permission checks on each protected route and a uniform JSON error handler.
-- **Diagrams** live in `diagrams/` (C4 exports from IcePanel) — see [`diagrams/README.md`](diagrams/README.md).
+- **Diagrams** live in `diagrams/` (C4 diagrams generated with Miro) — see [`diagrams/README.md`](diagrams/README.md).
 
 ---
 
@@ -126,7 +126,7 @@ flowchart LR
 |---|---|
 | **Frontend** | Next.js 16.5.3 (App Router, Server Components first, `cacheComponents`), React 19.3, TypeScript strict, Tailwind CSS 4.3 (`@tailwindcss/turbopack`), ESLint 10, Zod 4, `motion`, `gsap`, Three.js + React Three Fiber + drei |
 | **Backend** | Node.js 26, Express 5, TypeScript strict (CommonJS), Prisma 7 (`@prisma/adapter-pg`), PostgreSQL, Zod 4, `jsonwebtoken`, `bcrypt`, `helmet`, `cors`, `cookie-parser`, `express-rate-limit` (+ optional `redis`), `morgan`, `multer`, `resend`, `cloudinary` |
-| **Design system** | IcePanel C4 exports (PNG), Mermaid sequence diagrams, Python workflow generators (SVG/HTML) |
+| **Diagrams** | C4 model generated with Miro (PNG exports) |
 
 Default URLs: frontend `http://localhost:3000`, backend `http://localhost:4000` (health probe `GET /health`).
 
@@ -271,7 +271,7 @@ Architecture diagrams and design references live in **[`diagrams/`](diagrams/REA
 | `diagrams/LABSSA-C4-L2-Containers.png` | C4 L2 — containers |
 | `diagrams/LABSSA-C4-L3-Components.png` | C4 L3 — backend components |
 
-The model is maintained in **IcePanel**; the PNGs are its exports (never edit them by hand).
+The model is maintained in **Miro**; the PNGs are its exports (never edit them by hand).
 
 Frontend design tokens (colors, typography, components) live in `frontend-lebssa/src/app/globals.css` and are showcased on the `/fr/atelier` page.
 

@@ -10,8 +10,7 @@
 
 <p align="center">
   <img alt="C4 Model" src="https://img.shields.io/badge/C4_Model-L1_·_L2_·_L3-1E88E5?logo=diagramsdotnet&logoColor=white">
-  <img alt="IcePanel" src="https://img.shields.io/badge/IcePanel-source_of_truth-5B48E8">
-  <img alt="Mermaid" src="https://img.shields.io/badge/Mermaid-flows-FF3670?logo=mermaid&logoColor=white">
+  <img alt="Miro" src="https://img.shields.io/badge/Miro-source_of_truth-FFD02F">
   <img alt="PNG" src="https://img.shields.io/badge/exports-PNG-555555?logo=image&logoColor=white">
 </p>
 
@@ -19,9 +18,9 @@
 
 ## 📖 Overview
 
-This folder holds the **architecture diagrams** and **design-system references** of the LABSSA web app. The architecture is documented with the **C4 model** and maintained in **IcePanel**; the PNG files here are exports of that model.
+This folder holds the **architecture diagrams** and **design-system references** of the LABSSA web app. The architecture is documented with the **C4 model** and maintained in **Miro**; the PNG files here are exports of that model.
 
-> ⚠️ Do not edit the PNG exports by hand. Any architecture change is made in IcePanel first, then re-exported here.
+> ⚠️ Do not edit the PNG exports by hand. Any architecture change is made in Miro first, then re-exported here.
 
 ---
 
