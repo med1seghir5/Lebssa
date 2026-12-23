@@ -1,259 +1,299 @@
-# LABSSA — Web App e-commerce
+<p align="center">
+  <img src="assets/banner.svg" alt="LABSSA — E-commerce Web App" width="100%">
+</p>
 
-**LABSSA** est une application web e-commerce monolithique composée d'un **storefront public** (navigable en invité, commande avec compte obligatoire) et d'une **interface d'administration** complète. Le dépôt regroupe trois dossiers :
+<p align="center">
+  <a href="frontend-lebssa"><img alt="Next.js" src="https://img.shields.io/badge/Next.js-16.5.3-000000?logo=nextdotjs&logoColor=white"></a>
+  <a href="frontend-lebssa"><img alt="React" src="https://img.shields.io/badge/React-19.3-61DAFB?logo=react&logoColor=black"></a>
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white">
+  <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind_CSS-4.3-06B6D4?logo=tailwindcss&logoColor=white">
+  <img alt="Three.js" src="https://img.shields.io/badge/Three.js-187-000000?logo=threedotjs&logoColor=white">
+</p>
+<p align="center">
+  <a href="backend_lebssa"><img alt="Node.js" src="https://img.shields.io/badge/Node.js-26-5FA04E?logo=nodedotjs&logoColor=white"></a>
+  <a href="backend_lebssa"><img alt="Express" src="https://img.shields.io/badge/Express-5-000000?logo=express&logoColor=white"></a>
+  <img alt="Prisma" src="https://img.shields.io/badge/Prisma-7-2D3748?logo=prisma&logoColor=white">
+  <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white">
+  <img alt="Zod" src="https://img.shields.io/badge/Zod-4-3E67B1?logo=zod&logoColor=white">
+</p>
+<p align="center">
+  <img alt="Resend" src="https://img.shields.io/badge/Resend-emails-000000?logo=resend&logoColor=white">
+  <img alt="Cloudinary" src="https://img.shields.io/badge/Cloudinary-media-3448C5?logo=cloudinary&logoColor=white">
+  <img alt="Redis" src="https://img.shields.io/badge/Redis-optional-DC382D?logo=redis&logoColor=white">
+  <img alt="Vercel" src="https://img.shields.io/badge/Vercel-frontend-000000?logo=vercel&logoColor=white">
+  <img alt="Render" src="https://img.shields.io/badge/Render-backend-46E3B7?logo=render&logoColor=white">
+</p>
+
+<p align="center">
+  <strong>A full-stack e-commerce platform — public storefront, account-gated checkout, admin back-office and delivery fulfillment.</strong>
+</p>
+
+---
+
+## 📖 Overview
+
+**LABSSA** is a monolith e-commerce web application:
+
+- **Storefront** — guests can browse the catalog, search, filter by category, sort, paginate, open product pages (photo gallery + interactive 3D viewer) and fill a cart. An account is required at checkout (create one on the spot or sign in).
+- **Ordering** — checkout stores the order in a transaction (atomic stock decrement + order creation), then sends a confirmation e-mail (2-day delivery promise). Customers follow their order status from their account.
+- **Admin back-office** — dashboard metrics, products & variants (images stored on Cloudinary), categories, orders (dispatch to driver, delivery confirmation, cancellation with stock restore), stock and user accounts & roles.
+- **Delivery driver** — receives dispatched orders and confirms delivery, which updates the order status visible to the customer.
+
+The architecture is driven by a **C4 model** with reference flows kept in [`diagrams/`](diagrams/) and permanent engineering rules in [`CLAUDE.md`](CLAUDE.md).
+
+---
+
+## ✨ Features
+
+### 🛍 Storefront
+- Guest navigation: catalog, search, category filters, sorting, pagination
+- Product page with photo gallery and 3D garment viewer (GLB + procedural models, React Three Fiber)
+- Shared cart (drawer + page) with stock-bounded quantities; guest cart (httpOnly cookie) merged into the account cart on sign-in
+- Checkout: **account required** (register or sign in), contact details, delivery address, summary
+- Order confirmation e-mail with 2-day delivery promise
+- Customer area: profile, order history, order detail and live status
+- Auth: register, login, forgot/reset password
+- French-only UI (`/fr`), localized 404
+
+### 🛠 Admin (`/admin`)
+| Screen | What it does |
+|---|---|
+| **Dashboard** | Read-only metrics: revenue (excluding cancelled orders), orders by status, active stock / out-of-stock / low-stock |
+| **Products** | CRUD, variants, publish status (published / draft / archived), search, filters, Cloudinary image upload & delete |
+| **Categories** | CRUD, parent hierarchy, ordering, visibility |
+| **Orders** | Filtered list, detail, dispatch to driver, confirm delivery, cancel with reason (restores stock), status history |
+| **Inventory** | Stock quantities per variant, search, pagination |
+| **Accounts & roles** | User CRUD, role assignment, last-admin guard |
+
+### 🚚 Delivery
+The assigned driver sees dispatched orders and confirms delivery (`PATCH /api/orders/:id/delivery`); the customer then sees the “delivered” status.
+
+---
+
+## 🏗 Architecture
+
+```mermaid
+flowchart LR
+  U((User)) --> FE
+  A((Admin)) --> FE
+  D((Delivery Driver)) --> FE
+  FE["Web Frontend<br/>Next.js 16 · React 19 · Tailwind 4"]
+  BE["Backend API<br/>Express 5 · Prisma 7 · Zod 4"]
+  DB[(PostgreSQL<br/>LABSSA Database)]
+  RS[Resend<br/>transactional e-mails]
+  CL[Cloudinary<br/>product images]
+
+  FE -->|"HTTP/JSON · /api · httpOnly cookies"| BE
+  BE --> DB
+  BE --> RS
+  BE --> CL
+```
+
+- **Frontend** talks to the API only through `src/lib/api-client.ts` (envelope handling, single 401 refresh attempt, `ApiError`). No direct access to PostgreSQL, Cloudinary or Resend.
+- **Backend** is organised by domain modules with strict validation (Zod) on every external input, role/permission checks on each protected route and a uniform JSON error handler.
+- **Diagrams** live in `diagrams/` (C4 exports from IcePanel, Mermaid flows, generated workflows, media, tools, screenshots).
+
+---
+
+## 📁 Repository layout
 
 ```
 .
-├── frontend-lebssa/   # Storefront + back-office (Next.js 16, React 19, TypeScript, Tailwind v4)
-├── backend_lebssa/    # API REST, authentification, logique métier (Express 5, Prisma 7, PostgreSQL)
-└── diagrams/          # Design system : modèle C4, parcours, workflows, médias, maquettes
+├── frontend-lebssa/      # Storefront + admin UI (Next.js App Router)
+│   ├── src/app/          # Routes only (layout + page composition)
+│   ├── src/features/     # Feature-based domain code (components/hooks/services/schemas)
+│   ├── src/components/   # UI primitives, layout, shared, 3D
+│   ├── src/lib/          # api-client (single API entry point), utils
+│   └── public/models/    # GLB 3D garment models
+├── backend_lebssa/       # REST API (Express 5 + Prisma 7)
+│   ├── src/modules/      # auth, users, products, categories, cart, orders, inventory, dashboard, notifications
+│   ├── src/middlewares/  # authenticate, authorize, csrf, validate, rate-limit, error-handler
+│   ├── src/integrations/ # cloudinary (products only), resend (notifications only)
+│   ├── src/config/       # env (Zod), database (Prisma singleton), redis
+│   ├── src/scripts/      # create-admin, seed-fake-data
+│   └── prisma/           # schema + migrations
+├── diagrams/             # Design system: C4 PNGs, flows (*.mmd), workflows, media, miro, screenshots, tools
+├── assets/               # README banner & logo
+├── CLAUDE.md             # Permanent project rules
+└── README.md
 ```
 
-Le modèle d'architecture C4 (PNG) et les parcours Mermaid sont dans `diagrams/` ; les règles de développement permanentes du projet sont dans [`CLAUDE.md`](CLAUDE.md).
-
 ---
 
-## Sommaire
+## 🧰 Tech stack
 
-- [Fonctionnalités](#fonctionnalités)
-- [Architecture](#architecture)
-- [Stack technique](#stack-technique)
-- [Démarrage rapide](#démarrage-rapide)
-- [Variables d'environnement](#variables-denvironnement)
-- [Base de données](#base-de-données)
-- [Scripts npm](#scripts-npm)
-- [API REST (aperçu)](#api-rest-aperçu)
-- [Tests](#tests)
-- [Design system & diagrammes](#design-system--diagrammes)
-- [Déploiement](#déploiement)
-- [Sécurité](#sécurité)
-
----
-
-## Fonctionnalités
-
-### Storefront (public)
-
-- **Navigation invité** : catalogue, recherche, filtres par catégorie, tri, pagination, fiche produit (galerie photo + visionneuse 3D).
-- **Panier** : tiroir + page panier, quantités bornées par le stock ; panier invité (cookie `httpOnly`) fusionné dans le panier du compte à la connexion.
-- **Checkout avec compte obligatoire** : création de compte ou connexion au moment de confirmer, coordonnées, adresse de livraison, récapitulatif.
-- **Commande** : enregistrement en transaction (décrément du stock atomique + création de la commande), e-mail de confirmation automatique (livraison annoncée sous 2 jours), numéro de commande.
-- **Compte client** : profil, historique des commandes, détail et suivi de statut.
-- **Auth** : inscription, connexion, mot de passe oublié / réinitialisation ; jetons JWT en cookies `httpOnly` (access 15 min, refresh 7 jours, rotation).
-- **Langue** : français uniquement (`/{fr}`) ; les URL sans langue, `/en` et `/ar` redirigent vers `/fr`.
-- **Pages spéciales** : `/atelier` (référence du design system, noindex), 404 localisée.
-
-### Back-office Admin (`/admin`)
-
-Réservé au rôle **ADMIN** (revérifié côté API à chaque requête) :
-
-| Écran | Rôle |
+| Layer | Technology |
 |---|---|
-| Dashboard | Métriques lecture seule : revenus (hors commandes annulées), commandes par statut, stock actif / ruptures / stock faible |
-| Articles | CRUD produits, variantes, statut (publié / brouillon / archivé), recherche, filtres, upload & suppression d'images Cloudinary |
-| Catégories | CRUD, hiérarchie (parent), position, visibilité |
-| Commandes | Liste filtrée, détail, dispatch au livreur, confirmation de remise, annulation motivée (rend le stock), historique |
-| Stock | Quantités par variante, recherche, pagination |
-| Comptes & rôles | CRUD utilisateurs, attribution des rôles, garde du dernier Admin |
+| **Frontend** | Next.js 16.5.3 (App Router, Server Components first, `cacheComponents`), React 19.3, TypeScript strict, Tailwind CSS 4.3 (`@tailwindcss/turbopack`), ESLint 10, Zod 4, `motion`, `gsap`, Three.js + React Three Fiber + drei |
+| **Backend** | Node.js 26, Express 5, TypeScript strict (CommonJS), Prisma 7 (`@prisma/adapter-pg`), PostgreSQL, Zod 4, `jsonwebtoken`, `bcrypt`, `helmet`, `cors`, `cookie-parser`, `express-rate-limit` (+ optional `redis`), `morgan`, `multer`, `resend`, `cloudinary` |
+| **Design system** | IcePanel C4 exports (PNG), Mermaid sequence diagrams, Python workflow generators (SVG/HTML) |
 
-### Livreur (Delivery Driver)
-
-Le livreur assigné reçoit la commande dispatchée, la remet, puis confirme la livraison (`PATCH` statut) ; le client voit le statut « livré » dans son compte.
+Default URLs: frontend `http://localhost:3000`, backend `http://localhost:4000` (health probe `GET /health`).
 
 ---
 
-## Architecture
+## 🚀 Getting started
 
-```
-┌──────────────┐      HTTP/JSON /api      ┌────────────────┐      Prisma       ┌──────────────┐
-│   Navigateur │ ◄──────────────────────► │  Backend API   │ ◄───────────────► │ PostgreSQL   │
-│  (Next.js)   │    cookies httpOnly      │  Express 5     │                   │ (LABSSA DB)  │
-└──────────────┘                          └───────┬────────┘                   └──────────────┘
-                                                  │
-                                   ┌──────────────┴───────────────┐
-                                   ▼                              ▼
-                            Resend (e-mails)              Cloudinary (images)
-```
-
-- **`frontend-lebssa`** — Next.js 16 (App Router), Server Components par défaut, features isolées (`src/features/<domaine>`), appels API centralisés dans `src/lib/api-client.ts` (seul point d'appel ; 401 → tentative unique de refresh).
-- **`backend_lebssa`** — Express 5 en TypeScript strict (CommonJS), modules par domaine (`auth`, `users`, `products`, `categories`, `cart`, `orders`, `inventory`, `dashboard`, `notifications`), validation Zod sur chaque entrée, middlewares globaux de sécurité, enveloppe de réponse uniforme.
-- **`diagrams`** — modèle C4 (IcePanel), flux Mermaid, workflows, médias et captures.
-
-Règles d'architecture détaillées (couches, correspondance C4, interdictions) : voir `CLAUDE.md` §4 et §5.
-
----
-
-## Stack technique
-
-| Partie | Technologies |
-|---|---|
-| Frontend | Next.js 16.5.3 (App Router), React 19.3, TypeScript strict, Tailwind CSS 4.3 (`@tailwindcss/turbopack`), ESLint 10, Zod 4, `motion`, `gsap`, React Three Fiber + drei + three (3D) |
-| Backend | Node.js 26, Express 5, TypeScript strict, Prisma 7 (`@prisma/adapter-pg`), PostgreSQL, Zod 4, `jsonwebtoken`, `bcrypt`, `resend`, `cloudinary`, `helmet`, `cors`, `cookie-parser`, `express-rate-limit` (+ `rate-limit-redis` optionnel), `morgan`, `multer` |
-| Design system | Exports IcePanel (PNG), diagrammes Mermaid, générateurs Python → SVG/HTML |
-
-Ports par défaut : **frontend `http://localhost:3000`**, **backend `http://localhost:4000`** (sonde `GET /health`).
-
----
-
-## Démarrage rapide
-
-### Prérequis
-
-- Node.js 26 et npm 11
-- PostgreSQL (base `lebssa` ; une base `lebssa_test` est utilisée par les tests)
-- Comptes externes (optionnels en dev) : Resend (e-mails), Cloudinary (images produits)
+### Prerequisites
+- Node.js 26 and npm 11
+- PostgreSQL (database `lebssa`; a `lebssa_test` database is used by the test suite)
+- Optional external accounts: Resend (e-mails), Cloudinary (product images), Redis (shared rate-limit counters)
 
 ### 1. Backend
 
 ```bash
 cd backend_lebssa
-cp .env.example .env          # renseigner DATABASE_URL, les deux secrets JWT, etc.
+cp .env.example .env        # fill DATABASE_URL, JWT secrets, etc.
 npm install
 npm run db:generate
-npm run db:migrate            # ou npm run db:deploy
-npm run seed:fake             # jeu de données de démo (optionnel)
-npm run dev                   # http://localhost:4000 — GET /health
+npm run db:migrate          # or npm run db:deploy
+npm run seed:fake           # optional demo dataset
+npm run dev                 # http://localhost:4000 — GET /health
 ```
 
-Comptes de démonstration créés par `seed:fake` (mot de passe `Lebssa2026!`) : `admin@lebssa.test` (ADMIN), `driver@lebssa.test` (DELIVERY_DRIVER), `client@lebssa.test` et `client2@lebssa.test` (CUSTOMER). Un compte Admin peut aussi être créé avec `npm run admin:create`.
+Demo accounts created by `seed:fake` (password `Lebssa2026!`): `admin@lebssa.test` (ADMIN), `driver@lebssa.test` (DELIVERY_DRIVER), `client@lebssa.test` and `client2@lebssa.test` (CUSTOMER). An Admin account can also be created with `npm run admin:create`.
 
 ### 2. Frontend
 
 ```bash
 cd frontend-lebssa
-cp .env.example .env.local    # NEXT_PUBLIC_API_URL=http://localhost:4000
+cp .env.example .env.local  # NEXT_PUBLIC_API_URL=http://localhost:4000
 npm install
-npm run dev                   # http://localhost:3000 → redirige vers /fr
+npm run dev                 # http://localhost:3000 → /fr
 ```
 
-Le frontend n'accède **jamais** directement à PostgreSQL, Cloudinary ou Resend : tout passe par l'API.
+> See [`frontend-lebssa/README.md`](frontend-lebssa/README.md) and [`backend_lebssa/README.md`](backend_lebssa/README.md) for detailed docs per app.
 
 ---
 
-## Variables d'environnement
+## 🔐 Environment variables
 
-### Backend (`backend_lebssa/.env` — modèle : `.env.example`)
+### Backend — `backend_lebssa/.env` (template: `.env.example`)
 
-| Variable | Rôle |
+| Variable | Purpose |
 |---|---|
-| `NODE_ENV`, `PORT` | Environnement (`development`/`production`) et port HTTP (4000) |
-| `DATABASE_URL` | Connexion PostgreSQL (`postgresql://USER:PASSWORD@localhost:5432/lebssa?schema=public`) |
-| `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET` | Deux secrets distincts (≥ 32 caractères) |
-| `JWT_ACCESS_EXPIRES_IN`, `JWT_REFRESH_EXPIRES_IN` | Durées (`15m`, `7d`) |
-| `JWT_ISSUER`, `JWT_AUDIENCE` | Émetteur / audience des jetons |
-| `FRONTEND_URL` | URL publique du frontend (liens dans les e-mails, redirection reset) |
-| `PASSWORD_RESET_TOKEN_TTL_MINUTES` | Validité du jeton de réinitialisation (15–30 min) |
-| `RESEND_API_KEY`, `RESEND_FROM_EMAIL` | Envoi des e-mails transactionnels |
-| `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | Stockage des images produits |
-| `CORS_ORIGIN` | Origine autorisée du frontend (`http://localhost:3000`) |
-| `LOW_STOCK_THRESHOLD` | Seuil « stock faible » du dashboard (5) |
-| `REDIS_URL` *(optionnel)* | Limiteurs de débit partagés / cache éphémère ; absent = limiteurs en mémoire |
+| `NODE_ENV`, `PORT` | Environment (`development` / `production`) and HTTP port (4000) |
+| `DATABASE_URL` | PostgreSQL connection (`postgresql://USER:PASSWORD@localhost:5432/lebssa?schema=public`) |
+| `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET` | Two distinct secrets (≥ 32 chars each) |
+| `JWT_ACCESS_EXPIRES_IN`, `JWT_REFRESH_EXPIRES_IN` | Token lifetimes (`15m`, `7d`) |
+| `JWT_ISSUER`, `JWT_AUDIENCE` | Token issuer / audience |
+| `FRONTEND_URL` | Public frontend origin (e-mail links, password-reset redirect) |
+| `PASSWORD_RESET_TOKEN_TTL_MINUTES` | Reset token lifetime (15–30 min) |
+| `RESEND_API_KEY`, `RESEND_FROM_EMAIL` | Transactional e-mail provider |
+| `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | Product image storage |
+| `CORS_ORIGIN` | Allowed frontend origin (`http://localhost:3000`) |
+| `LOW_STOCK_THRESHOLD` | "Low stock" threshold shown on the dashboard (5) |
+| `REDIS_URL` *(optional)* | Shared rate-limit store / ephemeral cache; absent → in-memory limiters |
 
-Toute variable passe par `lebssa-backend/src/config/env.ts` (schéma Zod). Ne jamais committer `.env`.
+Every variable goes through `backend_lebssa/src/config/env.ts` (Zod schema). Never commit `.env`.
 
-### Frontend (`frontend-lebssa/.env.local` — modèle : `.env.example`)
+### Frontend — `frontend-lebssa/.env.local` (template: `.env.example`)
 
-| Variable | Rôle |
+| Variable | Purpose |
 |---|---|
-| `NEXT_PUBLIC_API_URL` | Base de l'API (`http://localhost:4000`) — aucune valeur secrète dans `NEXT_PUBLIC_*` |
+| `NEXT_PUBLIC_API_URL` | API base URL (`http://localhost:4000`) — never put secrets in `NEXT_PUBLIC_*` |
 
 ---
 
-## Base de données
+## 🗄 Database
 
-- Schéma Prisma : `lebssa-backend/prisma/schema.prisma` ; migrations dans `prisma/migrations/`.
-- La connexion est lue par `prisma7.config.ts` ; le client généré est importé depuis `generated/prisma/client` (jamais `@prisma/client` directement) via le singleton `src/config/database.ts`.
-- Toute évolution passe par une migration (`npm run db:migrate` en dev, `npm run db:deploy` en production).
+- Prisma schema: `backend_lebssa/prisma/schema.prisma`; migrations in `prisma/migrations/`.
+- Connection is read by `prisma7.config.ts`; the generated client is imported from `generated/prisma/client` (never `@prisma/client` directly) through the `src/config/database.ts` singleton.
+- Schema changes always go through a migration (`npm run db:migrate` in dev, `npm run db:deploy` in production).
 
 ---
 
-## Scripts npm
+## 📜 Scripts
 
 ### `backend_lebssa`
 
-| Commande | Effet |
+| Command | Effect |
 |---|---|
-| `npm run dev` | Serveur en watch (`tsx watch src/server.ts`) |
+| `npm run dev` | Watch-mode server (`tsx watch src/server.ts`) |
 | `npm run build` | `prisma generate && tsc` |
-| `npm run start` | Serveur compilé (`node dist/server.js`) |
-| `npm run typecheck` | Vérification TypeScript sans émission |
-| `npm run db:generate` / `db:migrate` / `db:deploy` / `db:studio` | Prisma |
-| `npm run admin:create` | Crée un compte Admin |
-| `npm run seed:fake` | Insère un jeu de données de démonstration |
-| `npm test` | Suite de tests (Node test runner + supertest) |
+| `npm run start` | Run compiled server (`node dist/server.js`) |
+| `npm run typecheck` | TypeScript check without emit |
+| `npm run db:generate` / `db:migrate` / `db:deploy` / `db:studio` | Prisma commands |
+| `npm run admin:create` | Create an Admin account |
+| `npm run seed:fake` | Insert demo dataset |
+| `npm test` | Test suite (Node test runner + supertest) |
 
 ### `frontend-lebssa`
 
-| Commande | Effet |
+| Command | Effect |
 |---|---|
-| `npm run dev` | Serveur de développement Next.js (port 3000) |
-| `npm run build` | Build de production |
-| `npm run start` | Serveur de production |
+| `npm run dev` | Next.js dev server (port 3000) |
+| `npm run build` | Production build |
+| `npm run start` | Production server |
 | `npm run lint` | ESLint |
 
 ---
 
-## API REST (aperçu)
+## 🌐 API overview
 
-Base : `/api`. Enveloppe uniforme `{ success: true, data }` ou `{ success: false, error }`. Authentification par cookies `httpOnly` ; chaque route protégée enchaîne `authenticate` puis `authorize` (rôle / permission) côté serveur.
+Base: `/api`. Uniform envelope `{ success: true, data }` or `{ success: false, error }`. Authentication uses httpOnly cookies; every protected route runs `authenticate` then `authorize` (role / permission) server-side.
 
-| Module | Endpoints principaux |
+| Module | Main endpoints |
 |---|---|
-| `auth` | `POST /api/auth/register`, `/login`, `/refresh`, `/logout`, `/forgot-password`, `/reset-password` ; `GET /api/auth/me` |
-| `users` (Admin) | `GET/POST /api/users`, `GET/PATCH/DELETE /api/users/:id`, `PATCH /api/users/:id/role` |
-| `categories` | `GET /api/categories[/:id]` (public ; `includeHidden` pour Admin), CRUD Admin |
-| `products` | `GET /api/products`, `GET /api/products/:id` (UUID ou slug ; public = publiés) ; CRUD Admin, variantes, `POST /api/products/:id/images`, `DELETE /api/products/:id/images/:imageId` |
-| `cart` | `GET /api/cart`, `POST /api/cart/items`, `PATCH/DELETE /api/cart/items/:itemId`, `POST /api/cart/checkout` (compte requis) |
-| `orders` | `GET /api/orders`, `GET /api/orders/:id` (selon le rôle) ; `PATCH /api/orders/:id/status` (Admin), `PATCH /api/orders/:id/dispatch` (Admin), `PATCH /api/orders/:id/delivery` (livreur assigné) |
-| `inventory` (Admin) | `GET /api/inventory` (`?search=`, pagination), `PATCH /api/inventory/:productId` |
-| `dashboard` (Admin) | `GET /api/dashboard/metrics` |
+| `auth` | `POST /api/auth/register`, `/login`, `/refresh`, `/logout`, `/forgot-password`, `/reset-password`; `GET /api/auth/me` |
+| `users` *(Admin)* | `GET/POST /api/users`, `GET/PATCH/DELETE /api/users/:id`, `PATCH /api/users/:id/role` |
+| `categories` | `GET /api/categories[/:id]` (public; `includeHidden` for Admin), Admin CRUD |
+| `products` | `GET /api/products`, `GET /api/products/:id` (UUID or slug; public = published); Admin CRUD, variants, `POST /api/products/:id/images`, `DELETE /api/products/:id/images/:imageId` |
+| `cart` | `GET /api/cart`, `POST /api/cart/items`, `PATCH/DELETE /api/cart/items/:itemId`, `POST /api/cart/checkout` (account required) |
+| `orders` | `GET /api/orders`, `GET /api/orders/:id` (role-scoped); `PATCH /api/orders/:id/status` (Admin), `PATCH /api/orders/:id/dispatch` (Admin), `PATCH /api/orders/:id/delivery` (assigned driver) |
+| `inventory` *(Admin)* | `GET /api/inventory` (`?search=`, pagination), `PATCH /api/inventory/:productId` |
+| `dashboard` *(Admin)* | `GET /api/dashboard/metrics` |
 
-Le détail complet des routes, schémas Zod et réponses figure dans les modules `lebssa-backend/src/modules/*/*.routes.ts`.
+Full routes, Zod schemas and responses live in `backend_lebssa/src/modules/*/*.routes.ts`.
 
 ---
 
-## Tests
+## 🧪 Tests
 
 ```bash
 cd backend_lebssa
 npm test
 ```
 
-Suite Node test runner + supertest (144 tests : 141 passent, 3 ignorés sans `REDIS_URL`). Prérequis : base de test `lebssa_test`.
+Node test runner + supertest (144 tests: 141 pass, 3 skipped without `REDIS_URL`). Requires a `lebssa_test` PostgreSQL database.
 
 ---
 
-## Design system & diagrammes
+## 🎨 Design system & diagrams
 
-Tout est regroupé dans **`diagrams/`** :
+Everything is grouped under **`diagrams/`**:
 
-| Chemin | Contenu |
+| Path | Content |
 |---|---|
-| `diagrams/LABSSA-C4-*.png` | Exports IcePanel (ne pas éditer à la main) |
-| `diagrams/flows/*.mmd` | Parcours de référence en diagrammes de séquence Mermaid |
-| `diagrams/workflows/` | Diagrammes de workflow générés (SVG/HTML/PNG) par `build.py` / `build_simple.py` |
-| `diagrams/media/` | Photos produits sources et archives locales (`local-product-images/`) |
-| `diagrams/tools/` | Scripts Python de traitement d'images |
-| `diagrams/miro/` | Spécification et SVG de la board Miro |
-| `diagrams/screenshots/` | Captures d'écran de référence |
-| `diagrams/references/` | Maquette conceptuelle `hellstar-store-concept` |
+| `diagrams/LABSSA-C4-*.png` | IcePanel C4 exports (L1 context, L2 containers, L3 components) — do not edit by hand |
+| `diagrams/flows/*.mmd` | Reference user journeys as Mermaid sequence diagrams |
+| `diagrams/workflows/` | Generated workflow diagrams (SVG / HTML / PNG) from `build.py` / `build_simple.py` |
+| `diagrams/media/` | Source product photos and local archives |
+| `diagrams/tools/` | Python image-processing scripts |
+| `diagrams/miro/` | Miro board specification and SVGs |
+| `diagrams/screenshots/` | Reference screenshots |
+| `diagrams/references/` | Conceptual reference prototype (`hellstar-store-concept`) |
 
-Design system du frontend (jetons de couleur, typographie, composants) : implémenté dans `frontend-lebssa/src/app/globals.css` et documenté sur la page `/atelier`.
-
----
-
-## Déploiement
-
-- **Frontend** : Vercel (projet `lebssa-frontend`), variable `NEXT_PUBLIC_API_URL` = URL publique de l'API.
-- **Backend** : service Node (ex. Render), variables d'environnement complètes, `npm run db:deploy` au déploiement, `FRONTEND_URL` et `CORS_ORIGIN` = origine publique du frontend.
-- En production (HTTPS cross-site), les cookies d'authentification sont émis avec `SameSite=None; Secure` ; en développement local ils restent en `SameSite=Lax`.
+Frontend design tokens (colors, typography, components) live in `frontend-lebssa/src/app/globals.css` and are showcased on the `/atelier` page.
 
 ---
 
-## Sécurité
+## ☁️ Deployment
 
-- Mots de passe hachés (bcrypt) ; jetons JWT access court + refresh long avec rotation ; stockage uniquement en cookies `httpOnly` (jamais `localStorage`).
-- Validation Zod de toute entrée externe ; en-têtes `helmet`, CORS restreint, rate limiting sur `/api`, payload limité à 10 kb, `x-powered-by` désactivé.
-- Erreurs normalisées par le middleware `error-handler` (pas de stack trace en production).
-- Aucun secret dans le code frontend ni dans une variable `NEXT_PUBLIC_*`.
-- Images produits servies exclusivement par Cloudinary ; e-mails exclusivement via Resend côté serveur.
+- **Frontend** — Vercel (project `lebssa-frontend`), `NEXT_PUBLIC_API_URL` set to the public API URL.
+- **Backend** — Node service (e.g. Render), complete environment variables, `npm run db:deploy` on deploy, `FRONTEND_URL` and `CORS_ORIGIN` set to the public frontend origin.
+- In production (cross-site HTTPS), auth cookies are issued with `SameSite=None; Secure`; locally they stay `SameSite=Lax`.
+
+---
+
+## 🛡 Security
+
+- Passwords hashed with bcrypt; short-lived JWT access token + long-lived refresh token with rotation; stored only in httpOnly cookies (never `localStorage`).
+- Zod validation on every external input; `helmet` headers, restricted CORS, rate limiting on `/api`, 10 kb payload limit, `x-powered-by` disabled.
+- Uniform error handling (no stack traces in production).
+- No secrets in frontend code or `NEXT_PUBLIC_*` variables.
+- Product images served exclusively from Cloudinary; e-mails sent exclusively server-side via Resend.
+
+---
+
+<p align="center"><em>Built with ❤️ by the LABSSA team</em></p>

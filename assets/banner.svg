@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0c0c0d"/>
+      <stop offset="1" stop-color="#1c1c1e"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#cf7a52"/>
+      <stop offset="1" stop-color="#ff3d00"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="300" fill="url(#bg)"/>
+  <rect x="0" y="0" width="1200" height="6" fill="url(#accent)"/>
+  <g transform="translate(90 84)">
+    <rect width="120" height="132" rx="14" fill="#f4f2ec"/>
+    <path d="M34 26h16v61h42v17H34z" fill="#0c0c0d"/>
+    <circle cx="92" cy="36" r="11" fill="#ff3d00"/>
+  </g>
+  <text x="270" y="150" font-family="Helvetica, Arial, sans-serif" font-size="96" font-weight="700" letter-spacing="6" fill="#f4f2ec">LABSSA</text>
+  <text x="275" y="205" font-family="Helvetica, Arial, sans-serif" font-size="24" letter-spacing="2" fill="#a1a1aa">E-COMMERCE WEB APP</text>
+  <text x="275" y="243" font-family="Helvetica, Arial, sans-serif" font-size="19" fill="#cf7a52">Next.js 16 · React 19 · Express 5 · Prisma 7 · PostgreSQL · Three.js</text>
+  <circle cx="1085" cy="150" r="70" fill="none" stroke="#3c4c3d" stroke-width="10" opacity="0.8"/>
+  <circle cx="1085" cy="150" r="38" fill="none" stroke="#cf7a52" stroke-width="6" opacity="0.9"/>
+  <circle cx="1085" cy="150" r="12" fill="#ff3d00"/>
+</svg>
