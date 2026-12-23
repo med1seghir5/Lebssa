@@ -39,7 +39,7 @@
 - **Admin back-office** — dashboard metrics, products & variants (images stored on Cloudinary), categories, orders (dispatch to driver, delivery confirmation, cancellation with stock restore), stock and user accounts & roles.
 - **Delivery driver** — receives dispatched orders and confirms delivery, which updates the order status visible to the customer.
 
-The architecture is driven by a **C4 model** with reference flows kept in [`diagrams/`](diagrams/) and permanent engineering rules in [`CLAUDE.md`](CLAUDE.md).
+The architecture is driven by a **C4 model** kept in [`diagrams/`](diagrams/) and permanent engineering rules in [`CLAUDE.md`](CLAUDE.md).
 
 ---
 
@@ -91,7 +91,7 @@ flowchart LR
 
 - **Frontend** talks to the API only through `src/lib/api-client.ts` (envelope handling, single 401 refresh attempt, `ApiError`). No direct access to PostgreSQL, Cloudinary or Resend.
 - **Backend** is organised by domain modules with strict validation (Zod) on every external input, role/permission checks on each protected route and a uniform JSON error handler.
-- **Diagrams** live in `diagrams/` (C4 exports from IcePanel, Mermaid flows, generated workflows, media, tools, screenshots).
+- **Diagrams** live in `diagrams/` (C4 exports from IcePanel) — see [`diagrams/README.md`](diagrams/README.md).
 
 ---
 
@@ -112,7 +112,7 @@ flowchart LR
 │   ├── src/config/       # env (Zod), database (Prisma singleton), redis
 │   ├── src/scripts/      # create-admin, seed-fake-data
 │   └── prisma/           # schema + migrations
-├── diagrams/             # Design system: C4 PNGs, flows (*.mmd), workflows, media, miro, screenshots, tools
+├── diagrams/             # Design system: C4 model PNG exports + diagrams README
 ├── assets/               # README banner & logo
 ├── CLAUDE.md             # Permanent project rules
 └── README.md
@@ -261,20 +261,19 @@ Node test runner + supertest (144 tests: 141 pass, 3 skipped without `REDIS_URL`
 
 ## 🎨 Design system & diagrams
 
-Everything is grouped under **`diagrams/`**:
+Architecture diagrams and design references live in **[`diagrams/`](diagrams/README.md)**:
 
-| Path | Content |
+| File | Content |
 |---|---|
-| `diagrams/LABSSA-C4-*.png` | IcePanel C4 exports (L1 context, L2 containers, L3 components) — do not edit by hand |
-| `diagrams/flows/*.mmd` | Reference user journeys as Mermaid sequence diagrams |
-| `diagrams/workflows/` | Generated workflow diagrams (SVG / HTML / PNG) from `build.py` / `build_simple.py` |
-| `diagrams/media/` | Source product photos and local archives |
-| `diagrams/tools/` | Python image-processing scripts |
-| `diagrams/miro/` | Miro board specification and SVGs |
-| `diagrams/screenshots/` | Reference screenshots |
-| `diagrams/references/` | Conceptual reference prototype (`hellstar-store-concept`) |
+| [`diagrams/README.md`](diagrams/README.md) | Design system & C4 architecture overview |
+| `diagrams/LABSSA-C4-L1-System-Context.png` | C4 L1 — system context |
+| `diagrams/LABSSA-C4-L1-Context-and-User-Workflow.png` | C4 L1 + user journey |
+| `diagrams/LABSSA-C4-L2-Containers.png` | C4 L2 — containers |
+| `diagrams/LABSSA-C4-L3-Components.png` | C4 L3 — backend components |
 
-Frontend design tokens (colors, typography, components) live in `frontend-lebssa/src/app/globals.css` and are showcased on the `/atelier` page.
+The model is maintained in **IcePanel**; the PNGs are its exports (never edit them by hand).
+
+Frontend design tokens (colors, typography, components) live in `frontend-lebssa/src/app/globals.css` and are showcased on the `/fr/atelier` page.
 
 ---
 
