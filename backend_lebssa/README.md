@@ -117,7 +117,7 @@ Each module follows the same layering:
 
 ```bash
 cd backend_lebssa
-cp .env.example .env         # fill in real values
+# create .env and fill in the real values (see table below)
 npm install
 npm run db:generate          # generate Prisma client
 npm run db:migrate           # apply migrations (dev)
@@ -140,7 +140,7 @@ Create another Admin with `npm run admin:create`.
 
 ## 🔐 Environment variables
 
-All variables are validated in `src/config/env.ts`; templates live in `.env.example`. **Never commit `.env`.**
+All variables are validated in `src/config/env.ts`. **Never commit `.env`.**
 
 | Variable | Required | Description |
 |---|---|---|

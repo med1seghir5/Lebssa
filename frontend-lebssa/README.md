@@ -76,7 +76,7 @@ It consumes the LABSSA Backend API over HTTP/JSON and never talks to the databas
 
 ```bash
 cd frontend-lebssa
-cp .env.example .env.local   # NEXT_PUBLIC_API_URL=http://localhost:4000
+# create .env.local with NEXT_PUBLIC_API_URL=http://localhost:4000
 npm install
 npm run dev                  # http://localhost:3000 → redirects to /fr
 ```

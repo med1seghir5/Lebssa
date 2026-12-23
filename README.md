@@ -143,7 +143,7 @@ Default URLs: frontend `http://localhost:3000`, backend `http://localhost:4000` 
 
 ```bash
 cd backend_lebssa
-cp .env.example .env        # fill DATABASE_URL, JWT secrets, etc.
+# create backend_lebssa/.env with the variables listed below
 npm install
 npm run db:generate
 npm run db:migrate          # or npm run db:deploy
@@ -157,7 +157,7 @@ Demo accounts created by `seed:fake` (password `Lebssa2026!`): `admin@lebssa.tes
 
 ```bash
 cd frontend-lebssa
-cp .env.example .env.local  # NEXT_PUBLIC_API_URL=http://localhost:4000
+# create frontend-lebssa/.env.local with NEXT_PUBLIC_API_URL=http://localhost:4000
 npm install
 npm run dev                 # http://localhost:3000 → /fr
 ```
@@ -168,7 +168,7 @@ npm run dev                 # http://localhost:3000 → /fr
 
 ## 🔐 Environment variables
 
-### Backend — `backend_lebssa/.env` (template: `.env.example`)
+### Backend — `backend_lebssa/.env` (create locally, never commit)
 
 | Variable | Purpose |
 |---|---|
@@ -187,7 +187,7 @@ npm run dev                 # http://localhost:3000 → /fr
 
 Every variable goes through `backend_lebssa/src/config/env.ts` (Zod schema). Never commit `.env`.
 
-### Frontend — `frontend-lebssa/.env.local` (template: `.env.example`)
+### Frontend — `frontend-lebssa/.env.local` (create locally, never commit)
 
 | Variable | Purpose |
 |---|---|
