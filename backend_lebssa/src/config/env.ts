@@ -73,6 +73,20 @@ const redisUrlSchema = z.preprocess(
     .optional(),
 );
 
+/** Origines frontend supplémentaires (liste séparée par des virgules), validées une à une. */
+const extraOriginsSchema = z.preprocess(
+  (value) => {
+    if (typeof value !== "string") return value;
+    const trimmed = value.trim();
+    if (trimmed === "") return undefined;
+    return trimmed
+      .split(",")
+      .map((part) => part.trim())
+      .filter((part) => part.length > 0);
+  },
+  z.array(originSchema("CORS_EXTRA_ORIGINS")).optional(),
+);
+
 const resendFromEmailSchema = z
   .string()
   .trim()
@@ -139,6 +153,7 @@ export const envSchema = z
     CLOUDINARY_API_SECRET: z.string().min(1, "CLOUDINARY_API_SECRET is required"),
 
     CORS_ORIGIN: originSchema("CORS_ORIGIN").default("http://localhost:3000"),
+    CORS_EXTRA_ORIGINS: extraOriginsSchema,
     LOW_STOCK_THRESHOLD: z.coerce.number().int().min(0).max(1000).default(5),
   })
   .superRefine((data, ctx) => {
@@ -199,6 +214,12 @@ export function collectProductionWarnings(data: Env): string[] {
     const hostname = new URL(data[key]).hostname;
     if (hostname === "localhost" || hostname === "127.0.0.1" || hostname === "::1") {
       warnings.push(`${key} still points to a local host in production`);
+    }
+  }
+  for (const origin of data.CORS_EXTRA_ORIGINS ?? []) {
+    const hostname = new URL(origin).hostname;
+    if (hostname === "localhost" || hostname === "127.0.0.1" || hostname === "::1") {
+      warnings.push("CORS_EXTRA_ORIGINS still contains a local host in production");
     }
   }
   return warnings;

@@ -146,6 +146,21 @@ test("parseEnv : FRONTEND_URL et CORS_ORIGIN n'acceptent qu'une origine", () => 
   expectConfigError(withEnv({ CORS_ORIGIN: "" }), "CORS_ORIGIN");
 });
 
+test("parseEnv : CORS_EXTRA_ORIGINS accepte une liste d'origines séparées par des virgules", () => {
+  assert.equal(parseEnv(withEnv({ CORS_EXTRA_ORIGINS: "" })).CORS_EXTRA_ORIGINS, undefined);
+  assert.deepEqual(
+    parseEnv(
+      withEnv({ CORS_EXTRA_ORIGINS: " https://www.lebassti.com , https://lebassti.com " }),
+    ).CORS_EXTRA_ORIGINS,
+    ["https://www.lebassti.com", "https://lebassti.com"],
+  );
+  expectConfigError(
+    withEnv({ CORS_EXTRA_ORIGINS: "https://www.lebassti.com/app" }),
+    "CORS_EXTRA_ORIGINS",
+  );
+  expectConfigError(withEnv({ CORS_EXTRA_ORIGINS: "not-a-url" }), "CORS_EXTRA_ORIGINS");
+});
+
 test("parseEnv : durées JWT et TTL de réinitialisation bornés", () => {
   for (const value of ["0m", "10x", "15", "-5m"]) {
     expectConfigError(withEnv({ JWT_ACCESS_EXPIRES_IN: value }), "JWT_ACCESS_EXPIRES_IN");

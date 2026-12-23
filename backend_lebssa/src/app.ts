@@ -6,6 +6,7 @@ import morgan from "morgan";
 import compression from "compression";
 import { rateLimit } from "express-rate-limit";
 import { env } from "./config/env";
+import { getAllowedOrigins } from "./config/origins";
 import { csrfProtection } from "./middlewares/csrf";
 import { rateLimitHandler } from "./middlewares/rate-limit-handler";
 import { createRateLimitStore } from "./middlewares/rate-limit-store";
@@ -26,13 +27,26 @@ import { dashboardRouter } from "./modules/dashboard/dashboard.routes";
  */
 export function createApp(): express.Express {
   const app = express();
-  const allowedOrigin = new URL(env.CORS_ORIGIN).origin;
+  const allowedOrigins = getAllowedOrigins();
+  const primaryOrigin = allowedOrigins[0] ?? new URL(env.CORS_ORIGIN).origin;
 
   app.disable("x-powered-by");
   app.set("trust proxy", 1);
 
   app.use(helmet());
-  app.use(cors({ origin: allowedOrigin, credentials: true }));
+  app.use(
+    cors({
+      // Origine principale par défaut (les clients sans en-tête Origin gardent
+      // le même en-tête de réponse qu'avant) ; origines supplémentaires reflétées.
+      origin: (requestOrigin, callback) => {
+        callback(
+          null,
+          requestOrigin && allowedOrigins.includes(requestOrigin) ? requestOrigin : primaryOrigin,
+        );
+      },
+      credentials: true,
+    }),
+  );
   app.use(express.json({ limit: "10kb" }));
   app.use(express.urlencoded({ extended: true, limit: "10kb" }));
   app.use(cookieParser());

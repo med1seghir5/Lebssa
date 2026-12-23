@@ -255,6 +255,7 @@ npm run dev                 # http://localhost:3000 → /fr
 | `RESEND_API_KEY`, `RESEND_FROM_EMAIL` | Transactional e-mail provider |
 | `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | Product image storage |
 | `CORS_ORIGIN` | Allowed frontend origin (`http://localhost:3000`) |
+| `CORS_EXTRA_ORIGINS` *(optional)* | Additional allowed frontend origins, comma-separated (e.g. `https://www.lebassti.com,https://lebassti.com`) — accepted for CORS and CSRF |
 | `LOW_STOCK_THRESHOLD` | "Low stock" threshold shown on the dashboard (5) |
 | `REDIS_URL` *(optional)* | Shared rate-limit store / ephemeral cache; absent → in-memory limiters |
 
@@ -329,7 +330,7 @@ cd backend_lebssa
 npm test
 ```
 
-Node test runner + supertest (146 tests: 143 pass, 3 skipped without `REDIS_URL`). Requires a `lebssa_test` PostgreSQL database.
+Node test runner + supertest (147 tests: 144 pass, 3 skipped without `REDIS_URL`). Requires a `lebssa_test` PostgreSQL database.
 
 ---
 

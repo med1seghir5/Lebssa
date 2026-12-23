@@ -1,9 +1,9 @@
 import type { RequestHandler } from "express";
-import { env } from "../config/env";
+import { getAllowedOrigins } from "../config/origins";
 import { ApiError } from "../utils/api-response";
 
 const SAFE_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
-const ALLOWED_ORIGIN = new URL(env.CORS_ORIGIN).origin;
+const ALLOWED_ORIGINS = new Set(getAllowedOrigins());
 
 function extractOrigin(value: string): string | null {
   try {
@@ -18,10 +18,12 @@ export function isAllowedRequestOrigin(
   refererHeader: string | undefined,
 ): boolean {
   if (originHeader) {
-    return extractOrigin(originHeader) === ALLOWED_ORIGIN;
+    const origin = extractOrigin(originHeader);
+    return origin !== null && ALLOWED_ORIGINS.has(origin);
   }
   if (refererHeader) {
-    return extractOrigin(refererHeader) === ALLOWED_ORIGIN;
+    const origin = extractOrigin(refererHeader);
+    return origin !== null && ALLOWED_ORIGINS.has(origin);
   }
   return false;
 }

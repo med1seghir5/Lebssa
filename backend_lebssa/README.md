@@ -159,6 +159,7 @@ All variables are validated in `src/config/env.ts`. **Never commit `.env`.**
 | `CLOUDINARY_API_KEY` | ✅ | Cloudinary API key |
 | `CLOUDINARY_API_SECRET` | ✅ | Cloudinary API secret |
 | `CORS_ORIGIN` | ✅ | Allowed frontend origin (`http://localhost:3000`) |
+| `CORS_EXTRA_ORIGINS` | ⬜ | Additional allowed frontend origins, comma-separated (CORS + CSRF), e.g. `https://www.lebassti.com,https://lebassti.com` |
 | `LOW_STOCK_THRESHOLD` | ⬜ | Low-stock threshold for the dashboard (default `5`) |
 | `REDIS_URL` | ⬜ | Enables shared rate-limit counters / ephemeral cache; absent → in-memory limiters |
 
@@ -215,7 +216,7 @@ Health check: `GET /health` → `{ "status": "ok" }`.
 - Passwords hashed with **bcrypt**; **JWT** access + refresh tokens with distinct secrets; refresh-token rotation and revocation. `authenticate` reloads the account on every request: a deleted, deactivated or demoted user loses access immediately (no 15-minute role window).
 - Tokens stored in **httpOnly** cookies (`SameSite=None; Secure` in production, `Lax` locally); **CSRF** protection on `/api`.
 - Every external input validated with **Zod** before reaching controllers.
-- Global **helmet** headers, restricted **CORS**, **rate limiting** (memory or Redis store), 10 kb payload limit.
+- Global **helmet** headers, restricted **CORS** (`CORS_ORIGIN` + optional `CORS_EXTRA_ORIGINS`), **rate limiting** (memory or Redis store), 10 kb payload limit.
 - Uniform error handler (`error-handler.ts`) — no stack traces or internals in production.
 - Only `products` may call Cloudinary; only `notifications` may call Resend; only `inventory` may write stock; only `orders` may write orders and statuses. Status transitions are conditional `updateMany` inside a transaction, so concurrent cancellations/deliveries cannot apply twice or restore stock twice.
 - `process.env` is only read inside `src/config/env.ts` (and `prisma7.config.ts`).
@@ -228,7 +229,7 @@ Health check: `GET /health` → `{ "status": "ok" }`.
 npm test
 ```
 
-Node test runner + supertest: **146 tests** (143 pass, 3 skipped without `REDIS_URL`). Requires a `lebssa_test` database.
+Node test runner + supertest: **147 tests** (144 pass, 3 skipped without `REDIS_URL`). Requires a `lebssa_test` database.
 
 ---
 
