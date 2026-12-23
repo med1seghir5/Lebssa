@@ -9,7 +9,7 @@
 └── diagrams/          # Design system : modèle C4, parcours, workflows, médias, maquettes
 ```
 
-Le modèle d'architecture de référence (C4) et les parcours sont documentés dans [`diagrams/README.md`](diagrams/README.md) ; les règles de développement permanentes du projet sont dans [`CLAUDE.md`](CLAUDE.md).
+Le modèle d'architecture C4 (PNG) et les parcours Mermaid sont dans `diagrams/` ; les règles de développement permanentes du projet sont dans [`CLAUDE.md`](CLAUDE.md).
 
 ---
 
@@ -180,7 +180,7 @@ Toute variable passe par `lebssa-backend/src/config/env.ts` (schéma Zod). Ne ja
 | `npm run db:generate` / `db:migrate` / `db:deploy` / `db:studio` | Prisma |
 | `npm run admin:create` | Crée un compte Admin |
 | `npm run seed:fake` | Insère un jeu de données de démonstration |
-| `npm test` | Suite de tests (Node test runner + supertest) — voir `TESTING.md` |
+| `npm test` | Suite de tests (Node test runner + supertest) |
 
 ### `frontend-lebssa`
 
@@ -219,7 +219,7 @@ cd backend_lebssa
 npm test
 ```
 
-Suite Node test runner + supertest (144 tests : 141 passent, 3 ignorés sans `REDIS_URL`). Détails et prérequis (base `lebssa_test`) : [`backend_lebssa/TESTING.md`](backend_lebssa/TESTING.md).
+Suite Node test runner + supertest (144 tests : 141 passent, 3 ignorés sans `REDIS_URL`). Prérequis : base de test `lebssa_test`.
 
 ---
 
@@ -229,11 +229,9 @@ Tout est regroupé dans **`diagrams/`** :
 
 | Chemin | Contenu |
 |---|---|
-| `diagrams/README.md` | Modèle C4 complet (L1 contexte, L2 conteneurs, L3 composants) |
 | `diagrams/LABSSA-C4-*.png` | Exports IcePanel (ne pas éditer à la main) |
 | `diagrams/flows/*.mmd` | Parcours de référence en diagrammes de séquence Mermaid |
 | `diagrams/workflows/` | Diagrammes de workflow générés (SVG/HTML/PNG) par `build.py` / `build_simple.py` |
-| `diagrams/docs/` | Documents de conception (`docs/implementation/`, notes média) |
 | `diagrams/media/` | Photos produits sources et archives locales (`local-product-images/`) |
 | `diagrams/tools/` | Scripts Python de traitement d'images |
 | `diagrams/miro/` | Spécification et SVG de la board Miro |
