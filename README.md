@@ -1,5 +1,9 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="LABSSA — E-commerce Web App" width="100%">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
+    <img src="assets/banner-dark.svg" alt="LABSSA — E-commerce Web App" width="100%">
+  </picture>
 </p>
 
 <p align="center">
@@ -28,9 +32,33 @@
   <strong>A full-stack e-commerce platform — public storefront, account-gated checkout, admin back-office and delivery fulfillment.</strong>
 </p>
 
+<p align="center">
+  <sub>
+    <a href="#overview">Overview</a> ·
+    <a href="#features">Features</a> ·
+    <a href="#architecture">Architecture</a> ·
+    <a href="#order-lifecycle">Order lifecycle</a> ·
+    <a href="#repository-layout">Repository layout</a> ·
+    <a href="#tech-stack">Tech stack</a> ·
+    <a href="#getting-started">Getting started</a> ·
+    <a href="#environment-variables">Environment</a> ·
+    <a href="#database">Database</a> ·
+    <a href="#scripts">Scripts</a> ·
+    <a href="#api-overview">API</a> ·
+    <a href="#tests">Tests</a> ·
+    <a href="#design-system--diagrams">Diagrams</a> ·
+    <a href="#deployment">Deployment</a> ·
+    <a href="#security">Security</a>
+  </sub>
+</p>
+
+<p align="center">
+  <img src="assets/divider.svg" width="100%" alt="">
+</p>
+
 ---
 
-## 📖 Overview
+## Overview
 
 **LABSSA** is a monolith e-commerce web application:
 
@@ -43,9 +71,9 @@ The architecture is driven by a **C4 model** kept in [`diagrams/`](diagrams/) an
 
 ---
 
-## ✨ Features
+## Features
 
-### 🛍 Storefront
+### Storefront
 - Guest navigation: catalog, search, category filters, sorting, pagination
 - Product page with photo gallery and 3D garment viewer (GLB + procedural models, React Three Fiber)
 - Shared cart (drawer + page) with stock-bounded quantities; guest cart (httpOnly cookie) merged into the account cart on sign-in
@@ -55,7 +83,7 @@ The architecture is driven by a **C4 model** kept in [`diagrams/`](diagrams/) an
 - Auth: register, login, forgot/reset password
 - French-only UI (`/fr`), localized 404
 
-### 🛠 Admin (`/admin`)
+### Admin · `/admin`
 | Screen | What it does |
 |---|---|
 | **Dashboard** | Read-only metrics: revenue (excluding cancelled orders), orders by status, active stock / out-of-stock / low-stock |
@@ -65,12 +93,12 @@ The architecture is driven by a **C4 model** kept in [`diagrams/`](diagrams/) an
 | **Inventory** | Stock quantities per variant, search, pagination |
 | **Accounts & roles** | User CRUD, role assignment, last-admin guard |
 
-### 🚚 Delivery
+### Delivery
 The assigned driver sees dispatched orders and confirms delivery (`PATCH /api/orders/:id/delivery`); the customer then sees the “delivered” status.
 
 ---
 
-## 🏗 Architecture
+## Architecture
 
 ```mermaid
 flowchart LR
@@ -95,7 +123,22 @@ flowchart LR
 
 ---
 
-## 📁 Repository layout
+## Order lifecycle
+
+<p align="center">
+  <img src="assets/order-flow.svg" width="100%" alt="Animated order lifecycle: cart, account, order, stock, e-mail, delivery">
+</p>
+
+1. **Cart** — guest cart (`httpOnly` cookie) or account cart, merged on sign-in; quantities are capped by available stock.
+2. **Account** — creating an account or signing in is **required at checkout**.
+3. **Order** — checkout stores the order and its `CONFIRMED` status history in a single transaction.
+4. **Stock** — variant stock is decremented atomically; insufficient stock rolls the whole order back.
+5. **E-mail** — a confirmation e-mail (2-day delivery promise) is sent through Resend once the order is committed.
+6. **Delivery** — the Admin dispatches the order to a Delivery Driver, who confirms hand-over; the customer follows every status change in their account.
+
+---
+
+## Repository layout
 
 ```
 .
@@ -113,14 +156,14 @@ flowchart LR
 │   ├── src/scripts/      # create-admin, seed-fake-data
 │   └── prisma/           # schema + migrations
 ├── diagrams/             # Design system: C4 model PNG exports + diagrams README
-├── assets/               # README banner & logo
+├── assets/               # Animated README assets (banners, logo, divider, order flow)
 ├── CLAUDE.md             # Permanent project rules
 └── README.md
 ```
 
 ---
 
-## 🧰 Tech stack
+## Tech stack
 
 | Layer | Technology |
 |---|---|
@@ -132,7 +175,7 @@ Default URLs: frontend `http://localhost:3000`, backend `http://localhost:4000` 
 
 ---
 
-## 🚀 Getting started
+## Getting started
 
 ### Prerequisites
 - Node.js 26 and npm 11
@@ -166,7 +209,7 @@ npm run dev                 # http://localhost:3000 → /fr
 
 ---
 
-## 🔐 Environment variables
+## Environment variables
 
 ### Backend — `backend_lebssa/.env` (create locally, never commit)
 
@@ -195,7 +238,7 @@ Every variable goes through `backend_lebssa/src/config/env.ts` (Zod schema). Nev
 
 ---
 
-## 🗄 Database
+## Database
 
 - Prisma schema: `backend_lebssa/prisma/schema.prisma`; migrations in `prisma/migrations/`.
 - Connection is read by `prisma7.config.ts`; the generated client is imported from `generated/prisma/client` (never `@prisma/client` directly) through the `src/config/database.ts` singleton.
@@ -203,7 +246,7 @@ Every variable goes through `backend_lebssa/src/config/env.ts` (Zod schema). Nev
 
 ---
 
-## 📜 Scripts
+## Scripts
 
 ### `backend_lebssa`
 
@@ -229,7 +272,7 @@ Every variable goes through `backend_lebssa/src/config/env.ts` (Zod schema). Nev
 
 ---
 
-## 🌐 API overview
+## API overview
 
 Base: `/api`. Uniform envelope `{ success: true, data }` or `{ success: false, error }`. Authentication uses httpOnly cookies; every protected route runs `authenticate` then `authorize` (role / permission) server-side.
 
@@ -248,7 +291,7 @@ Full routes, Zod schemas and responses live in `backend_lebssa/src/modules/*/*.r
 
 ---
 
-## 🧪 Tests
+## Tests
 
 ```bash
 cd backend_lebssa
@@ -259,7 +302,7 @@ Node test runner + supertest (144 tests: 141 pass, 3 skipped without `REDIS_URL`
 
 ---
 
-## 🎨 Design system & diagrams
+## Design system & diagrams
 
 Architecture diagrams and design references live in **[`diagrams/`](diagrams/README.md)**:
 
@@ -277,7 +320,7 @@ Frontend design tokens (colors, typography, components) live in `frontend-lebssa
 
 ---
 
-## ☁️ Deployment
+## Deployment
 
 - **Frontend** — Vercel (project `lebssa-frontend`), `NEXT_PUBLIC_API_URL` set to the public API URL.
 - **Backend** — Node service (e.g. Render), complete environment variables, `npm run db:deploy` on deploy, `FRONTEND_URL` and `CORS_ORIGIN` set to the public frontend origin.
@@ -285,7 +328,7 @@ Frontend design tokens (colors, typography, components) live in `frontend-lebssa
 
 ---
 
-## 🛡 Security
+## Security
 
 - Passwords hashed with bcrypt; short-lived JWT access token + long-lived refresh token with rotation; stored only in httpOnly cookies (never `localStorage`).
 - Zod validation on every external input; `helmet` headers, restricted CORS, rate limiting on `/api`, 10 kb payload limit, `x-powered-by` disabled.
@@ -294,5 +337,17 @@ Frontend design tokens (colors, typography, components) live in `frontend-lebssa
 - Product images served exclusively from Cloudinary; e-mails sent exclusively server-side via Resend.
 
 ---
+
+<p align="center">
+  <img src="assets/divider.svg" width="100%" alt="">
+</p>
+
+<p align="center">
+  <img src="assets/logo.svg" width="56" height="56" alt="LABSSA">
+</p>
+
+<p align="center">
+  <sub><strong>LABSSA</strong> — Next.js 16 · Express 5 · Prisma 7 · PostgreSQL · Resend · Cloudinary</sub>
+</p>
 
 <p align="center"><em>Built with ❤️ by the LABSSA team</em></p>

@@ -1,5 +1,9 @@
 <p align="center">
-  <img src="../assets/banner.svg" alt="LABSSA — Design System & C4 Architecture" width="100%">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../assets/banner-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="../assets/banner-light.svg">
+    <img src="../assets/banner-dark.svg" alt="LABSSA — Design System & C4 Architecture" width="100%">
+  </picture>
 </p>
 
 <h1 align="center">LABSSA — Design System &amp; Architecture</h1>

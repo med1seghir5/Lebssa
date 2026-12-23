@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="264" viewBox="0 0 1160 264" role="img" aria-label="LABSSA order lifecycle: cart, account, order, stock, e-mail, delivery">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#19191c"/>
+      <stop offset="1" stop-color="#101012"/>
+    </linearGradient>
+    <linearGradient id="reach" gradientUnits="userSpaceOnUse" x1="86" y1="0" x2="1076" y2="0">
+      <stop offset="0" stop-color="#cf7a52"/>
+      <stop offset="0.55" stop-color="#e99a72"/>
+      <stop offset="1" stop-color="#86a081"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#cf7a52" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#cf7a52" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity="0.03" stroke-width="1"/>
+    </pattern>
+    <clipPath id="frame">
+      <rect x="8" y="8" width="1144" height="248" rx="24"/>
+    </clipPath>
+  </defs>
+
+  <!-- Carte -->
+  <rect x="8" y="8" width="1144" height="248" rx="24" fill="url(#bg)" stroke="#2a2a30"/>
+  <g clip-path="url(#frame)">
+    <rect x="-32" y="-32" width="1240" height="340" fill="url(#grid)">
+      <animateTransform attributeName="transform" type="translate" from="0 0" to="32 32" dur="14s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+  <circle cx="482" cy="132" r="170" fill="url(#halo)">
+    <animate attributeName="cx" values="86;1076;86" keyTimes="0;0.5;1" dur="16s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- En-tête -->
+  <text x="44" y="48" font-family="'JetBrains Mono', ui-monospace, 'Courier New', monospace" font-size="12.5" letter-spacing="3.5" fill="#cf7a52">ORDER LIFECYCLE</text>
+  <text x="1116" y="48" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, 'Courier New', monospace" font-size="11.5" fill="#8c8c96">one transaction · one e-mail · one status trail</text>
+
+  <!-- Rail -->
+  <path d="M 86 132 H 1076" fill="none" stroke="url(#reach)" stroke-width="1.6" stroke-dasharray="3 9" stroke-linecap="round" opacity="0.9">
+    <animate attributeName="stroke-dashoffset" from="0" to="-24" dur="1.2s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- Impulsions le long du rail -->
+  <g>
+    <circle r="11" fill="#cf7a52" opacity="0.18"/>
+    <circle r="4.2" fill="#ffe9dc"/>
+    <animateMotion path="M 86 132 H 1076" dur="4.8s" repeatCount="indefinite" begin="0s"/>
+  </g>
+  <g>
+    <circle r="11" fill="#cf7a52" opacity="0.18"/>
+    <circle r="4.2" fill="#ffe9dc"/>
+    <animateMotion path="M 86 132 H 1076" dur="4.8s" repeatCount="indefinite" begin="-1.6s"/>
+  </g>
+  <g>
+    <circle r="11" fill="#cf7a52" opacity="0.18"/>
+    <circle r="4.2" fill="#ffe9dc"/>
+    <animateMotion path="M 86 132 H 1076" dur="4.8s" repeatCount="indefinite" begin="-3.2s"/>
+  </g>
+
+  <!-- Étapes -->
+  <g font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" text-anchor="middle">
+    <!-- 01 Cart -->
+    <circle cx="86" cy="132" r="30" fill="none" stroke="#cf7a52" stroke-width="1.5">
+      <animate attributeName="r" values="30;46" dur="3.6s" begin="0s" repeatCount="indefinite"/>
+      <animate attributeName="stroke-opacity" values="0.55;0" dur="3.6s" begin="0s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="86" cy="132" r="30" fill="#1b1b1f" stroke="#34343b" stroke-width="1.5"/>
+    <text x="86" y="136.5" font-family="'JetBrains Mono', ui-monospace, 'Courier New', monospace" font-size="12" font-weight="600" fill="#f4f2ec">01</text>
+    <text x="86" y="196" font-family="'JetBrains Mono', ui-monospace, 'Courier New', monospace" font-size="12.5" font-weight="600" letter-spacing="1.6" fill="#f4f2ec">CART</text>
+    <text x="86" y="216" font-family="'JetBrains Mono', ui-monospace, 'Courier New', monospace" font-size="11" fill="#8c8c96">cart_items</text>
+
+    <!-- 02 Account -->
+    <circle cx="284" cy="132" r="30" fill="none" stroke="#cf7a52" stroke-width="1.5">
+      <animate attributeName="r" values="30;46" dur="3.6s" begin="0.6s" repeatCount="indefinite"/>
+      <animate attributeName="stroke-opacity" values="0.55;0" dur="3.6s" begin="0.6s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="284" cy="132" r="30" fill="#1b1b1f" stroke="#34343b" stroke-width="1.5"/>
+    <text x="284" y="136.5" font-family="'JetBrains Mono', ui-monospace, 'Courier New', monospace" font-size="12" font-weight="600" fill="#f4f2ec">02</text>
+    <text x="284" y="196" font-family="'JetBrains Mono', ui-monospace, 'Courier New', monospace" font-size="12.5" font-weight="600" letter-spacing="1.6" fill="#f4f2ec">ACCOUNT</text>
+    <text x="284" y="216" font-family="'JetBrains Mono', ui-monospace, 'Courier New', monospace" font-size="11" fill="#8c8c96">auth · roles</text>
+
+    <!-- 03 Order -->
+    <circle cx="482" cy="132" r="30" fill="none" stroke="#cf7a52" stroke-width="1.5">
+      <animate attributeName="r" values="30;46" dur="3.6s" begin="1.2s" repeatCount="indefinite"/>
+      <animate attributeName="stroke-opacity" values="0.55;0" dur="3.6s" begin="1.2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="482" cy="132" r="30" fill="#1b1b1f" stroke="#34343b" stroke-width="1.5"/>
+    <text x="482" y="136.5" font-family="'JetBrains Mono', ui-monospace, 'Courier New', monospace" font-size="12" font-weight="600" fill="#f4f2ec">03</text>
+    <text x="482" y="196" font-family="'JetBrains Mono', ui-monospace, 'Courier New', monospace" font-size="12.5" font-weight="600" letter-spacing="1.6" fill="#f4f2ec">ORDER</text>
+    <text x="482" y="216" font-family="'JetBrains Mono', ui-monospace, 'Courier New', monospace" font-size="11" fill="#8c8c96">orders · history</text>
+
+    <!-- 04 Stock -->
+    <circle cx="680" cy="132" r="30" fill="none" stroke="#cf7a52" stroke-width="1.5">
+      <animate attributeName="r" values="30;46" dur="3.6s" begin="1.8s" repeatCount="indefinite"/>
+      <animate attributeName="stroke-opacity" values="0.55;0" dur="3.6s" begin="1.8s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="680" cy="132" r="30" fill="#1b1b1f" stroke="#34343b" stroke-width="1.5"/>
+    <text x="680" y="136.5" font-family="'JetBrains Mono', ui-monospace, 'Courier New', monospace" font-size="12" font-weight="600" fill="#f4f2ec">04</text>
+    <text x="680" y="196" font-family="'JetBrains Mono', ui-monospace, 'Courier New', monospace" font-size="12.5" font-weight="600" letter-spacing="1.6" fill="#f4f2ec">STOCK</text>
+    <text x="680" y="216" font-family="'JetBrains Mono', ui-monospace, 'Courier New', monospace" font-size="11" fill="#8c8c96">inventory</text>
+
+    <!-- 05 E-mail -->
+    <circle cx="878" cy="132" r="30" fill="none" stroke="#cf7a52" stroke-width="1.5">
+      <animate attributeName="r" values="30;46" dur="3.6s" begin="2.4s" repeatCount="indefinite"/>
+      <animate attributeName="stroke-opacity" values="0.55;0" dur="3.6s" begin="2.4s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="878" cy="132" r="30" fill="#1b1b1f" stroke="#34343b" stroke-width="1.5"/>
+    <text x="878" y="136.5" font-family="'JetBrains Mono', ui-monospace, 'Courier New', monospace" font-size="12" font-weight="600" fill="#f4f2ec">05</text>
+    <text x="878" y="196" font-family="'JetBrains Mono', ui-monospace, 'Courier New', monospace" font-size="12.5" font-weight="600" letter-spacing="1.6" fill="#f4f2ec">E-MAIL</text>
+    <text x="878" y="216" font-family="'JetBrains Mono', ui-monospace, 'Courier New', monospace" font-size="11" fill="#8c8c96">notifications</text>
+
+    <!-- 06 Delivery -->
+    <circle cx="1076" cy="132" r="30" fill="none" stroke="#86a081" stroke-width="1.5">
+      <animate attributeName="r" values="30;46" dur="3.6s" begin="3s" repeatCount="indefinite"/>
+      <animate attributeName="stroke-opacity" values="0.55;0" dur="3.6s" begin="3s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="1076" cy="132" r="30" fill="#1b1b1f" stroke="#34343b" stroke-width="1.5"/>
+    <text x="1076" y="136.5" font-family="'JetBrains Mono', ui-monospace, 'Courier New', monospace" font-size="12" font-weight="600" fill="#f4f2ec">06</text>
+    <text x="1076" y="196" font-family="'JetBrains Mono', ui-monospace, 'Courier New', monospace" font-size="12.5" font-weight="600" letter-spacing="1.6" fill="#86a081">DELIVERY</text>
+    <text x="1076" y="216" font-family="'JetBrains Mono', ui-monospace, 'Courier New', monospace" font-size="11" fill="#8c8c96">driver status</text>
+  </g>
+</svg>

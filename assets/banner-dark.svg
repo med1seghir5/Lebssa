@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-label="LABSSA — E-commerce Web App">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#19191c"/>
+      <stop offset="0.55" stop-color="#121214"/>
+      <stop offset="1" stop-color="#0d0d0f"/>
+    </linearGradient>
+    <linearGradient id="topBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#cf7a52"/>
+      <stop offset="0.55" stop-color="#ff8a54"/>
+      <stop offset="1" stop-color="#86a081"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#cf7a52" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#cf7a52" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sheen" gradientUnits="userSpaceOnUse" x1="-480" y1="0" x2="-180" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.62"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+      <animate attributeName="x1" values="-480;1200;1200" keyTimes="0;0.55;1" dur="5.5s" begin="1.6s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="-180;1500;1500" keyTimes="0;0.55;1" dur="5.5s" begin="1.6s" repeatCount="indefinite"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+    <clipPath id="topClip">
+      <rect x="0" y="0" width="1200" height="5"/>
+    </clipPath>
+    <clipPath id="titleWipe">
+      <rect x="222" y="86" width="0" height="110">
+        <animate attributeName="width" values="0;480" dur="1.05s" begin="0.3s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1"/>
+      </rect>
+    </clipPath>
+    <clipPath id="typeClip">
+      <rect x="236" y="238" width="0" height="28">
+        <animate attributeName="width" values="0;470;470;0" keyTimes="0;0.34;0.88;1" dur="10s" begin="1.2s" repeatCount="indefinite"/>
+      </rect>
+    </clipPath>
+    <clipPath id="tickerClip">
+      <rect x="64" y="288" width="1072" height="28"/>
+    </clipPath>
+  </defs>
+
+  <!-- Fond -->
+  <rect width="1200" height="320" fill="url(#bg)"/>
+  <g>
+    <rect x="-40" y="-40" width="1280" height="400" fill="url(#grid)">
+      <animateTransform attributeName="transform" type="translate" from="0 0" to="40 40" dur="12s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <!-- Halo -->
+  <circle cx="1026" cy="156" r="190" fill="url(#glow)">
+    <animate attributeName="r" values="175;205;175" dur="6s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Barre accent + reflet -->
+  <rect width="1200" height="5" fill="url(#topBar)"/>
+  <g clip-path="url(#topClip)">
+    <rect x="0" y="0" width="240" height="5" fill="#ffffff" opacity="0.55">
+      <animateTransform attributeName="transform" type="translate" from="-260 0" to="1300 0" dur="4.2s" begin="0.8s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <!-- Logo -->
+  <g transform="translate(64 98)">
+    <rect width="124" height="124" rx="22" fill="#f4f2ec"/>
+    <path d="M38 34h13v42h28v13h-41z" fill="#141416"/>
+    <circle cx="88" cy="38" r="8.5" fill="#cf7a52">
+      <animate attributeName="r" values="8.5;10.5;8.5" dur="2.6s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- Texte -->
+  <text x="236" y="108" font-family="'JetBrains Mono', ui-monospace, 'Courier New', monospace" font-size="12" letter-spacing="4" fill="#cf7a52" opacity="0">E-COMMERCE PLATFORM · MONOREPO
+    <animate attributeName="opacity" values="0;1" dur="0.6s" begin="0.15s" fill="freeze"/>
+  </text>
+
+  <g clip-path="url(#titleWipe)">
+    <text x="232" y="182" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="96" font-weight="800" letter-spacing="9" fill="#f4f2ec">LABSSA</text>
+    <text x="232" y="182" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="96" font-weight="800" letter-spacing="9" fill="url(#sheen)">LABSSA</text>
+  </g>
+
+  <text x="236" y="218" font-family="'JetBrains Mono', ui-monospace, 'Courier New', monospace" font-size="14.5" letter-spacing="1.4" fill="#b9b9c2" opacity="0">Storefront · Admin back-office · Delivery tracking
+    <animate attributeName="opacity" values="0;1" dur="0.6s" begin="0.9s" fill="freeze"/>
+  </text>
+
+  <g clip-path="url(#typeClip)">
+    <text x="236" y="256" font-family="'JetBrains Mono', ui-monospace, 'Courier New', monospace" font-size="15" fill="#f4f2ec">cart → checkout → order → stock → e-mail → delivery</text>
+  </g>
+  <rect x="236" y="242" width="2" height="17" fill="#cf7a52">
+    <animate attributeName="x" values="236;706;706;236" keyTimes="0;0.34;0.88;1" dur="10s" begin="1.2s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="1;1;0;1;1" keyTimes="0;0.45;0.5;0.55;1" dur="1s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- Orbite décorative -->
+  <g transform="translate(1026 156)">
+    <circle r="104" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.5" stroke-dasharray="2 11" stroke-linecap="round">
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="38s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="80" fill="none" stroke="#cf7a52" stroke-width="3" stroke-linecap="round" stroke-dasharray="110 393">
+      <animateTransform attributeName="transform" type="rotate" from="0" to="-360" dur="16s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="54" fill="none" stroke="#86a081" stroke-width="2" stroke-dasharray="60 280" stroke-linecap="round">
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="11s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="20" fill="none" stroke="#cf7a52" stroke-opacity="0.5" stroke-width="1.5">
+      <animate attributeName="r" values="20;34;20" dur="3s" repeatCount="indefinite"/>
+      <animate attributeName="stroke-opacity" values="0.5;0;0.5" dur="3s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="13" fill="#cf7a52">
+      <animate attributeName="r" values="12;15;12" dur="3s" repeatCount="indefinite"/>
+    </circle>
+    <g>
+      <circle cx="0" cy="-104" r="5" fill="#f4f2ec"/>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="13s" repeatCount="indefinite"/>
+    </g>
+    <g>
+      <circle cx="0" cy="-80" r="4" fill="#cf7a52"/>
+      <animateTransform attributeName="transform" type="rotate" from="120" to="-240" dur="19s" repeatCount="indefinite"/>
+    </g>
+    <g>
+      <circle cx="0" cy="-54" r="3.5" fill="#86a081"/>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="9s" repeatCount="indefinite"/>
+    </g>
+  </g>
+
+  <!-- Bandeau défilant -->
+  <line x1="64" y1="284" x2="1136" y2="284" stroke="#ffffff" stroke-opacity="0.09"/>
+  <g clip-path="url(#tickerClip)">
+    <g font-family="'JetBrains Mono', ui-monospace, 'Courier New', monospace" font-size="11.5" letter-spacing="1.4" fill="#8d8d97">
+      <text x="0" y="308">NEXT.JS 16 · REACT 19 · EXPRESS 5 · PRISMA 7 · POSTGRESQL · REDIS · RESEND · CLOUDINARY · THREE.JS · </text>
+      <text x="860" y="308">NEXT.JS 16 · REACT 19 · EXPRESS 5 · PRISMA 7 · POSTGRESQL · REDIS · RESEND · CLOUDINARY · THREE.JS · </text>
+      <animateTransform attributeName="transform" type="translate" from="0 0" to="-860 0" dur="26s" repeatCount="indefinite"/>
+    </g>
+  </g>
+</svg>
