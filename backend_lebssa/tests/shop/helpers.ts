@@ -118,9 +118,9 @@ export const CHECKOUT_BODY = {
 export function cartCookieFrom(response: { headers: unknown }): string {
   const headers = (response.headers as Record<string, unknown>)["set-cookie"];
   const list = Array.isArray(headers) ? headers : typeof headers === "string" ? [headers] : [];
-  const cookie = list.find((header) => String(header).startsWith("lebssa_cart="));
+  const cookie = list.find((header) => String(header).startsWith("lebassti_cart="));
   if (!cookie) {
-    throw new Error("Expected a lebssa_cart cookie");
+    throw new Error("Expected a lebassti_cart cookie");
   }
   return String(cookie).split(";")[0] ?? "";
 }

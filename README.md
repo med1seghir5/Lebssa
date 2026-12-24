@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
-    <img src="assets/banner-dark.svg" alt="LABSSA — E-commerce Web App" width="100%">
+    <img src="assets/banner-dark.svg" alt="LEBASSTI — E-commerce Web App" width="100%">
   </picture>
 </p>
 
@@ -59,7 +59,7 @@
 
 ## Overview
 
-**LABSSA** is a monolith e-commerce web application:
+**LEBASSTI** is a monolith e-commerce web application:
 
 - **Storefront** — guests can browse the catalog, search, filter by category, sort, paginate, open product pages (photo gallery) and fill a cart. An account is required at checkout (create one on the spot or sign in).
 - **Ordering** — checkout stores the order in a transaction (atomic stock decrement + order creation), then sends a confirmation e-mail (2-day delivery promise). Customers follow their order status from their account.
@@ -95,7 +95,7 @@ The architecture is driven by a **C4 model** kept in [`diagrams/`](diagrams/) an
 
 ## Architecture — High-Level Design (HLD)
 
-LABSSA is a **monolith**: one Next.js web app, one Express API and one PostgreSQL database. The architecture is documented with the **C4 model** in **Miro** (levels 1 to 3); the exported diagrams live in [`diagrams/`](diagrams/README.md). Each level below zooms into the previous one.
+LEBASSTI is a **monolith**: one Next.js web app, one Express API and one PostgreSQL database. The architecture is documented with the **C4 model** in **Miro** (levels 1 to 3); the exported diagrams live in [`diagrams/`](diagrams/README.md). Each level below zooms into the previous one.
 
 ### L1 — System context
 
@@ -129,7 +129,7 @@ Guest browsing → account created at checkout → order confirmed and e-mail se
 |---|---|---|
 | **Web Frontend** (`frontend-lebssa/`) | Storefront, cart, checkout, admin UI | Next.js 16 · React 19 · Tailwind 4 |
 | **Backend API** (`backend_lebssa/`) | REST API, permissions, validation and business logic | Express 5 · Prisma 7 · Zod 4 |
-| **LABSSA Database** | Products, stock, orders, accounts, sales data | PostgreSQL |
+| **LEBASSTI Database** | Products, stock, orders, accounts, sales data | PostgreSQL |
 
 - The frontend talks to the API only through `src/lib/api-client.ts` — HTTP/JSON under `/api`, `httpOnly` cookies, uniform envelope, single 401 refresh attempt. No direct access to PostgreSQL, Cloudinary or Resend.
 - The backend is the only authority: sessions, roles and permissions (`authenticate` → `authorize`), Zod validation on every input and a uniform JSON error handler.
@@ -222,7 +222,7 @@ npm run seed:fake           # optional demo dataset
 npm run dev                 # http://localhost:4000 — GET /health
 ```
 
-Demo accounts created by `seed:fake` (password `Lebssa2026!`): `admin@lebssa.test` (ADMIN), `client@lebssa.test` and `client2@lebssa.test` (CUSTOMER). An Admin account can also be created with `npm run admin:create`.
+Demo accounts created by `seed:fake` (password `Lebassti2026!`): `admin@lebassti.test` (ADMIN), `client@lebassti.test` and `client2@lebassti.test` (CUSTOMER). An Admin account can also be created with `npm run admin:create`.
 
 ### 2. Frontend
 
@@ -365,11 +365,11 @@ Frontend design tokens (colors, typography, components) live in `frontend-lebssa
 </p>
 
 <p align="center">
-  <img src="assets/logo.svg" width="56" height="56" alt="LABSSA">
+  <img src="assets/logo.svg" width="56" height="56" alt="LEBASSTI">
 </p>
 
 <p align="center">
-  <sub><strong>LABSSA</strong> — Next.js 16 · Express 5 · Prisma 7 · PostgreSQL · Resend · Cloudinary</sub>
+  <sub><strong>LEBASSTI</strong> — Next.js 16 · Express 5 · Prisma 7 · PostgreSQL · Resend · Cloudinary</sub>
 </p>
 
-<p align="center"><em>Built with ❤️ by the LABSSA team</em></p>
+<p align="center"><em>Built with ❤️ by the LEBASSTI team</em></p>

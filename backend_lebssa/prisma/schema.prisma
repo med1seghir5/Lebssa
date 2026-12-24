@@ -1,4 +1,4 @@
-// Lebssa — Prisma schema
+// Lebassti — Prisma schema
 // Docs: https://pris.ly/d/prisma-schema
 // La connexion PostgreSQL (DATABASE_URL) est définie dans prisma7.config.ts.
 

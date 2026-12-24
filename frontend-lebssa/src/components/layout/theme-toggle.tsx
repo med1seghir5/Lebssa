@@ -4,8 +4,8 @@ import { useSyncExternalStore } from "react";
 import { useI18n } from "@/i18n/provider";
 import { Moon, Sun } from "@/components/ui/icons";
 
-const STORAGE_KEY = "lebssa-theme";
-const CHANGE_EVENT = "lebssa-theme-change";
+const STORAGE_KEY = "lebassti-theme";
+const CHANGE_EVENT = "lebassti-theme-change";
 
 function subscribe(onChange: () => void) {
   window.addEventListener(CHANGE_EVENT, onChange);

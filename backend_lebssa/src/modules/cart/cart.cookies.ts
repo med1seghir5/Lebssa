@@ -2,7 +2,7 @@
 import type { CookieOptions, Request, Response } from "express";
 import { env } from "../../config/env";
 
-export const GUEST_CART_COOKIE = "lebssa_cart";
+export const GUEST_CART_COOKIE = "lebassti_cart";
 
 const GUEST_TOKEN_PATTERN = /^[a-f0-9]{64}$/;
 const GUEST_CART_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;

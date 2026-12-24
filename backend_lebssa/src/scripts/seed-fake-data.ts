@@ -5,7 +5,7 @@ import { prisma } from "../config/database";
 import { env } from "../config/env";
 import { hashPassword } from "../modules/auth/auth.password";
 
-const DEMO_PASSWORD = "Lebssa2026!";
+const DEMO_PASSWORD = "Lebassti2026!";
 
 type VariantSeed = { size: string; color: string; stock: number };
 
@@ -417,7 +417,7 @@ async function main(): Promise<void> {
 
   const passwordHash = await hashPassword(DEMO_PASSWORD);
   // Compte admin personnel : recréé à chaque seed pour survivre aux resets de la base de dev.
-  const ownerPasswordHash = await hashPassword("lebssa123");
+  const ownerPasswordHash = await hashPassword("lebassti123");
 
   const [, , driver, salma, omar] = await Promise.all([
     prisma.user.create({
@@ -430,16 +430,16 @@ async function main(): Promise<void> {
       },
     }),
     prisma.user.create({
-      data: { firstName: "Yasmine", lastName: "Berrada", email: "admin@lebssa.test", passwordHash, role: "ADMIN" },
+      data: { firstName: "Yasmine", lastName: "Berrada", email: "admin@lebassti.test", passwordHash, role: "ADMIN" },
     }),
     prisma.user.create({
-      data: { firstName: "Karim", lastName: "El Fassi", email: "driver@lebssa.test", passwordHash, role: "DELIVERY_DRIVER" },
+      data: { firstName: "Karim", lastName: "El Fassi", email: "driver@lebassti.test", passwordHash, role: "DELIVERY_DRIVER" },
     }),
     prisma.user.create({
-      data: { firstName: "Salma", lastName: "Bennani", email: "client@lebssa.test", passwordHash, role: "CUSTOMER" },
+      data: { firstName: "Salma", lastName: "Bennani", email: "client@lebassti.test", passwordHash, role: "CUSTOMER" },
     }),
     prisma.user.create({
-      data: { firstName: "Omar", lastName: "Idrissi", email: "client2@lebssa.test", passwordHash, role: "CUSTOMER" },
+      data: { firstName: "Omar", lastName: "Idrissi", email: "client2@lebassti.test", passwordHash, role: "CUSTOMER" },
     }),
   ]);
   await prisma.address.createMany({
@@ -564,7 +564,7 @@ async function main(): Promise<void> {
       status: "DELIVERED",
       createdAt: daysAgo(20),
       items: [line("veste-bomber-lebassti", "marine", "XL", 1)],
-      contact: { firstName: "Salma", lastName: "Bennani", email: "client@lebssa.test", phone: "+212600112233" },
+      contact: { firstName: "Salma", lastName: "Bennani", email: "client@lebassti.test", phone: "+212600112233" },
       shipping: { line1: "12 rue des Orangers", city: "Casablanca", postalCode: "20000" },
       driver: { id: driver.id, dispatchedAt: daysAgo(19), deliveredAt: daysAgo(17) },
       history: [
@@ -579,7 +579,7 @@ async function main(): Promise<void> {
       status: "DELIVERED",
       createdAt: daysAgo(14),
       items: [line("sweat-a-capuche-lebassti", "noir", "M", 1), line("t-shirt-coton-lebassti", "rouge", "L", 2)],
-      contact: { firstName: "Salma", lastName: "Bennani", email: "client@lebssa.test", phone: "+212600112233" },
+      contact: { firstName: "Salma", lastName: "Bennani", email: "client@lebassti.test", phone: "+212600112233" },
       shipping: { line1: "12 rue des Orangers", city: "Casablanca", postalCode: "20000" },
       driver: { id: driver.id, dispatchedAt: daysAgo(13), deliveredAt: daysAgo(11) },
       history: [
@@ -594,7 +594,7 @@ async function main(): Promise<void> {
       status: "DISPATCHED",
       createdAt: daysAgo(2),
       items: [line("baskets-en-toile-lebassti", "bleu", "42", 1)],
-      contact: { firstName: "Salma", lastName: "Bennani", email: "client@lebssa.test", phone: "+212600112233" },
+      contact: { firstName: "Salma", lastName: "Bennani", email: "client@lebassti.test", phone: "+212600112233" },
       shipping: { line1: "12 rue des Orangers", city: "Casablanca", postalCode: "20000" },
       driver: { id: driver.id, dispatchedAt: daysAgo(1) },
       history: [
@@ -608,7 +608,7 @@ async function main(): Promise<void> {
       status: "CONFIRMED",
       createdAt: daysAgo(1),
       items: [line("veste-en-jean-lebassti", "noir", "L", 1), line("jean-droit-lebassti", "indigo", "32", 1)],
-      contact: { firstName: "Omar", lastName: "Idrissi", email: "client2@lebssa.test", phone: "+212600445566" },
+      contact: { firstName: "Omar", lastName: "Idrissi", email: "client2@lebassti.test", phone: "+212600445566" },
       shipping: { line1: "45 avenue Mohammed V", line2: "Appartement 6", city: "Rabat", postalCode: "10000" },
       history: [{ status: "CONFIRMED", at: daysAgo(1) }],
     },
@@ -618,7 +618,7 @@ async function main(): Promise<void> {
       status: "CANCELLED",
       createdAt: daysAgo(5),
       items: [line("hoodie-zippe-lebassti", "noir", "M", 1)],
-      contact: { firstName: "Omar", lastName: "Idrissi", email: "client2@lebssa.test", phone: "+212600445566" },
+      contact: { firstName: "Omar", lastName: "Idrissi", email: "client2@lebassti.test", phone: "+212600445566" },
       shipping: { line1: "45 avenue Mohammed V", line2: "Appartement 6", city: "Rabat", postalCode: "10000" },
       cancelledAt: daysAgo(4),
       history: [
@@ -632,7 +632,7 @@ async function main(): Promise<void> {
       status: "DELIVERED",
       createdAt: daysAgo(10),
       items: [line("sweat-demi-zip-lebassti", "noir", "L", 1), line("t-shirt-coton-lebassti", "bleu", "M", 1)],
-      contact: { firstName: "Omar", lastName: "Idrissi", email: "client2@lebssa.test", phone: "+212600445566" },
+      contact: { firstName: "Omar", lastName: "Idrissi", email: "client2@lebassti.test", phone: "+212600445566" },
       shipping: { line1: "45 avenue Mohammed V", line2: "Appartement 6", city: "Rabat", postalCode: "10000" },
       driver: { id: driver.id, dispatchedAt: daysAgo(9), deliveredAt: daysAgo(8) },
       history: [
@@ -684,11 +684,11 @@ async function main(): Promise<void> {
   console.log("Données factices insérées :");
   console.log(`- ${CATEGORIES.length} catégories, ${PRODUCTS.length} articles, ${orders.length} commandes, 5 comptes`);
   console.log(`- Comptes de démo (mot de passe commun : ${DEMO_PASSWORD}) :`);
-  console.log("  abdelmalek.medseghir@gmail.com (ADMIN, mot de passe : lebssa123)");
-  console.log("  admin@lebssa.test  (ADMIN)");
-  console.log("  driver@lebssa.test (DELIVERY_DRIVER)");
-  console.log("  client@lebssa.test (CUSTOMER)");
-  console.log("  client2@lebssa.test (CUSTOMER)");
+  console.log("  abdelmalek.medseghir@gmail.com (ADMIN, mot de passe : lebassti123)");
+  console.log("  admin@lebassti.test  (ADMIN)");
+  console.log("  driver@lebassti.test (DELIVERY_DRIVER)");
+  console.log("  client@lebassti.test (CUSTOMER)");
+  console.log("  client2@lebassti.test (CUSTOMER)");
 }
 
 void main()

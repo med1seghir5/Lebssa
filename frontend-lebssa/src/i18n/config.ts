@@ -5,7 +5,7 @@ export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "fr";
 
 /** Cookie mémorisant la langue choisie par le visiteur (lu par `src/proxy.ts`). */
-export const LOCALE_COOKIE = "lebssa_locale";
+export const LOCALE_COOKIE = "lebassti_locale";
 
 export interface LocaleMeta {
   /** Libellé court affiché dans le sélecteur de langue. */

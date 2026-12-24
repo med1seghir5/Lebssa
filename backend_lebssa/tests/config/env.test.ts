@@ -11,13 +11,13 @@ const VALID_SOURCE: Record<string, string> = {
   JWT_REFRESH_SECRET: "b".repeat(48),
   JWT_ACCESS_EXPIRES_IN: "15m",
   JWT_REFRESH_EXPIRES_IN: "7d",
-  JWT_ISSUER: "lebssa-api",
-  JWT_AUDIENCE: "lebssa-web",
+  JWT_ISSUER: "lebassti-api",
+  JWT_AUDIENCE: "lebassti-web",
   FRONTEND_URL: "http://localhost:3000",
   PASSWORD_RESET_TOKEN_TTL_MINUTES: "30",
   RESEND_API_KEY: "re_live_1234567890",
-  RESEND_FROM_EMAIL: "Lebssa <no-reply@lebssa.test>",
-  CLOUDINARY_CLOUD_NAME: "lebssa-cloud",
+  RESEND_FROM_EMAIL: "Lebassti <no-reply@lebassti.test>",
+  CLOUDINARY_CLOUD_NAME: "lebassti-cloud",
   CLOUDINARY_API_KEY: "123456789012345",
   CLOUDINARY_API_SECRET: "abcdef1234567890abcdef1234567890abcdef",
   CORS_ORIGIN: "http://localhost:3000",
@@ -56,9 +56,9 @@ function minimalSource(): Record<string, unknown> {
 function productionSource(overrides: Record<string, string | undefined> = {}): Record<string, unknown> {
   return withEnv({
     NODE_ENV: "production",
-    FRONTEND_URL: "https://shop.lebssa.shop",
-    CORS_ORIGIN: "https://shop.lebssa.shop",
-    RESEND_FROM_EMAIL: "Lebssa <no-reply@lebssa.shop>",
+    FRONTEND_URL: "https://shop.lebassti.shop",
+    CORS_ORIGIN: "https://shop.lebassti.shop",
+    RESEND_FROM_EMAIL: "Lebassti <no-reply@lebassti.shop>",
     ...overrides,
   });
 }
@@ -86,8 +86,8 @@ test("parseEnv : applique les valeurs par défaut non secrètes", () => {
   assert.equal(parsed.PORT, 4000);
   assert.equal(parsed.JWT_ACCESS_EXPIRES_IN, "15m");
   assert.equal(parsed.JWT_REFRESH_EXPIRES_IN, "7d");
-  assert.equal(parsed.JWT_ISSUER, "lebssa-api");
-  assert.equal(parsed.JWT_AUDIENCE, "lebssa-web");
+  assert.equal(parsed.JWT_ISSUER, "lebassti-api");
+  assert.equal(parsed.JWT_AUDIENCE, "lebassti-web");
   assert.equal(parsed.FRONTEND_URL, "http://localhost:3000");
   assert.equal(parsed.CORS_ORIGIN, "http://localhost:3000");
   assert.equal(parsed.PASSWORD_RESET_TOKEN_TTL_MINUTES, 30);
@@ -178,12 +178,12 @@ test("parseEnv : RESEND_FROM_EMAIL accepte adresse nue ou « Nom <adresse> »", 
   expectConfigError(withEnv({ RESEND_FROM_EMAIL: "not-an-email" }), "RESEND_FROM_EMAIL");
   expectConfigError(withEnv({ RESEND_FROM_EMAIL: "" }), "RESEND_FROM_EMAIL");
   assert.equal(
-    parseEnv(withEnv({ RESEND_FROM_EMAIL: "no-reply@lebssa.test" })).RESEND_FROM_EMAIL,
-    "no-reply@lebssa.test",
+    parseEnv(withEnv({ RESEND_FROM_EMAIL: "no-reply@lebassti.test" })).RESEND_FROM_EMAIL,
+    "no-reply@lebassti.test",
   );
   assert.equal(
-    parseEnv(withEnv({ RESEND_FROM_EMAIL: "Lebssa <no-reply@lebssa.test>" })).RESEND_FROM_EMAIL,
-    "Lebssa <no-reply@lebssa.test>",
+    parseEnv(withEnv({ RESEND_FROM_EMAIL: "Lebassti <no-reply@lebassti.test>" })).RESEND_FROM_EMAIL,
+    "Lebassti <no-reply@lebassti.test>",
   );
 });
 
@@ -203,7 +203,7 @@ test("parseEnv : les valeurs d'exemple sont refusées en production", () => {
     "RESEND_API_KEY",
   );
   expectConfigError(
-    productionSource({ RESEND_FROM_EMAIL: "Lebssa <no-reply@example.com>" }),
+    productionSource({ RESEND_FROM_EMAIL: "Lebassti <no-reply@example.com>" }),
     "RESEND_FROM_EMAIL",
   );
   expectConfigError(
@@ -264,8 +264,8 @@ test("parseEnv : REDIS_URL optionnelle, redis:// ou rediss:// uniquement", () =>
     "redis://127.0.0.1:6379/0",
   );
   assert.equal(
-    parseEnv(withEnv({ REDIS_URL: " rediss://user:pass@redis.lebssa.test:6380/1 " })).REDIS_URL,
-    "rediss://user:pass@redis.lebssa.test:6380/1",
+    parseEnv(withEnv({ REDIS_URL: " rediss://user:pass@redis.lebassti.test:6380/1 " })).REDIS_URL,
+    "rediss://user:pass@redis.lebassti.test:6380/1",
   );
   expectConfigError(withEnv({ REDIS_URL: "http://127.0.0.1:6379" }), "REDIS_URL");
   expectConfigError(withEnv({ REDIS_URL: "not-a-url" }), "REDIS_URL");

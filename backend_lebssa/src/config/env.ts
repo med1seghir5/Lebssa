@@ -139,8 +139,8 @@ export const envSchema = z
     JWT_REFRESH_SECRET: z.string().min(32, "JWT_REFRESH_SECRET must be at least 32 characters"),
     JWT_ACCESS_EXPIRES_IN: durationSchema.default("15m"),
     JWT_REFRESH_EXPIRES_IN: durationSchema.default("7d"),
-    JWT_ISSUER: z.string().trim().min(1).default("lebssa-api"),
-    JWT_AUDIENCE: z.string().trim().min(1).default("lebssa-web"),
+    JWT_ISSUER: z.string().trim().min(1).default("lebassti-api"),
+    JWT_AUDIENCE: z.string().trim().min(1).default("lebassti-web"),
 
     FRONTEND_URL: originSchema("FRONTEND_URL").default("http://localhost:3000"),
     PASSWORD_RESET_TOKEN_TTL_MINUTES: z.coerce.number().int().min(15).max(30).default(30),

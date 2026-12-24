@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="../assets/logo.svg" width="84" alt="LABSSA logo">
+  <img src="../assets/logo.svg" width="84" alt="LEBASSTI logo">
 </p>
 
-<h1 align="center">LABSSA — Frontend</h1>
+<h1 align="center">LEBASSTI — Frontend</h1>
 
 <p align="center">
-  <em>Storefront, customer account and admin back-office for the LABSSA e-commerce platform.</em>
+  <em>Storefront, customer account and admin back-office for the LEBASSTI e-commerce platform.</em>
 </p>
 
 <p align="center">
@@ -21,12 +21,12 @@
 
 ## 📖 Overview
 
-The **LABSSA frontend** is a Next.js 16 App Router application that serves both:
+The **LEBASSTI frontend** is a Next.js 16 App Router application that serves both:
 
 - the **public storefront** — guest browsing, product pages with photo gallery, cart, account-gated checkout, customer account and order tracking;
 - the **admin back-office** (`/admin`) — dashboard, products, categories, orders, inventory and accounts & roles.
 
-It consumes the LABSSA Backend API over HTTP/JSON and never talks to the database, Cloudinary or Resend directly. All UI copy is **French** (`/fr`); requests without a locale, `/en` and `/ar` redirect to `/fr`.
+It consumes the LEBASSTI Backend API over HTTP/JSON and never talks to the database, Cloudinary or Resend directly. All UI copy is **French** (`/fr`); requests without a locale, `/en` and `/ar` redirect to `/fr`.
 
 ---
 

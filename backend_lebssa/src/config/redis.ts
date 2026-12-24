@@ -6,7 +6,7 @@ import { ApiError } from "../utils/api-response";
 import { env } from "./env";
 
 /** Préfixe de tous les espaces de noms : isole les environnements sur un Redis partagé. */
-const KEY_PREFIX = `lebssa:${env.NODE_ENV}`;
+const KEY_PREFIX = `lebassti:${env.NODE_ENV}`;
 
 const STARTUP_TIMEOUT_MS = 5_000;
 const CLOSE_TIMEOUT_MS = 3_000;
@@ -104,7 +104,7 @@ export async function closeRedis(): Promise<void> {
 }
 
 /**
- * Construit une clé `lebssa:<env>:<segment>:…`. Chaque segment doit être non
+ * Construit une clé `lebassti:<env>:<segment>:…`. Chaque segment doit être non
  * vide et sans blanc, `:`, `*`, `?`, `[` ou `]` (pas de données brutes d'utilisateur).
  */
 export function redisKey(...parts: readonly string[]): string {
@@ -189,8 +189,8 @@ export async function delKey(key: string): Promise<void> {
 
 /**
  * Supprime les clés correspondant à un motif (`SCAN`, jamais `KEYS`). Le motif
- * doit rester dans l'espace de noms `lebssa:<env>:` et ne pas viser tout le
- * préfixe (`lebssa:<env>:*` refusé). Retourne le nombre de clés supprimées.
+ * doit rester dans l'espace de noms `lebassti:<env>:` et ne pas viser tout le
+ * préfixe (`lebassti:<env>:*` refusé). Retourne le nombre de clés supprimées.
  */
 export async function deleteByPattern(pattern: string): Promise<number> {
   const namespace = `${KEY_PREFIX}:`;
@@ -198,7 +198,7 @@ export async function deleteByPattern(pattern: string): Promise<number> {
     !pattern.startsWith(namespace) ||
     pattern.slice(namespace.length).replace(/\*/g, "").length === 0
   ) {
-    throw new Error("deleteByPattern only accepts scoped patterns inside the Lebssa namespace");
+    throw new Error("deleteByPattern only accepts scoped patterns inside the Lebassti namespace");
   }
 
   if (!client || !client.isReady) {

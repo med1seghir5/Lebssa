@@ -12,7 +12,7 @@ import {
 /**
  * Cart & Checkout — panier, quantités & confirmation de commande.
  * Le panier est identifié par le compte connecté (`authenticate` facultatif) ou
- * par le cookie httpOnly `lebssa_cart` pour un invité ; à la connexion, le
+ * par le cookie httpOnly `lebassti_cart` pour un invité ; à la connexion, le
  * panier invité est fusionné dans le panier du compte.
  * Le checkout (authenticate obligatoire : compte créé ou connecté au checkout) orchestre :
  *   orders (enregistrer la commande) → inventory (décrémenter le stock)

@@ -45,7 +45,7 @@ test("panier invité : cookie httpOnly, cumul des quantités, modification, supp
   assert.equal(added.body.data.subtotal, "241.00");
 
   const guestCookie = cartCookieFrom(added);
-  assert.match(guestCookie, /^lebssa_cart=[a-f0-9]{64}$/);
+  assert.match(guestCookie, /^lebassti_cart=[a-f0-9]{64}$/);
   const setCookie = String((added.headers["set-cookie"] as string[])[0]);
   assert.match(setCookie, /HttpOnly/i);
   assert.match(setCookie, /Path=\/api/i);
@@ -175,13 +175,13 @@ test("panier : à la connexion, le panier invité est fusionné dans celui du co
   assert.equal(merged.body.data.subtotal, "361.50");
 
   const cleared = (merged.headers["set-cookie"] as string[] | undefined)?.find((header) =>
-    header.startsWith("lebssa_cart="),
+    header.startsWith("lebassti_cart="),
   );
   assert.ok(cleared, "Expected the guest cookie to be cleared");
   assert.match(cleared, /Max-Age=0|Expires=Thu, 01 Jan 1970/i);
 
   const guestCart = await prisma.cart.findUnique({
-    where: { guestToken: guestCookie.replace("lebssa_cart=", "") },
+    where: { guestToken: guestCookie.replace("lebassti_cart=", "") },
   });
   assert.equal(guestCart, null);
 

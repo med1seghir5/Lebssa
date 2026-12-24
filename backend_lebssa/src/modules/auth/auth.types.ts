@@ -25,8 +25,8 @@ export const ROLE_PERMISSIONS: Record<UserRole, readonly Permission[]> = {
 
 /** Noms des cookies httpOnly portant les jetons (jamais localStorage / sessionStorage côté front). */
 export const AUTH_COOKIES = {
-  accessToken: "lebssa_access_token",
-  refreshToken: "lebssa_refresh_token",
+  accessToken: "lebassti_access_token",
+  refreshToken: "lebassti_refresh_token",
 } as const;
 
 /** Chemins restreints des cookies : l'access token ne circule que sous /api, le refresh sous /api/auth. */

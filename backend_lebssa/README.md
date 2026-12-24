@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="../assets/logo.svg" width="84" alt="LABSSA logo">
+  <img src="../assets/logo.svg" width="84" alt="LEBASSTI logo">
 </p>
 
-<h1 align="center">LABSSA — Backend API</h1>
+<h1 align="center">LEBASSTI — Backend API</h1>
 
 <p align="center">
-  <em>REST API, authentication, business logic and integrations for the LABSSA e-commerce platform.</em>
+  <em>REST API, authentication, business logic and integrations for the LEBASSTI e-commerce platform.</em>
 </p>
 
 <p align="center">
@@ -29,7 +29,7 @@
 
 ## 📖 Overview
 
-The **LABSSA backend** is an Express 5 + Prisma 7 REST API written in strict TypeScript (CommonJS). It exposes `/api/*` endpoints for the storefront and admin UI, enforces authentication/authorization and validation on every route, and integrates with PostgreSQL, Resend (transactional e-mails) and Cloudinary (product images).
+The **LEBASSTI backend** is an Express 5 + Prisma 7 REST API written in strict TypeScript (CommonJS). It exposes `/api/*` endpoints for the storefront and admin UI, enforces authentication/authorization and validation on every route, and integrates with PostgreSQL, Resend (transactional e-mails) and Cloudinary (product images).
 
 Key behaviours:
 - **Auth & Roles** — JWT access (`15m`) + refresh (`7d`) tokens in httpOnly cookies, refresh rotation, bcrypt password hashing, RBAC with roles `ADMIN`, `CUSTOMER` and granular permissions.
@@ -125,13 +125,13 @@ npm run seed:fake            # optional demo dataset
 npm run dev                  # http://localhost:4000 — GET /health
 ```
 
-### Demo accounts (`seed:fake`, password `Lebssa2026!`)
+### Demo accounts (`seed:fake`, password `Lebassti2026!`)
 
 | E-mail | Role |
 |---|---|
-| `admin@lebssa.test` | `ADMIN` |
-| `client@lebssa.test` | `CUSTOMER` |
-| `client2@lebssa.test` | `CUSTOMER` |
+| `admin@lebassti.test` | `ADMIN` |
+| `client@lebassti.test` | `CUSTOMER` |
+| `client2@lebassti.test` | `CUSTOMER` |
 
 Create another Admin with `npm run admin:create`.
 
@@ -154,7 +154,7 @@ All variables are validated in `src/config/env.ts`. **Never commit `.env`.**
 | `FRONTEND_URL` | ✅ | Public frontend origin (reset links, e-mail links, cookies) |
 | `PASSWORD_RESET_TOKEN_TTL_MINUTES` | ✅ | Reset token TTL, 15–30 minutes |
 | `RESEND_API_KEY` | ✅ | Resend API key |
-| `RESEND_FROM_EMAIL` | ✅ | Sender address (e.g. `Lebssa <no-reply@your-domain>` — domain must be verified in Resend) |
+| `RESEND_FROM_EMAIL` | ✅ | Sender address (e.g. `Lebassti <no-reply@your-domain>` — domain must be verified in Resend) |
 | `CLOUDINARY_CLOUD_NAME` | ✅ | Cloudinary cloud name |
 | `CLOUDINARY_API_KEY` | ✅ | Cloudinary API key |
 | `CLOUDINARY_API_SECRET` | ✅ | Cloudinary API secret |

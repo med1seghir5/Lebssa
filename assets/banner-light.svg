@@ -69,8 +69,8 @@
 
   <!-- Texte -->
   <g clip-path="url(#titleWipe)">
-    <text x="232" y="182" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="96" font-weight="800" letter-spacing="6" fill="#1c1c1e">Lebssa</text>
-    <text x="232" y="182" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="96" font-weight="800" letter-spacing="6" fill="url(#sheen)">Lebssa</text>
+    <text x="232" y="182" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="96" font-weight="800" letter-spacing="6" fill="#1c1c1e">Lebassti</text>
+    <text x="232" y="182" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="96" font-weight="800" letter-spacing="6" fill="url(#sheen)">Lebassti</text>
   </g>
 
   <!-- Orbite décorative -->

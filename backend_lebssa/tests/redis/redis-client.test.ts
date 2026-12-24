@@ -17,9 +17,9 @@ import "../setup/env";
 
 const disabled = { skip: isRedisEnabled() };
 
-test("redisKey : espace de noms lebssa:<env>:… et validation des segments", () => {
-  assert.equal(redisKey("cache", "product", "abc"), `lebssa:${env.NODE_ENV}:cache:product:abc`);
-  assert.equal(redisKey("  cache  "), `lebssa:${env.NODE_ENV}:cache`);
+test("redisKey : espace de noms lebassti:<env>:… et validation des segments", () => {
+  assert.equal(redisKey("cache", "product", "abc"), `lebassti:${env.NODE_ENV}:cache:product:abc`);
+  assert.equal(redisKey("  cache  "), `lebassti:${env.NODE_ENV}:cache`);
 
   const invalid: string[][] = [
     [],
@@ -47,9 +47,9 @@ test("deleteByPattern : refuse les motifs hors espace de noms ou trop larges", a
   const patterns = [
     "*",
     "other:*",
-    `lebssa:${env.NODE_ENV}:*`,
-    `lebssa:${env.NODE_ENV}:`,
-    "lebssa:*",
+    `lebassti:${env.NODE_ENV}:*`,
+    `lebassti:${env.NODE_ENV}:`,
+    "lebassti:*",
   ];
   for (const pattern of patterns) {
     await assert.rejects(deleteByPattern(pattern), pattern);
