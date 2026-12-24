@@ -11,7 +11,6 @@
   <a href="frontend-lebssa"><img alt="React" src="https://img.shields.io/badge/React-19.3-61DAFB?logo=react&logoColor=black"></a>
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white">
   <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind_CSS-4.3-06B6D4?logo=tailwindcss&logoColor=white">
-  <img alt="Three.js" src="https://img.shields.io/badge/Three.js-187-000000?logo=threedotjs&logoColor=white">
 </p>
 <p align="center">
   <a href="backend_lebssa"><img alt="Node.js" src="https://img.shields.io/badge/Node.js-26-5FA04E?logo=nodedotjs&logoColor=white"></a>
@@ -62,7 +61,7 @@
 
 **LABSSA** is a monolith e-commerce web application:
 
-- **Storefront** — guests can browse the catalog, search, filter by category, sort, paginate, open product pages (photo gallery + interactive 3D viewer) and fill a cart. An account is required at checkout (create one on the spot or sign in).
+- **Storefront** — guests can browse the catalog, search, filter by category, sort, paginate, open product pages (photo gallery) and fill a cart. An account is required at checkout (create one on the spot or sign in).
 - **Ordering** — checkout stores the order in a transaction (atomic stock decrement + order creation), then sends a confirmation e-mail (2-day delivery promise). Customers follow their order status from their account.
 - **Admin back-office** — dashboard metrics, products & variants (images stored on Cloudinary), categories, orders (cancellation with stock restore), stock and user accounts & roles.
 
@@ -74,7 +73,7 @@ The architecture is driven by a **C4 model** kept in [`diagrams/`](diagrams/) an
 
 ### Storefront
 - Guest navigation: catalog, search, category filters, sorting, pagination
-- Product page with photo gallery and 3D garment viewer (GLB + procedural models, React Three Fiber)
+- Product page with photo gallery
 - Shared cart (drawer + page) with stock-bounded quantities; guest cart (httpOnly cookie) merged into the account cart on sign-in
 - Checkout: **account required** (register or sign in), contact details, delivery address, summary
 - Order confirmation e-mail with 2-day delivery promise
@@ -128,7 +127,7 @@ Guest browsing → account created at checkout → order confirmed and e-mail se
 
 | Container | Responsibility | Stack |
 |---|---|---|
-| **Web Frontend** (`frontend-lebssa/`) | Storefront, cart, checkout, admin UI | Next.js 16 · React 19 · Tailwind 4 · Three.js |
+| **Web Frontend** (`frontend-lebssa/`) | Storefront, cart, checkout, admin UI | Next.js 16 · React 19 · Tailwind 4 |
 | **Backend API** (`backend_lebssa/`) | REST API, permissions, validation and business logic | Express 5 · Prisma 7 · Zod 4 |
 | **LABSSA Database** | Products, stock, orders, accounts, sales data | PostgreSQL |
 
@@ -175,9 +174,8 @@ Guest browsing → account created at checkout → order confirmed and e-mail se
 ├── frontend-lebssa/      # Storefront + admin UI (Next.js App Router)
 │   ├── src/app/          # Routes only (layout + page composition)
 │   ├── src/features/     # Feature-based domain code (components/hooks/services/schemas)
-│   ├── src/components/   # UI primitives, layout, shared, 3D
+│   ├── src/components/   # UI primitives, layout, shared
 │   ├── src/lib/          # api-client (single API entry point), utils
-│   └── public/models/    # GLB 3D garment models
 ├── backend_lebssa/       # REST API (Express 5 + Prisma 7)
 │   ├── src/modules/      # auth, users, products, categories, cart, orders, inventory, dashboard, notifications
 │   ├── src/middlewares/  # authenticate, authorize, csrf, validate, rate-limit, error-handler

@@ -2,12 +2,12 @@ import type { Dictionary } from "./fr";
 
 export const en: Dictionary = {
   meta: {
-    title: "Lebssa — Urban wardrobe",
+    title: "Lebassti — Urban wardrobe",
     description:
-      "Lebssa, a multi-brand boutique: clothing from different brands, carefully selected for a modern urban wardrobe. Delivery within 2 days, email confirmation and tracking in your account.",
+      "Lebassti, a multi-brand boutique: clothing from different brands, carefully selected for a modern urban wardrobe. Delivery within 2 days, email confirmation and tracking in your account.",
   },
   brand: {
-    name: "LEBSSA",
+    name: "LEBASSTI",
     nameAr: "لبسة",
     tagline: "Multi-brand boutique",
   },
@@ -56,7 +56,7 @@ export const en: Dictionary = {
     language: "Language",
     switchLanguage: "Switch language",
     primaryNav: "Main navigation",
-    home: "Lebssa — home",
+    home: "Lebassti — home",
     themeDark: "Switch to dark theme",
     themeLight: "Switch to light theme",
     megaTitle: "The multi-brand wardrobe",
@@ -67,19 +67,13 @@ export const en: Dictionary = {
     eyebrow: "Multi-brand boutique",
     titleLines: ["The essentials", "cut for", "the city"],
     accentWord: "cut",
-    body: "Lebssa is not a brand: it’s a multi-brand boutique. Clothing from different brands, hand-picked for its cut, fabric and urban edge.",
+    body: "Lebassti is not a brand: it’s a multi-brand boutique. Clothing from different brands, hand-picked for its cut, fabric and urban edge.",
     primaryCta: "View the shop",
     secondaryCta: "Explore the piece",
-    dragHint: "Drag to rotate",
-    loading: "Preparing the scene…",
     scroll: "Scroll",
-    stageLabel: "Black hoodie in an interactive 3D showcase",
-    tabs: { photo: "Photo", threeD: "3D view" },
-    tablistLabel: "Piece display",
     photoLabel:
       "Three models in urban outfits: a man in a black hoodie and sunglasses, a woman in a grey hoodie holding a coffee, a man in a grey overshirt and white T-shirt",
     photoCaption: "Hoodie — street silhouette",
-    posterNote: "3D preview unavailable on this device.",
   },
   manifesto: {
     eyebrow: "04 — The shop",
@@ -87,7 +81,7 @@ export const en: Dictionary = {
     accentWord: "together",
     cta: "Explore the shop",
     body: [
-      "Lebssa is not a clothing brand: it’s a multi-brand boutique. Here, pieces from different brands meet in one wardrobe, chosen for their quality, their cut and their ability to move through seasons.",
+      "Lebassti is not a clothing brand: it’s a multi-brand boutique. Here, pieces from different brands meet in one wardrobe, chosen for their quality, their cut and their ability to move through seasons.",
       "No excess, no trend cycle: a clear edit, made to be worn every day and delivered within 2 days.",
     ],
     values: [
@@ -110,9 +104,6 @@ export const en: Dictionary = {
     title: "From every angle",
     accentWord: "angle",
     body: "The wardrobe worn for real: four looks, from zip-hoodie to jacket, to see how each piece falls and moves.",
-    colorwayLabel: "Colourway",
-    colorways: ["Original", "Ecru", "Black"],
-    loading: "Preparing the scene…",
     alts: [
       "Woman in a charcoal hoodie, black sweatpants and white sneakers, dark sunglasses and a coffee cup in hand, on a wet sidewalk",
       "Man sitting on a stone ledge, grey hoodie, black trousers, dark sunglasses and white sneakers",
@@ -315,14 +306,6 @@ export const en: Dictionary = {
     delivery: "Delivery & tracking",
     deliveryBody:
       "Order confirmed by email. Delivery within 2 days. Track the status anytime in your account.",
-    tabPhoto: "Photo",
-    tab3d: "3D view",
-    dragToRotate: "Drag to rotate",
-    resetView: "Recenter",
-    autoRotate: "Auto-rotate",
-    pauseRotate: "Pause",
-    viewerLabel: "3D preview of the piece",
-    viewerUnavailable: "3D preview unavailable on this device.",
     galleryThumb: "View image {index}",
     unavailable: {
       title: "Piece not found",
@@ -444,7 +427,7 @@ export const en: Dictionary = {
     },
     register: {
       eyebrow: "Create account",
-      title: "Welcome to Lebssa",
+      title: "Welcome to Lebassti",
       subtitle: "One account is enough to confirm your order and follow your deliveries.",
       submit: "Create my account",
       submitting: "Creating…",
@@ -586,7 +569,7 @@ export const en: Dictionary = {
       tracking: "Order tracking",
     },
     tagline: "Multi-brand boutique — clothing from different brands, curated with care.",
-    rights: "© Lebssa — All rights reserved.",
+    rights: "© Lebassti — All rights reserved.",
     privacy: "Privacy",
     terms: "Terms",
   },
@@ -851,17 +834,13 @@ export const en: Dictionary = {
   atelier: {
     eyebrow: "Atelier",
     title: "Design system",
-    subtitle: "Internal reference: Lebssa tokens, components, states and 3D scenes.",
-    modelLabel: "Model",
-    models: { hoodie: "Hoodie", puffer: "Puffer", jacket: "Jacket", tshirt: "T-shirt", shorts: "Shorts", cap: "Cap", sneaker: "Sneakers" },
-    viewerHint: "Turn the piece, change the colourway, look at the fabric: 3D is here to show the garment, not to replace it.",
+    subtitle: "Internal reference: Lebassti tokens, components and states.",
     sections: {
       tokens: "Tokens",
       typography: "Typography",
       buttons: "Buttons",
       forms: "Forms",
       states: "States",
-      viewer: "3D viewer",
     },
   },
   notFound: {

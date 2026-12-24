@@ -6,7 +6,7 @@ import { useI18n } from "@/i18n/provider";
 import { cn } from "@/lib/utils";
 
 /**
- * Logotype Lebssa : Mona Sans semi-bold en capitales, sans ornement —
+ * Logotype Lebassti : Mona Sans semi-bold en capitales, sans ornement —
  * posé au centre de l'en-tête comme le logotype Icebug.
  * `tone="current"` hérite de la couleur de l'en-tête (transparent ou clair).
  * Mène au hero de l'accueil ; déjà sur l'accueil, on remonte sans recharger.
@@ -43,7 +43,7 @@ export function Wordmark({
           tone === "current" && "text-current",
         )}
       >
-        Lebssa
+        Lebassti
       </span>
     </LocaleLink>
   );

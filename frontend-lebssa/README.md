@@ -13,8 +13,6 @@
   <img alt="React" src="https://img.shields.io/badge/React-19.3-61DAFB?logo=react&logoColor=black">
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white">
   <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind_CSS-4.3-06B6D4?logo=tailwindcss&logoColor=white">
-  <img alt="Three.js" src="https://img.shields.io/badge/Three.js-187-000000?logo=threedotjs&logoColor=white">
-  <img alt="React Three Fiber" src="https://img.shields.io/badge/R3F-9-000000?logo=threedotjs&logoColor=white">
   <img alt="ESLint" src="https://img.shields.io/badge/ESLint-10-4B32C3?logo=eslint&logoColor=white">
   <img alt="Vercel" src="https://img.shields.io/badge/Vercel-ready-000000?logo=vercel&logoColor=white">
 </p>
@@ -25,7 +23,7 @@
 
 The **LABSSA frontend** is a Next.js 16 App Router application that serves both:
 
-- the **public storefront** — guest browsing, product pages with 3D viewer, cart, account-gated checkout, customer account and order tracking;
+- the **public storefront** — guest browsing, product pages with photo gallery, cart, account-gated checkout, customer account and order tracking;
 - the **admin back-office** (`/admin`) — dashboard, products, categories, orders, inventory and accounts & roles.
 
 It consumes the LABSSA Backend API over HTTP/JSON and never talks to the database, Cloudinary or Resend directly. All UI copy is **French** (`/fr`); requests without a locale, `/en` and `/ar` redirect to `/fr`.
@@ -35,7 +33,7 @@ It consumes the LABSSA Backend API over HTTP/JSON and never talks to the databas
 ## ✨ Features
 
 - **Catalog** — product listing with search, category filter, sorting and URL-driven pagination
-- **Product page** — photo gallery, interactive 3D garment viewer (GLB + procedural models), variants, live stock
+- **Product page** — photo gallery, variants, live stock
 - **Promo page** — `/promotions/sweat` color variants read from real catalog variants
 - **Cart** — shared cart state, drawer + page, quantities bounded by stock; guest cart cookie merged into the account cart at sign-in
 - **Checkout** — account required (register or sign in), contact info, delivery address, review, confirmation (no payment step: the C4 design has no payments module)
@@ -61,7 +59,6 @@ It consumes the LABSSA Backend API over HTTP/JSON and never talks to the databas
 | UI runtime | React 19.3, TypeScript strict |
 | Styling | Tailwind CSS 4.3 via `@tailwindcss/turbopack` (CSS-first tokens in `src/app/globals.css`) |
 | Animation | `motion`, `gsap` |
-| 3D | `three`, `@react-three/fiber`, `@react-three/drei` |
 | Validation | Zod 4 schemas per feature |
 | Linting | ESLint 10 flat config (`eslint-config-next`) |
 
@@ -131,7 +128,6 @@ src/
 │   ├── ui/                       # Generic UI primitives
 │   ├── layout/                   # Header, footer, announcement bar…
 │   ├── shared/                   # Shared components across features
-│   └── three/                    # 3D viewers + procedural garments
 ├── lib/
 │   ├── api-client.ts             # SINGLE entry point to the backend API
 │   └── utils.ts
@@ -157,7 +153,7 @@ src/
 |---|---|
 | `/fr` | Home (hero, promotions, categories, new arrivals, lookbook, best sellers…) |
 | `/fr/products` | Catalog with search, filters, sorting, pagination |
-| `/fr/products/[slug]` | Product detail with gallery, 3D viewer, variants, add to cart |
+| `/fr/products/[slug]` | Product detail with gallery, variants, add to cart |
 | `/fr/categories/[slug]` | Category listing |
 | `/fr/promotions/sweat` | Promo hoodie page (`?color=noir\|rouge\|bleu`) |
 | `/fr/cart` | Cart page |
@@ -182,13 +178,8 @@ src/
 - Fixed chrome: announcement bar + centered wordmark header (transparent over the home hero), forest-green footer.
 - `/fr/atelier` is the living reference for components and tokens.
 
-### 3D
-- Real CC0 garments in `public/models/` (jacket, sneaker) rendered with React Three Fiber + drei (`hoodie.glb` and `tshirt.glb` are not referenced by the model registry).
-- Procedural pieces generated in code (`src/components/three/procedural/`): puffer, hoodie, tshirt, shorts, cap.
-- Studio lighting, computed tints on the fly, lazy loading, off-screen pause, text fallback, `prefers-reduced-motion` respected.
-
 ### Images
-All site images are served from **Cloudinary** (`res.cloudinary.com` is allowed in `next.config.ts`): product photos, hero/lookbook visuals and favicon. Only the GLB 3D models remain in `public/`.
+All site images are served from **Cloudinary** (`res.cloudinary.com` is allowed in `next.config.ts`): product photos, hero/lookbook visuals and favicon.
 
 ---
 

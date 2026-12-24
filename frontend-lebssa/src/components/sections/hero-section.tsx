@@ -68,7 +68,7 @@ export function HeroSection({ copy }: { copy: Dictionary["hero"] }) {
           className="display text-[17vw] leading-none text-transparent [-webkit-text-stroke:1px_rgba(246,246,244,0.07)]"
           style={{ fontStretch: "125%" }}
         >
-          LEBSSA
+          LEBASSTI
         </span>
       </div>
 

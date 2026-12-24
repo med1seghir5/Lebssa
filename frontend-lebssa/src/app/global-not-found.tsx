@@ -11,8 +11,8 @@ const monaSans = Mona_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "404 — LEBSSA",
-  description: "Cette page n’existe pas — Lebssa, vestiaire urbain.",
+  title: "404 — LEBASSTI",
+  description: "Cette page n’existe pas — Lebassti, vestiaire urbain.",
 };
 
 /**
@@ -25,7 +25,7 @@ export default function GlobalNotFound() {
       <body>
         <main className="grid min-h-svh place-items-center bg-canvas px-6 text-center">
           <div className="flex flex-col items-center">
-            <p className="eyebrow text-ink-muted">404 — Lebssa</p>
+            <p className="eyebrow text-ink-muted">404 — Lebassti</p>
             <h1 className="display display-hero mt-5 max-w-3xl text-balance text-ink">
               Cette page n’existe pas.
             </h1>

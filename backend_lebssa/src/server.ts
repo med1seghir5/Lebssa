@@ -74,7 +74,7 @@ async function start(): Promise<void> {
 
   const app = createApp();
   const server = app.listen(env.PORT, () => {
-    console.log(`[server] Lebssa API listening on http://localhost:${env.PORT} (${env.NODE_ENV})`);
+    console.log(`[server] Lebassti API listening on http://localhost:${env.PORT} (${env.NODE_ENV})`);
   });
 
   server.on("error", (error: Error) => {

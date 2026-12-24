@@ -50,8 +50,8 @@ const CATEGORIES = [
 
 const PRODUCTS: ProductSeed[] = [
   {
-    name: "Veste zippée col montant Lebssa",
-    slug: "veste-zippee-col-montant-lebssa",
+    name: "Veste zippée col montant Lebassti",
+    slug: "veste-zippee-col-montant-lebassti",
     description:
       "Veste marine à col montant, fermeture zippée, bas et poignets côtelés, poches latérales zippées.",
     price: "11500.00",
@@ -62,8 +62,8 @@ const PRODUCTS: ProductSeed[] = [
     variants: grid(["marine"], ["S", "M", "L", "XL"], (_c, s) => 4 + s * 3),
   },
   {
-    name: "Veste en velours côtelé Lebssa",
-    slug: "veste-velours-cotele-lebssa",
+    name: "Veste en velours côtelé Lebassti",
+    slug: "veste-velours-cotele-lebassti",
     description:
       "Veste en velours côtelé noir, col et doublure sherpa gris, boutons pression, poches poitrine à rabat.",
     price: "12500.00",
@@ -74,8 +74,8 @@ const PRODUCTS: ProductSeed[] = [
     variants: grid(["noir"], ["S", "M", "L", "XL"], (_c, s) => 5 + s * 2),
   },
   {
-    name: "Sweat à capuche Lebssa",
-    slug: "sweat-a-capuche-lebssa",
+    name: "Sweat à capuche Lebassti",
+    slug: "sweat-a-capuche-lebassti",
     description:
       "Sweat à capuche oversize en coton gratté, poche kangourou et cordons assortis. Coupe unisexe.",
     price: "6000.00",
@@ -94,8 +94,8 @@ const PRODUCTS: ProductSeed[] = [
     ),
   },
   {
-    name: "Veste en jean Lebssa",
-    slug: "veste-en-jean-lebssa",
+    name: "Veste en jean Lebassti",
+    slug: "veste-en-jean-lebassti",
     description:
       "Veste en jean indigo, col sherpa crème et boutons dorés. Coupe trucker classique.",
     price: "10500.00",
@@ -113,8 +113,8 @@ const PRODUCTS: ProductSeed[] = [
     ),
   },
   {
-    name: "T-shirt coton Lebssa",
-    slug: "t-shirt-coton-lebssa",
+    name: "T-shirt coton Lebassti",
+    slug: "t-shirt-coton-lebassti",
     description: "T-shirt col rond en coton lourd, épaules tombantes, coupe droite.",
     price: "6000.00",
     categorySlug: "t-shirt",
@@ -131,8 +131,8 @@ const PRODUCTS: ProductSeed[] = [
     ),
   },
   {
-    name: "T-shirt coton noir Lebssa",
-    slug: "t-shirt-coton-noir-lebssa",
+    name: "T-shirt coton noir Lebassti",
+    slug: "t-shirt-coton-noir-lebassti",
     description: "T-shirt col rond en coton lourd, épaules tombantes et coupe droite. Coloris noir.",
     price: "6000.00",
     categorySlug: "t-shirt",
@@ -142,8 +142,8 @@ const PRODUCTS: ProductSeed[] = [
     variants: grid(["noir"], ["S", "M", "L", "XL"], (_c, s) => 8 + ((s * 3) % 10)),
   },
   {
-    name: "T-shirt coton écru Lebssa",
-    slug: "t-shirt-coton-ecru-lebssa",
+    name: "T-shirt coton écru Lebassti",
+    slug: "t-shirt-coton-ecru-lebassti",
     description: "T-shirt col rond en coton lourd, épaules tombantes et coupe droite. Coloris écru.",
     price: "6000.00",
     categorySlug: "t-shirt",
@@ -153,8 +153,8 @@ const PRODUCTS: ProductSeed[] = [
     variants: grid(["ecru"], ["S", "M", "L", "XL"], (_c, s) => 7 + ((s * 4) % 9)),
   },
   {
-    name: "Polo gris chiné Lebssa",
-    slug: "polo-gris-chine-lebssa",
+    name: "Polo gris chiné Lebassti",
+    slug: "polo-gris-chine-lebassti",
     description: "Polo col chemise en coton gris chiné, deux boutons et manches courtes. Coupe droite.",
     price: "6500.00",
     categorySlug: "t-shirt",
@@ -164,8 +164,8 @@ const PRODUCTS: ProductSeed[] = [
     variants: grid(["gris"], ["S", "M", "L", "XL"], (_c, s) => 5 + ((s * 3 + 2) % 9)),
   },
   {
-    name: "Baskets en toile Lebssa",
-    slug: "baskets-en-toile-lebssa",
+    name: "Baskets en toile Lebassti",
+    slug: "baskets-en-toile-lebassti",
     description: "Baskets basses en toile, œillets métalliques et semelle blanche vulcanisée.",
     price: "8500.00",
     categorySlug: "chaussures",
@@ -181,8 +181,8 @@ const PRODUCTS: ProductSeed[] = [
     ),
   },
   {
-    name: "Baskets blanches classiques Lebssa",
-    slug: "baskets-blanches-classiques-lebssa",
+    name: "Baskets blanches classiques Lebassti",
+    slug: "baskets-blanches-classiques-lebassti",
     description: "Baskets basses en cuir blanc lisse, bout perforé et semelle blanche épaisse.",
     price: "8500.00",
     categorySlug: "chaussures",
@@ -192,8 +192,8 @@ const PRODUCTS: ProductSeed[] = [
     variants: grid(["blanc"], ["39", "40", "41", "42", "43", "44", "45"], (_c, s) => 4 + ((s * 3 + 1) % 8)),
   },
   {
-    name: "Baskets noires semelle blanche Lebssa",
-    slug: "baskets-noires-semelle-blanche-lebssa",
+    name: "Baskets noires semelle blanche Lebassti",
+    slug: "baskets-noires-semelle-blanche-lebassti",
     description: "Baskets basses en cuir noir mat, lacets noirs et semelle plateau blanche.",
     price: "8500.00",
     categorySlug: "chaussures",
@@ -203,8 +203,8 @@ const PRODUCTS: ProductSeed[] = [
     variants: grid(["noir"], ["39", "40", "41", "42", "43", "44", "45"], (_c, s) => 5 + ((s * 2) % 7)),
   },
   {
-    name: "Baskets grises semelle bleue Lebssa",
-    slug: "baskets-grises-semelle-bleue-lebssa",
+    name: "Baskets grises semelle bleue Lebassti",
+    slug: "baskets-grises-semelle-bleue-lebassti",
     description: "Baskets montantes en daim gris et cuir blanc, signature bleu pâle et semelle blanche.",
     price: "8500.00",
     categorySlug: "chaussures",
@@ -214,8 +214,8 @@ const PRODUCTS: ProductSeed[] = [
     variants: grid(["gris"], ["39", "40", "41", "42", "43", "44", "45"], (_c, s) => 3 + ((s * 4) % 9)),
   },
   {
-    name: "Baskets bicolores marron et crème Lebssa",
-    slug: "baskets-bicolores-marron-creme-lebssa",
+    name: "Baskets bicolores marron et crème Lebassti",
+    slug: "baskets-bicolores-marron-creme-lebassti",
     description: "Baskets basses en cuir bicolore marron et crème, semelle blanche et semelle extérieure crantée.",
     price: "8500.00",
     categorySlug: "chaussures",
@@ -225,8 +225,8 @@ const PRODUCTS: ProductSeed[] = [
     variants: grid(["marron"], ["39", "40", "41", "42", "43", "44", "45"], (_c, s) => 4 + ((s * 5) % 8)),
   },
   {
-    name: "Baskets crème en daim Lebssa",
-    slug: "baskets-creme-daim-lebssa",
+    name: "Baskets crème en daim Lebassti",
+    slug: "baskets-creme-daim-lebassti",
     description: "Baskets basses en daim écru, bandes blanches et semelle gomme.",
     price: "8500.00",
     categorySlug: "chaussures",
@@ -236,8 +236,8 @@ const PRODUCTS: ProductSeed[] = [
     variants: grid(["ecru"], ["39", "40", "41", "42", "43", "44", "45"], (_c, s) => 6 + ((s * 3) % 7)),
   },
   {
-    name: "Baskets blanches massives Lebssa",
-    slug: "baskets-blanches-massives-lebssa",
+    name: "Baskets blanches massives Lebassti",
+    slug: "baskets-blanches-massives-lebassti",
     description: "Baskets chunky blanches, empiècements superposés et semelle sculptée.",
     price: "8500.00",
     categorySlug: "chaussures",
@@ -247,8 +247,8 @@ const PRODUCTS: ProductSeed[] = [
     variants: grid(["blanc"], ["39", "40", "41", "42", "43", "44", "45"], (_c, s) => 5 + ((s * 4 + 2) % 8)),
   },
   {
-    name: "Veste bomber Lebssa",
-    slug: "veste-bomber-lebssa",
+    name: "Veste bomber Lebassti",
+    slug: "veste-bomber-lebassti",
     description: "Bomber matelassé, col rib et fermeture zippée. Trois coloris studio.",
     price: "12000.00",
     categorySlug: "veste",
@@ -264,8 +264,8 @@ const PRODUCTS: ProductSeed[] = [
     ),
   },
   {
-    name: "Sweat demi-zip Lebssa",
-    slug: "sweat-demi-zip-lebssa",
+    name: "Sweat demi-zip Lebassti",
+    slug: "sweat-demi-zip-lebassti",
     description: "Sweat col montant à demi-zip, molleton gratté, coupe régulière.",
     price: "7500.00",
     categorySlug: "sweat",
@@ -281,8 +281,8 @@ const PRODUCTS: ProductSeed[] = [
     ),
   },
   {
-    name: "Jean droit Lebssa",
-    slug: "jean-droit-lebssa",
+    name: "Jean droit Lebassti",
+    slug: "jean-droit-lebassti",
     description: "Jean droit en denim rigide, taille mi-haute, coupe décontractée.",
     price: "7000.00",
     categorySlug: "pantalon",
@@ -294,8 +294,8 @@ const PRODUCTS: ProductSeed[] = [
     ),
   },
   {
-    name: "Hoodie zippé Lebssa",
-    slug: "hoodie-zippe-lebssa",
+    name: "Hoodie zippé Lebassti",
+    slug: "hoodie-zippe-lebassti",
     description: "Hoodie zippé en molleton épais, capuche doublée, poches latérales.",
     price: "9000.00",
     categorySlug: "veste",
@@ -305,8 +305,8 @@ const PRODUCTS: ProductSeed[] = [
     variants: grid(["noir"], ["S", "M", "L", "XL"], (_c, s) => (s === 3 ? 3 : 8 + s * 2)),
   },
   {
-    name: "Doudoune noire et blanche Lebssa",
-    slug: "doudoune-noire-et-blanche-lebssa",
+    name: "Doudoune noire et blanche Lebassti",
+    slug: "doudoune-noire-et-blanche-lebassti",
     description:
       "Doudoune matelassée à empiècements noirs et blancs, col montant, fermeture zippée et poches latérales.",
     price: "18000.00",
@@ -317,8 +317,8 @@ const PRODUCTS: ProductSeed[] = [
     variants: grid(["noir-blanc"], ["S", "M", "L", "XL"], (_c, s) => 4 + ((s * 3 + 1) % 9)),
   },
   {
-    name: "Doudoune blanche Lebssa",
-    slug: "doudoune-blanche-lebssa",
+    name: "Doudoune blanche Lebassti",
+    slug: "doudoune-blanche-lebassti",
     description:
       "Doudoune matelassée blanche, col montant et fermeture zippée. Coupe droite.",
     price: "17000.00",
@@ -329,8 +329,8 @@ const PRODUCTS: ProductSeed[] = [
     variants: grid(["blanc"], ["S", "M", "L", "XL"], (_c, s) => 5 + ((s * 2 + 2) % 8)),
   },
   {
-    name: "Doudoune noire à capuche fourrure Lebssa",
-    slug: "doudoune-noire-capuche-fourrure-lebssa",
+    name: "Doudoune noire à capuche fourrure Lebassti",
+    slug: "doudoune-noire-capuche-fourrure-lebassti",
     description:
       "Doudoune noire ceinturée à capuche bordée de fourrure synthétique, fermeture zippée et col montant.",
     price: "19000.00",
@@ -341,8 +341,8 @@ const PRODUCTS: ProductSeed[] = [
     variants: grid(["noir"], ["S", "M", "L", "XL"], (_c, s) => 3 + ((s * 4 + 3) % 9)),
   },
   {
-    name: "Doudoune marine à capuche Lebssa",
-    slug: "doudoune-marine-capuche-lebssa",
+    name: "Doudoune marine à capuche Lebassti",
+    slug: "doudoune-marine-capuche-lebassti",
     description:
       "Doudoune bleu marine matelassée à capuche, fermeture zippée et poches latérales.",
     price: "18000.00",
@@ -353,8 +353,8 @@ const PRODUCTS: ProductSeed[] = [
     variants: grid(["marine"], ["S", "M", "L", "XL"], (_c, s) => 6 + ((s * 3 + 4) % 8)),
   },
   {
-    name: "Doudoune Lebssa",
-    slug: "doudoune-lebssa",
+    name: "Doudoune Lebassti",
+    slug: "doudoune-lebassti",
     description: "Doudoune matelassée légère, col montant. Brouillon — pas encore publiée.",
     price: "18000.00",
     categorySlug: "doudoune",
@@ -364,8 +364,8 @@ const PRODUCTS: ProductSeed[] = [
     variants: grid(["noir"], ["S", "M", "L", "XL"], () => 3),
   },
   {
-    name: "Hoodie gris Lebssa",
-    slug: "hoodie-gris-lebssa",
+    name: "Hoodie gris Lebassti",
+    slug: "hoodie-gris-lebassti",
     description: "Ancien hoodie gris chiné, archivé du catalogue.",
     price: "6500.00",
     categorySlug: "sweat",
@@ -563,7 +563,7 @@ async function main(): Promise<void> {
       number: orderNumber(daysAgo(20), "A1B2C3D4"),
       status: "DELIVERED",
       createdAt: daysAgo(20),
-      items: [line("veste-bomber-lebssa", "marine", "XL", 1)],
+      items: [line("veste-bomber-lebassti", "marine", "XL", 1)],
       contact: { firstName: "Salma", lastName: "Bennani", email: "client@lebssa.test", phone: "+212600112233" },
       shipping: { line1: "12 rue des Orangers", city: "Casablanca", postalCode: "20000" },
       driver: { id: driver.id, dispatchedAt: daysAgo(19), deliveredAt: daysAgo(17) },
@@ -578,7 +578,7 @@ async function main(): Promise<void> {
       number: orderNumber(daysAgo(14), "B2C3D4E5"),
       status: "DELIVERED",
       createdAt: daysAgo(14),
-      items: [line("sweat-a-capuche-lebssa", "noir", "M", 1), line("t-shirt-coton-lebssa", "rouge", "L", 2)],
+      items: [line("sweat-a-capuche-lebassti", "noir", "M", 1), line("t-shirt-coton-lebassti", "rouge", "L", 2)],
       contact: { firstName: "Salma", lastName: "Bennani", email: "client@lebssa.test", phone: "+212600112233" },
       shipping: { line1: "12 rue des Orangers", city: "Casablanca", postalCode: "20000" },
       driver: { id: driver.id, dispatchedAt: daysAgo(13), deliveredAt: daysAgo(11) },
@@ -593,7 +593,7 @@ async function main(): Promise<void> {
       number: orderNumber(daysAgo(2), "C3D4E5F6"),
       status: "DISPATCHED",
       createdAt: daysAgo(2),
-      items: [line("baskets-en-toile-lebssa", "bleu", "42", 1)],
+      items: [line("baskets-en-toile-lebassti", "bleu", "42", 1)],
       contact: { firstName: "Salma", lastName: "Bennani", email: "client@lebssa.test", phone: "+212600112233" },
       shipping: { line1: "12 rue des Orangers", city: "Casablanca", postalCode: "20000" },
       driver: { id: driver.id, dispatchedAt: daysAgo(1) },
@@ -607,7 +607,7 @@ async function main(): Promise<void> {
       number: orderNumber(daysAgo(1), "D4E5F6A7"),
       status: "CONFIRMED",
       createdAt: daysAgo(1),
-      items: [line("veste-en-jean-lebssa", "noir", "L", 1), line("jean-droit-lebssa", "indigo", "32", 1)],
+      items: [line("veste-en-jean-lebassti", "noir", "L", 1), line("jean-droit-lebassti", "indigo", "32", 1)],
       contact: { firstName: "Omar", lastName: "Idrissi", email: "client2@lebssa.test", phone: "+212600445566" },
       shipping: { line1: "45 avenue Mohammed V", line2: "Appartement 6", city: "Rabat", postalCode: "10000" },
       history: [{ status: "CONFIRMED", at: daysAgo(1) }],
@@ -617,7 +617,7 @@ async function main(): Promise<void> {
       number: orderNumber(daysAgo(5), "E5F6A7B8"),
       status: "CANCELLED",
       createdAt: daysAgo(5),
-      items: [line("hoodie-zippe-lebssa", "noir", "M", 1)],
+      items: [line("hoodie-zippe-lebassti", "noir", "M", 1)],
       contact: { firstName: "Omar", lastName: "Idrissi", email: "client2@lebssa.test", phone: "+212600445566" },
       shipping: { line1: "45 avenue Mohammed V", line2: "Appartement 6", city: "Rabat", postalCode: "10000" },
       cancelledAt: daysAgo(4),
@@ -631,7 +631,7 @@ async function main(): Promise<void> {
       number: orderNumber(daysAgo(10), "F6A7B8C9"),
       status: "DELIVERED",
       createdAt: daysAgo(10),
-      items: [line("sweat-demi-zip-lebssa", "noir", "L", 1), line("t-shirt-coton-lebssa", "bleu", "M", 1)],
+      items: [line("sweat-demi-zip-lebassti", "noir", "L", 1), line("t-shirt-coton-lebassti", "bleu", "M", 1)],
       contact: { firstName: "Omar", lastName: "Idrissi", email: "client2@lebssa.test", phone: "+212600445566" },
       shipping: { line1: "45 avenue Mohammed V", line2: "Appartement 6", city: "Rabat", postalCode: "10000" },
       driver: { id: driver.id, dispatchedAt: daysAgo(9), deliveredAt: daysAgo(8) },

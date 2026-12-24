@@ -111,7 +111,7 @@ const adminInputSchema = z
   });
 
 async function main(): Promise<void> {
-  console.log("Lebssa — création contrôlée d'un compte ADMIN (hors API)");
+  console.log("Lebassti — création contrôlée d'un compte ADMIN (hors API)");
 
   if (!stdin.isTTY) {
     await bufferStdin();

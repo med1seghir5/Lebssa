@@ -3,7 +3,7 @@
  * Toute variable `NEXT_PUBLIC_*` est exposée au navigateur par construction.
  */
 export const siteConfig = {
-  name: "Lebssa",
+  name: "Lebassti",
   /** Base du Backend API (Express, préfixe `/api` géré par `lib/api-client.ts`). */
   apiUrl: (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000").replace(/\/+$/, ""),
   /** Origine publique du site (URLs canoniques, Open Graph, sitemap, robots). */

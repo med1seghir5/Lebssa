@@ -47,7 +47,7 @@ export function AuthShell({
           aria-hidden="true"
           className="display pointer-events-none relative select-none overflow-hidden whitespace-nowrap text-[6.25rem] leading-[0.82] tracking-[-0.02em] text-transparent [-webkit-text-stroke:1px_rgba(244,242,236,0.1)] xl:text-[8rem]"
         >
-          LEBSSA
+          LEBASSTI
         </p>
       </aside>
 

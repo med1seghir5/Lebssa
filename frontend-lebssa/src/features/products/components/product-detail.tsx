@@ -3,7 +3,6 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useMemo, useState } from "react";
 import { MediaImage } from "@/components/shared/media";
-import { GarmentViewer } from "@/components/three/garment-viewer";
 import { Accordion } from "@/components/ui/accordion";
 import { Alert } from "@/components/ui/alert";
 import { Button, buttonClassName } from "@/components/ui/button";
@@ -21,13 +20,11 @@ import { localizeColor } from "@/lib/color-label";
 import { isNotFoundError, isUnavailableError } from "@/lib/api-client";
 import { cn, interpolate } from "@/lib/utils";
 import type { Product, ProductVariant } from "@/types/catalog";
-import { resolveProductModel } from "../3d-mapping";
 import { useProduct } from "../hooks/use-products";
 
 /**
- * Fiche produit (PDP) : galerie photo (bascule vers la visionneuse 3D quand un
- * vêtement 3D correspond), sélection couleur/taille selon les variantes réelles,
- * stock, quantité et ajout au panier.
+ * Fiche produit (PDP) : galerie photo, sélection couleur/taille selon les
+ * variantes réelles, stock, quantité et ajout au panier.
  */
 export function ProductDetail({
   slug,
@@ -101,14 +98,12 @@ function ProductView({ product }: { product: Product }) {
     () => (variants.find(isSellable) ?? variants[0])?.color ?? null,
     [variants],
   );
-  const model = useMemo(() => resolveProductModel(product), [product]);
 
   const images = useMemo(
     () => [...product.images].sort((a, b) => a.position - b.position),
     [product.images],
   );
   const [imageIndex, setImageIndex] = useState(0);
-  const [mode, setMode] = useState<"photo" | "3d">("photo");
   const [colorChoice, setColorChoice] = useState<string | null>(fallbackColor);
   const [sizeChoice, setSizeChoice] = useState<string | null>(null);
   const [quantity, setQuantity] = useState(1);
@@ -190,61 +185,29 @@ function ProductView({ product }: { product: Product }) {
         </nav>
 
         <div className="mt-8 grid gap-10 lg:grid-cols-12 lg:gap-12 xl:gap-16">
-          {/* Galerie / visionneuse 3D */}
+          {/* Galerie */}
           <div className="lg:col-span-5 lg:max-w-[34rem]">
-            {model ? (
-              <div
-                role="tablist"
-                aria-label={dict.product.viewerLabel}
-                className="mb-5 inline-flex rounded-xs border border-line-strong bg-canvas p-1"
-              >
-                <ModeTab selected={mode === "photo"} onClick={() => setMode("photo")}>
-                  {dict.product.tabPhoto}
-                </ModeTab>
-                <ModeTab selected={mode === "3d"} onClick={() => setMode("3d")}>
-                  {dict.product.tab3d}
-                </ModeTab>
-              </div>
-            ) : null}
-
             <div className="relative aspect-[4/5] overflow-hidden bg-paper">
-              {mode === "3d" && model ? (
-                <div className="absolute inset-0">
-                  <GarmentViewer
-                    model={model}
-                    labels={{
-                      viewerLabel: `${dict.product.viewerLabel} — ${product.name}`,
-                      dragToRotate: dict.product.dragToRotate,
-                      resetView: dict.product.resetView,
-                      autoRotate: dict.product.autoRotate,
-                      pauseRotate: dict.product.pauseRotate,
-                      loading: dict.showcase.loading,
-                      fallbackText: dict.product.viewerUnavailable,
-                    }}
+              <AnimatePresence initial={false} mode="wait">
+                <motion.div
+                  key={cover?.id ?? `empty-${product.id}`}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                  className="absolute inset-0"
+                >
+                  <MediaImage
+                    src={cover?.url}
+                    alt={cover?.alt ?? product.name}
+                    sizes="(min-width: 1024px) 36vw, 100vw"
+                    priority
                   />
-                </div>
-              ) : (
-                <AnimatePresence initial={false} mode="wait">
-                  <motion.div
-                    key={cover?.id ?? `empty-${product.id}`}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                    className="absolute inset-0"
-                  >
-                    <MediaImage
-                      src={cover?.url}
-                      alt={cover?.alt ?? product.name}
-                      sizes="(min-width: 1024px) 36vw, 100vw"
-                      priority
-                    />
-                  </motion.div>
-                </AnimatePresence>
-              )}
+                </motion.div>
+              </AnimatePresence>
             </div>
 
-            {mode === "photo" && images.length > 1 ? (
+            {images.length > 1 ? (
               <div className="mt-4 flex flex-wrap gap-3">
                 {images.map((image, index) => (
                   <button
@@ -445,31 +408,6 @@ function ProductView({ product }: { product: Product }) {
         </div>
       </div>
     </section>
-  );
-}
-
-function ModeTab({
-  selected,
-  onClick,
-  children,
-}: {
-  selected: boolean;
-  onClick: () => void;
-  children: string;
-}) {
-  return (
-    <button
-      type="button"
-      role="tab"
-      aria-selected={selected}
-      onClick={onClick}
-      className={cn(
-        "h-9 rounded-xs px-4 font-mono text-[10px] font-medium uppercase tracking-[0.08em] transition-colors duration-300",
-        selected ? "bg-ink text-canvas" : "text-ink-soft hover:text-ink",
-      )}
-    >
-      {children}
-    </button>
   );
 }
 

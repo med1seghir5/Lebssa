@@ -77,7 +77,7 @@ test("mot de passe oublié : compte existant, e-mail capturé, hash seul stocké
   const email = capture.sent[0];
   assert.ok(email);
   assert.equal(email.to, "reset@example.com");
-  assert.equal(email.subject, "Reset your Lebssa password");
+  assert.equal(email.subject, "Reset your Lebassti password");
   assert.match(String(email.text), /Hello Amina/);
   assert.match(String(email.html), /Amina/);
 

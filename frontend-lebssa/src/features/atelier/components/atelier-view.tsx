@@ -1,9 +1,7 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { AccentTitle } from "@/components/shared/accent-title";
-import { GarmentViewer } from "@/components/three/garment-viewer";
-import { SHOWCASE_COLORWAYS, type GarmentModelKey, type ShowcaseColorwayKey } from "@/components/three/model-config";
 import { Alert } from "@/components/ui/alert";
 import { Badge, type BadgeTone } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -14,7 +12,6 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Spinner } from "@/components/ui/spinner";
 import { StatePanel } from "@/components/ui/state-panel";
 import { useI18n } from "@/i18n/provider";
-import { cn } from "@/lib/utils";
 
 const SWATCHES: Array<{ name: string; value: string }> = [
   { name: "canvas", value: "#ffffff" },
@@ -40,8 +37,6 @@ const SWATCHES: Array<{ name: string; value: string }> = [
   { name: "warning-soft", value: "#f7ecd9" },
 ];
 
-const MODELS: GarmentModelKey[] = ["hoodie", "puffer", "tshirt", "shorts", "cap", "jacket", "sneaker"];
-const COLORWAYS: ShowcaseColorwayKey[] = ["indigo", "ecru", "noir"];
 const BADGES: Array<{ tone: BadgeTone; label: string }> = [
   { tone: "outline", label: "Outline" },
   { tone: "neutral", label: "Neutral" },
@@ -52,11 +47,9 @@ const BADGES: Array<{ tone: BadgeTone; label: string }> = [
   { tone: "danger", label: "Danger" },
 ];
 
-/** Référence interne du système de design : jetons, typographie, composants, états, visionneuse 3D. */
+/** Référence interne du système de design : jetons, typographie, composants, états. */
 export function AtelierView() {
   const { dict } = useI18n();
-  const [model, setModel] = useState<GarmentModelKey>("hoodie");
-  const [colorway, setColorway] = useState<ShowcaseColorwayKey>("indigo");
   const sections = dict.atelier.sections;
 
   return (
@@ -219,80 +212,6 @@ export function AtelierView() {
               title={dict.products.unavailable.title}
               body={dict.products.unavailable.body}
             />
-          </div>
-        </Section>
-
-        <Section id="viewer" index="06" title={sections.viewer}>
-          <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
-            <div>
-              <p className="eyebrow text-ink-muted">{dict.atelier.modelLabel}</p>
-              <div role="group" aria-label={dict.atelier.modelLabel} className="mt-3 flex flex-wrap gap-2">
-                {MODELS.map((key) => (
-                  <button
-                    key={key}
-                    type="button"
-                    aria-pressed={model === key}
-                    onClick={() => setModel(key)}
-                    className={cn(
-                      "h-10 rounded-xs border px-4 font-mono text-[11px] font-medium uppercase tracking-[0.08em] transition-colors duration-300",
-                      model === key
-                        ? "border-ink bg-ink text-canvas"
-                        : "border-line-strong text-ink-soft hover:border-ink hover:text-ink",
-                    )}
-                  >
-                    {dict.atelier.models[key]}
-                  </button>
-                ))}
-              </div>
-
-              <p className="eyebrow mt-8 text-ink-muted">{dict.showcase.colorwayLabel}</p>
-              <div role="group" aria-label={dict.showcase.colorwayLabel} className="mt-3 flex flex-wrap gap-2">
-                {COLORWAYS.map((key, index) => (
-                  <button
-                    key={key}
-                    type="button"
-                    aria-pressed={colorway === key}
-                    onClick={() => setColorway(key)}
-                    className={cn(
-                      "inline-flex h-10 items-center gap-2 rounded-xs border px-4 font-mono text-[11px] font-medium uppercase tracking-[0.08em] transition-colors duration-300",
-                      colorway === key
-                        ? "border-ink bg-ink text-canvas"
-                        : "border-line-strong text-ink-soft hover:border-ink hover:text-ink",
-                    )}
-                  >
-                    <span
-                      aria-hidden="true"
-                      className={cn(
-                        "size-1.5 rounded-full",
-                        index === 0 ? "bg-signal" : index === 1 ? "bg-[#c3bcae]" : "bg-[#1b1b1f]",
-                      )}
-                    />
-                    {dict.showcase.colorways[index] ?? key}
-                  </button>
-                ))}
-              </div>
-
-              <p className="mt-8 max-w-sm text-xs leading-relaxed text-ink-muted">
-                {dict.atelier.viewerHint}
-              </p>
-            </div>
-
-            <div className="mx-auto aspect-[4/5] w-full max-w-md overflow-hidden border border-line">
-              <GarmentViewer
-                model={model}
-                palette={SHOWCASE_COLORWAYS[colorway]}
-                paletteKey={`${model}-${colorway}`}
-                labels={{
-                  viewerLabel: `${dict.product.viewerLabel} — ${dict.atelier.models[model]}`,
-                  dragToRotate: dict.product.dragToRotate,
-                  resetView: dict.product.resetView,
-                  autoRotate: dict.product.autoRotate,
-                  pauseRotate: dict.product.pauseRotate,
-                  loading: dict.showcase.loading,
-                  fallbackText: dict.product.viewerUnavailable,
-                }}
-              />
-            </div>
           </div>
         </Section>
       </div>

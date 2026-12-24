@@ -4,12 +4,12 @@
  */
 export const fr = {
   meta: {
-    title: "Lebssa",
+    title: "Lebassti",
     description:
-      "Lebssa, boutique multimarque : des vêtements de différentes marques, sélectionnés avec soin pour composer un vestiaire urbain actuel. Livraison sous 2 jours, confirmation par e-mail et suivi dans votre compte.",
+      "Lebassti, boutique multimarque : des vêtements de différentes marques, sélectionnés avec soin pour composer un vestiaire urbain actuel. Livraison sous 2 jours, confirmation par e-mail et suivi dans votre compte.",
   },
   brand: {
-    name: "LEBSSA",
+    name: "LEBASSTI",
     nameAr: "لبسة",
     tagline: "Boutique multimarque",
   },
@@ -58,7 +58,7 @@ export const fr = {
     language: "Langue",
     switchLanguage: "Changer de langue",
     primaryNav: "Navigation principale",
-    home: "Lebssa — accueil",
+    home: "Lebassti — accueil",
     themeDark: "Passer au thème sombre",
     themeLight: "Passer au thème clair",
     megaTitle: "Le vestiaire multimarque",
@@ -69,19 +69,13 @@ export const fr = {
     eyebrow: "Boutique multimarque",
     titleLines: ["L’essentiel", "taillé pour", "la ville"],
     accentWord: "taillé",
-    body: "Lebssa n’est pas une marque : c’est une boutique multimarque. Des vêtements de différentes marques, sélectionnés un par un pour leur coupe, leur matière et leur allure urbaine.",
+    body: "Lebassti n’est pas une marque : c’est une boutique multimarque. Des vêtements de différentes marques, sélectionnés un par un pour leur coupe, leur matière et leur allure urbaine.",
     primaryCta: "Voir la boutique",
     secondaryCta: "Explorer la pièce",
-    dragHint: "Glissez pour faire pivoter",
-    loading: "Préparation de la scène…",
     scroll: "Défiler",
-    stageLabel: "Sweat à capuche noir en présentation 3D interactive",
-    tabs: { photo: "Photo", threeD: "Vue 3D" },
-    tablistLabel: "Affichage de la pièce",
     photoLabel:
       "Trois modèles en tenue urbaine : homme en sweat à capuche noir et lunettes de soleil, femme en sweat à capuche gris tenant un café, homme en surchemise grise et t-shirt blanc",
     photoCaption: "Sweat à capuche — silhouette urbaine",
-    posterNote: "Aperçu 3D indisponible sur cet appareil.",
   },
   manifesto: {
     eyebrow: "04 — La boutique",
@@ -89,7 +83,7 @@ export const fr = {
     accentWord: "réunies",
     cta: "Découvrir la boutique",
     body: [
-      "Lebssa n’est pas une marque de vêtements : c’est une boutique multimarque. Ici, les pièces de différentes marques se rencontrent dans un même vestiaire, choisies pour leur qualité, leur coupe et leur capacité à traverser les saisons.",
+      "Lebassti n’est pas une marque de vêtements : c’est une boutique multimarque. Ici, les pièces de différentes marques se rencontrent dans un même vestiaire, choisies pour leur qualité, leur coupe et leur capacité à traverser les saisons.",
       "Pas de surenchère, pas d’effet de mode : une sélection claire, pensée pour être portée tous les jours et livrée sous 2 jours.",
     ],
     values: [
@@ -112,9 +106,6 @@ export const fr = {
     title: "Sous tous les angles",
     accentWord: "angles",
     body: "Le vestiaire porté pour de vrai : quatre allures, du zip-hoodie au blouson, pour voir comment chaque pièce tombe et bouge.",
-    colorwayLabel: "Teinte",
-    colorways: ["Origine", "Écru", "Noir"],
-    loading: "Préparation de la scène…",
     alts: [
       "Femme en sweat à capuche anthracite, pantalon noir et baskets blanches, lunettes noires et gobelet à la main, sur un trottoir mouillé",
       "Homme assis sur un muret de pierre, sweat à capuche gris, pantalon noir, lunettes noires et baskets blanches",
@@ -317,14 +308,6 @@ export const fr = {
     delivery: "Livraison & suivi",
     deliveryBody:
       "Commande confirmée par e-mail. Livraison sous 2 jours. Statut suivi à tout moment dans votre compte.",
-    tabPhoto: "Photo",
-    tab3d: "Vue 3D",
-    dragToRotate: "Glissez pour faire pivoter",
-    resetView: "Recentrer",
-    autoRotate: "Rotation auto",
-    pauseRotate: "Pause",
-    viewerLabel: "Aperçu 3D de la pièce",
-    viewerUnavailable: "Aperçu 3D indisponible sur cet appareil.",
     galleryThumb: "Voir l’image {index}",
     unavailable: {
       title: "Pièce introuvable",
@@ -446,7 +429,7 @@ export const fr = {
     },
     register: {
       eyebrow: "Créer un compte",
-      title: "Bienvenue chez Lebssa",
+      title: "Bienvenue chez Lebassti",
       subtitle: "Un compte suffit pour confirmer votre commande et suivre vos livraisons.",
       submit: "Créer mon compte",
       submitting: "Création…",
@@ -588,7 +571,7 @@ export const fr = {
       tracking: "Suivi de commande",
     },
     tagline: "Boutique multimarque — des vêtements de différentes marques, réunis avec soin.",
-    rights: "© Lebssa — Tous droits réservés.",
+    rights: "© Lebassti — Tous droits réservés.",
     privacy: "Confidentialité",
     terms: "Conditions",
   },
@@ -853,17 +836,13 @@ export const fr = {
   atelier: {
     eyebrow: "Atelier",
     title: "Système de design",
-    subtitle: "Référence interne : jetons, composants, états et scènes 3D de Lebssa.",
-    modelLabel: "Modèle",
-    models: { hoodie: "Sweat", puffer: "Doudoune", jacket: "Veste", tshirt: "T-shirt", shorts: "Short", cap: "Casquette", sneaker: "Baskets" },
-    viewerHint: "Faites tourner la pièce, changez la teinte, observez la matière : la 3D est là pour montrer le vêtement, pas pour le remplacer.",
+    subtitle: "Référence interne : jetons, composants et états de Lebassti.",
     sections: {
       tokens: "Jetons",
       typography: "Typographie",
       buttons: "Boutons",
       forms: "Formulaires",
       states: "États",
-      viewer: "Visionneuse 3D",
     },
   },
   notFound: {

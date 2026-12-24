@@ -28,18 +28,18 @@ function wrapLayout(title: string, bodyHtml: string): string {
     "</head>",
     '<body style="font-family: Arial, Helvetica, sans-serif; color: #1f2937; line-height: 1.5;">',
     bodyHtml,
-    '<p style="color: #6b7280; font-size: 12px;">Lebssa — transactional email.</p>',
+    '<p style="color: #6b7280; font-size: 12px;">Lebassti — transactional email.</p>',
     "</body>",
     "</html>",
   ].join("");
 }
 
 export function renderPasswordResetEmail(input: PasswordResetEmailInput): RenderedEmail {
-  const subject = "Reset your Lebssa password";
+  const subject = "Reset your Lebassti password";
   const text = [
     `Hello ${input.firstName},`,
     "",
-    "We received a request to reset the password for your Lebssa account.",
+    "We received a request to reset the password for your Lebassti account.",
     `Open this link to choose a new password: ${input.resetUrl}`,
     "",
     `This link expires in ${input.expiresInMinutes} minutes and can only be used once.`,
@@ -50,7 +50,7 @@ export function renderPasswordResetEmail(input: PasswordResetEmailInput): Render
     subject,
     [
       `<p>Hello ${escapeHtml(input.firstName)},</p>`,
-      "<p>We received a request to reset the password for your Lebssa account.</p>",
+      "<p>We received a request to reset the password for your Lebassti account.</p>",
       `<p><a href="${escapeHtml(input.resetUrl)}">Choose a new password</a></p>`,
       `<p>This link expires in ${input.expiresInMinutes} minutes and can only be used once.</p>`,
       "<p>If you did not request a password reset, you can ignore this email.</p>",
@@ -65,7 +65,7 @@ function formatCityLine(city: string, postalCode?: string): string {
 }
 
 export function renderOrderConfirmationEmail(input: OrderConfirmationEmailInput): RenderedEmail {
-  const subject = `Your Lebssa order ${input.orderNumber} is confirmed`;
+  const subject = `Your Lebassti order ${input.orderNumber} is confirmed`;
 
   const itemTextLines = input.items.map(
     (item) =>
@@ -130,7 +130,7 @@ const ORDER_STATUS_LABELS: Record<OrderStatusValue, string> = {
 
 export function renderOrderStatusUpdateEmail(input: OrderStatusUpdateEmailInput): RenderedEmail {
   const label = ORDER_STATUS_LABELS[input.status];
-  const subject = `Your Lebssa order ${input.orderNumber} is ${label}`;
+  const subject = `Your Lebassti order ${input.orderNumber} is ${label}`;
 
   const text = [
     `Hello ${input.firstName},`,

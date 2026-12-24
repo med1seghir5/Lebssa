@@ -107,7 +107,7 @@ function installFakeSend(handler: FakeSend): {
 test("renderPasswordResetEmail keeps subject, plain text and HTML content", () => {
   const rendered = renderPasswordResetEmail(passwordResetInput);
 
-  assert.equal(rendered.subject, "Reset your Lebssa password");
+  assert.equal(rendered.subject, "Reset your Lebassti password");
   assert.match(rendered.text, /^Hello Amina,/);
   assert.ok(rendered.text.includes(`Open this link to choose a new password: ${passwordResetInput.resetUrl}`));
   assert.ok(rendered.text.includes("This link expires in 30 minutes"));
@@ -123,7 +123,7 @@ test("renderOrderConfirmationEmail includes items, totals, address and 2-day del
   };
   const rendered = renderOrderConfirmationEmail(input);
 
-  assert.equal(rendered.subject, "Your Lebssa order LB-2026-0001 is confirmed");
+  assert.equal(rendered.subject, "Your Lebassti order LB-2026-0001 is confirmed");
   assert.ok(rendered.text.includes("Hello Amina,"));
   assert.ok(rendered.text.includes("within 2 days"));
   assert.ok(rendered.text.includes("- Chemise Élégante (M, Noir) x2 — 399.80 MAD"));
@@ -165,7 +165,7 @@ test("renderOrderStatusUpdateEmail uses readable labels for every status", () =>
   for (const [status, label] of Object.entries(expectations) as Array<[OrderStatusValue, string]>) {
     const rendered = renderOrderStatusUpdateEmail({ ...statusInput, status });
 
-    assert.equal(rendered.subject, `Your Lebssa order LB-2026-0001 is ${label}`);
+    assert.equal(rendered.subject, `Your Lebassti order LB-2026-0001 is ${label}`);
     assert.ok(rendered.text.includes(`is now: ${label}.`));
     assert.ok(rendered.html.includes(`<strong>${label}</strong>`));
   }
@@ -238,7 +238,7 @@ test("sendPasswordResetEmail sends the rendered email from the configured sender
   assert.ok(email);
   assert.equal(email.from, env.RESEND_FROM_EMAIL);
   assert.equal(email.to, "amina@example.com");
-  assert.equal(email.subject, "Reset your Lebssa password");
+  assert.equal(email.subject, "Reset your Lebassti password");
   assert.equal(typeof email.text, "string");
   assert.equal(typeof email.html, "string");
   assert.ok(String(email.html).includes(passwordResetInput.resetUrl));
@@ -273,9 +273,9 @@ test("sendOrderConfirmationEmail and sendOrderStatusUpdateEmail render and send"
   const status = capture.sent[1];
   assert.ok(confirmation);
   assert.ok(status);
-  assert.equal(confirmation.subject, "Your Lebssa order LB-2026-0001 is confirmed");
+  assert.equal(confirmation.subject, "Your Lebassti order LB-2026-0001 is confirmed");
   assert.ok(String(confirmation.text).includes("within 2 days"));
-  assert.equal(status.subject, "Your Lebssa order LB-2026-0001 is dispatched for delivery");
+  assert.equal(status.subject, "Your Lebassti order LB-2026-0001 is dispatched for delivery");
   assert.equal(status.to, "amina@example.com");
   assert.equal(status.from, env.RESEND_FROM_EMAIL);
 });
