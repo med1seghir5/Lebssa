@@ -409,6 +409,10 @@ Full routes, Zod schemas and responses live in `backend_lebssa/src/modules/*/*.r
 
 The database is **PostgreSQL**, accessed through **Prisma 7**. The schema lives in [`backend_lebssa/prisma/schema.prisma`](backend_lebssa/prisma/schema.prisma) and every change goes through a migration in `prisma/migrations/` (`npm run db:migrate` in dev, `npm run db:deploy` in production). The connection string is read by `prisma7.config.ts`; the generated client is imported from `generated/prisma/client` (never `@prisma/client` directly) through `src/config/database.ts`.
 
+<p align="center">
+  <img src="assets/db-design.png" width="100%" alt="LEBASSTI database design — core entities and relations">
+</p>
+
 ### Entity–Relationship overview
 
 ```mermaid
