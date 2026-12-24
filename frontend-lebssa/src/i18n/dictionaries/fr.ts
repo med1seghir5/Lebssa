@@ -6,12 +6,12 @@ export const fr = {
   meta: {
     title: "Lebssa",
     description:
-      "Coupes nettes, matières choisies, aucun superflu : le vestiaire urbain Lebssa. Livraison sous 2 jours, confirmation par e-mail et suivi dans votre compte.",
+      "Lebssa, boutique multimarque : des vêtements de différentes marques, sélectionnés avec soin pour composer un vestiaire urbain actuel. Livraison sous 2 jours, confirmation par e-mail et suivi dans votre compte.",
   },
   brand: {
     name: "LEBSSA",
     nameAr: "لبسة",
-    tagline: "Vestiaire urbain",
+    tagline: "Boutique multimarque",
   },
   common: {
     loading: "Chargement…",
@@ -61,21 +61,21 @@ export const fr = {
     home: "Lebssa — accueil",
     themeDark: "Passer au thème sombre",
     themeLight: "Passer au thème clair",
-    megaTitle: "Le vestiaire essentiel",
-    megaBody: "Des pièces pensées pour durer, dessinées pour la ville.",
+    megaTitle: "Le vestiaire multimarque",
+    megaBody: "Des vêtements de différentes marques, choisis pour leur style et leur qualité.",
     megaCta: "Découvrir la boutique",
   },
   hero: {
-    eyebrow: "Vestiaire urbain",
+    eyebrow: "Boutique multimarque",
     titleLines: ["L’essentiel", "taillé pour", "la ville"],
     accentWord: "taillé",
-    body: "Des pièces choisies avec soin, des coupes nettes et des matières qui durent : l’allure urbaine, sans effort.",
+    body: "Lebssa n’est pas une marque : c’est une boutique multimarque. Des vêtements de différentes marques, sélectionnés un par un pour leur coupe, leur matière et leur allure urbaine.",
     primaryCta: "Voir la boutique",
     secondaryCta: "Explorer la pièce",
     dragHint: "Glissez pour faire pivoter",
     loading: "Préparation de la scène…",
     scroll: "Défiler",
-    stageLabel: "Sweat à capuche Lebssa en présentation 3D interactive",
+    stageLabel: "Sweat à capuche noir en présentation 3D interactive",
     tabs: { photo: "Photo", threeD: "Vue 3D" },
     tablistLabel: "Affichage de la pièce",
     photoLabel:
@@ -84,18 +84,18 @@ export const fr = {
     posterNote: "Aperçu 3D indisponible sur cet appareil.",
   },
   manifesto: {
-    eyebrow: "01 — Manifeste",
-    title: "Moins de pièces Plus de sens",
-    accentWord: "sens",
+    eyebrow: "04 — La boutique",
+    title: "Les marques, réunies avec soin",
+    accentWord: "réunies",
     cta: "Découvrir la boutique",
     body: [
-      "Lebssa habille la ville sans bruit. Chaque pièce est choisie pour sa matière, sa coupe et sa capacité à traverser les saisons.",
-      "Pas de surenchère, pas d’effet de mode : un vestiaire clair, pensé pour être porté tous les jours.",
+      "Lebssa n’est pas une marque de vêtements : c’est une boutique multimarque. Ici, les pièces de différentes marques se rencontrent dans un même vestiaire, choisies pour leur qualité, leur coupe et leur capacité à traverser les saisons.",
+      "Pas de surenchère, pas d’effet de mode : une sélection claire, pensée pour être portée tous les jours et livrée sous 2 jours.",
     ],
     values: [
       {
-        title: "Matières choisies",
-        body: "Des tissus retenus pour leur tenue et leur toucher.",
+        title: "Marques variées",
+        body: "Des vêtements de différentes marques, réunis dans une même sélection.",
       },
       {
         title: "Coupes nettes",
@@ -103,7 +103,7 @@ export const fr = {
       },
       {
         title: "Durabilité",
-        body: "Des pièces faites pour rester, saison après saison.",
+        body: "Des pièces choisies pour rester, saison après saison.",
       },
     ],
   },
@@ -175,9 +175,9 @@ export const fr = {
       },
     },
     cards: [
-      { label: "Noir", alt: "Sweat à capuche Lebssa noir, présenté en mannequin invisible" },
-      { label: "Rouge", alt: "Sweat à capuche Lebssa rouge, présenté en mannequin invisible" },
-      { label: "Bleu", alt: "Sweat à capuche Lebssa bleu, présenté en mannequin invisible" },
+      { label: "Noir", alt: "Sweat à capuche noir, présenté en mannequin invisible" },
+      { label: "Rouge", alt: "Sweat à capuche rouge, présenté en mannequin invisible" },
+      { label: "Bleu", alt: "Sweat à capuche bleu, présenté en mannequin invisible" },
     ],
   },
   shopByCategory: {
@@ -234,7 +234,7 @@ export const fr = {
     body: "Sweat, veste en jean, t-shirt, baskets : les basiques bien faits, confirmés par e-mail et suivis depuis votre compte.",
     cta: "Découvrir la boutique",
     note: "Livraison sous 2 jours · Confirmation par e-mail · Suivi dans votre compte",
-    imageAlt: "Sweat à capuche bleu Lebssa, présenté en mannequin invisible",
+    imageAlt: "Sweat à capuche bleu, présenté en mannequin invisible",
   },
   newsletter: {
     eyebrow: "07 — Newsletter",
@@ -587,7 +587,7 @@ export const fr = {
       email: "Confirmation par e-mail",
       tracking: "Suivi de commande",
     },
-    tagline: "L’essentiel urbain, taillé pour durer.",
+    tagline: "Boutique multimarque — des vêtements de différentes marques, réunis avec soin.",
     rights: "© Lebssa — Tous droits réservés.",
     privacy: "Confidentialité",
     terms: "Conditions",

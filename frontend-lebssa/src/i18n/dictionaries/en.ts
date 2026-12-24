@@ -4,12 +4,12 @@ export const en: Dictionary = {
   meta: {
     title: "Lebssa — Urban wardrobe",
     description:
-      "Lebssa, urban wardrobe: essential pieces, precise cuts, delivery within 2 days.",
+      "Lebssa, a multi-brand boutique: clothing from different brands, carefully selected for a modern urban wardrobe. Delivery within 2 days, email confirmation and tracking in your account.",
   },
   brand: {
     name: "LEBSSA",
     nameAr: "لبسة",
-    tagline: "Urban wardrobe",
+    tagline: "Multi-brand boutique",
   },
   common: {
     loading: "Loading…",
@@ -59,21 +59,21 @@ export const en: Dictionary = {
     home: "Lebssa — home",
     themeDark: "Switch to dark theme",
     themeLight: "Switch to light theme",
-    megaTitle: "The essential wardrobe",
-    megaBody: "Pieces made to last, drawn for the city.",
+    megaTitle: "The multi-brand wardrobe",
+    megaBody: "Clothing from different brands, chosen for style and quality.",
     megaCta: "Explore the shop",
   },
   hero: {
-    eyebrow: "Urban wardrobe",
+    eyebrow: "Multi-brand boutique",
     titleLines: ["The essentials", "cut for", "the city"],
     accentWord: "cut",
-    body: "A tight edit of urban pieces: honest fabrics, clean cuts, nothing superfluous.",
+    body: "Lebssa is not a brand: it’s a multi-brand boutique. Clothing from different brands, hand-picked for its cut, fabric and urban edge.",
     primaryCta: "View the shop",
     secondaryCta: "Explore the piece",
     dragHint: "Drag to rotate",
     loading: "Preparing the scene…",
     scroll: "Scroll",
-    stageLabel: "Lebssa hoodie in an interactive 3D showcase",
+    stageLabel: "Black hoodie in an interactive 3D showcase",
     tabs: { photo: "Photo", threeD: "3D view" },
     tablistLabel: "Piece display",
     photoLabel:
@@ -82,18 +82,18 @@ export const en: Dictionary = {
     posterNote: "3D preview unavailable on this device.",
   },
   manifesto: {
-    eyebrow: "01 — Manifesto",
-    title: "Fewer pieces More meaning",
-    accentWord: "meaning",
-    cta: "Shop the collection",
+    eyebrow: "04 — The shop",
+    title: "Brands, brought together",
+    accentWord: "together",
+    cta: "Explore the shop",
     body: [
-      "Lebssa dresses the city quietly. Every piece is chosen for its fabric, its cut and its ability to move through seasons.",
-      "No excess, no trend cycle: a clear wardrobe, made to be worn every day.",
+      "Lebssa is not a clothing brand: it’s a multi-brand boutique. Here, pieces from different brands meet in one wardrobe, chosen for their quality, their cut and their ability to move through seasons.",
+      "No excess, no trend cycle: a clear edit, made to be worn every day and delivered within 2 days.",
     ],
     values: [
       {
-        title: "Chosen materials",
-        body: "Fabrics kept for their structure and their hand.",
+        title: "Different brands",
+        body: "Clothing from several brands, gathered in one curated edit.",
       },
       {
         title: "Clean cuts",
@@ -101,7 +101,7 @@ export const en: Dictionary = {
       },
       {
         title: "Longevity",
-        body: "Pieces made to stay, season after season.",
+        body: "Pieces chosen to stay, season after season.",
       },
     ],
   },
@@ -173,9 +173,9 @@ export const en: Dictionary = {
       },
     },
     cards: [
-      { label: "Black", alt: "Lebssa black hooded sweatshirt, shown on an invisible mannequin" },
-      { label: "Red", alt: "Lebssa red hooded sweatshirt, shown on an invisible mannequin" },
-      { label: "Blue", alt: "Lebssa blue hooded sweatshirt, shown on an invisible mannequin" },
+      { label: "Black", alt: "Black hooded sweatshirt, shown on an invisible mannequin" },
+      { label: "Red", alt: "Red hooded sweatshirt, shown on an invisible mannequin" },
+      { label: "Blue", alt: "Blue hooded sweatshirt, shown on an invisible mannequin" },
     ],
   },
   shopByCategory: {
@@ -232,7 +232,7 @@ export const en: Dictionary = {
     body: "Hoodie, denim jacket, t-shirt and sneakers: simple pieces, clean cuts, an order confirmed by email and tracked from your account.",
     cta: "Explore the shop",
     note: "Delivery within 2 days · Email confirmation · Tracking in your account",
-    imageAlt: "Lebssa blue hooded sweatshirt, shown on an invisible mannequin",
+    imageAlt: "Blue hooded sweatshirt, shown on an invisible mannequin",
   },
   newsletter: {
     eyebrow: "07 — Newsletter",
@@ -585,7 +585,7 @@ export const en: Dictionary = {
       email: "Email confirmation",
       tracking: "Order tracking",
     },
-    tagline: "Urban wardrobe — made to last.",
+    tagline: "Multi-brand boutique — clothing from different brands, curated with care.",
     rights: "© Lebssa — All rights reserved.",
     privacy: "Privacy",
     terms: "Terms",
